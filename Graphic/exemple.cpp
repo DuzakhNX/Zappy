@@ -11,6 +11,11 @@
 Contenter contenter;
 Vector2i heroAnim(0, Down);
 
+struct Resource {
+    std::string name;
+    float density;
+};
+
 void checkBtn()
 {
     if (!contenter.needResetAnim) {
@@ -72,19 +77,34 @@ void animPlayer()
     }
 }
 
-sf::Color getTileColor(int state) {
-    switch (state) {
-        case 0: return sf::Color::Green;  // Example: Empty tile
-        case 1: return sf::Color::Blue;   // Example: Tile with a player
-        case 2: return sf::Color::Red;    // Example: Tile with a resource
-        default: return sf::Color::White; // Default color
+std::vector<Resource> resources = {
+    {"food", 0.5},
+    {"linemate", 0.3},
+    {"deraumere", 0.15},
+    {"sibur", 0.1},
+    {"mendiane", 0.1},
+    {"phiras", 0.08},
+    {"thystame", 0.05}
+};
+
+void populateResources(std::vector<std::vector<std::string>>& map, int rows, int cols) {
+    std::mt19937 gen(static_cast<unsigned int>(std::time(0)));
+    std::uniform_int_distribution<int> distRows(0, rows - 1);
+    std::uniform_int_distribution<int> distCols(0, cols - 1);
+
+    for (const auto& resource : resources) {
+        int totalResources = static_cast<int>(rows * cols * resource.density);
+        for (int i = 0; i < totalResources; ++i) {
+            int r = distRows(gen);
+            int c = distCols(gen);
+            map[r][c] = resource.name;
+        }
     }
 }
 
-void renderWorld(sf::RenderWindow& window)
-{
-    int rows = 8;
-    int cols = 8;
+void renderWorld(sf::RenderWindow& window, const std::vector<std::vector<std::string>>& map) {
+    int rows = map.size();
+    int cols = map[0].size();
 
     float tileWidth = static_cast<float>(WIN_WIDTH) / cols;
     float tileHeight = static_cast<float>(WIN_HEIGHT) / rows;
@@ -97,6 +117,20 @@ void renderWorld(sf::RenderWindow& window)
             tile.setOutlineThickness(1);
             tile.setOutlineColor(sf::Color::Black);
             window.draw(tile);
+
+            if (!map[j][i].empty()) {
+                sf::Text text;
+                sf::Font font;
+                if (!font.loadFromFile("font/font.ttf")) {
+                    std::cout << "Erreur chargement police" << std::endl;
+                }
+                text.setFont(font);
+                text.setString(map[j][i]);
+                text.setCharacterSize(12);
+                text.setFillColor(sf::Color::Black);
+                text.setPosition(i * tileWidth, j * tileHeight);
+                window.draw(text);
+            }
         }
     }
 }
@@ -109,6 +143,11 @@ int main()
         cout << "Erreur chargement texture hero" << endl;
     
     contenter.heroSprite.setTexture(contenter.heroTexture);
+    int rows = 8;
+    int cols = 8;
+    std::vector<std::vector<std::string>> map(rows, std::vector<std::string>(cols, ""));
+    populateResources(map, rows, cols);
+
     //contenter.heroSprite.setTextureRect(IntRect(heroAnim.x * SPRITE_SIZE, heroAnim.y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE));
 
     while (contenter.window.isOpen()) {
@@ -121,7 +160,7 @@ int main()
         animPlayer();
 
         contenter.window.clear(Color::Black);
-        renderWorld(contenter.window);
+        renderWorld(contenter.window, map);
         contenter.window.draw(contenter.heroSprite);
         contenter.window.display();
     }

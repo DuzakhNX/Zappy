@@ -12,11 +12,15 @@
 #include <string>
 #include <sstream>
 #include <utility>
+#include <random>
+#include <ctime>
+
 
 const int WIN_WIDTH = 1248;
 const int WIN_HEIGHT = 1024;
 const int SPRITE_SIZE = 64;
 const int WALK_SPEED = 2;
+const int TILE_SIZE = 64;
 
 #ifndef HEADER_HPP
         #define HEADER_HPP
