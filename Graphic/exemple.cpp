@@ -104,9 +104,7 @@ void renderWorld(sf::RenderWindow& window)
 int main()
 {
     contenter.window.create(VideoMode(WIN_WIDTH, WIN_HEIGHT), "Joel's C++ game graphics");
-
     contenter.window.setVerticalSyncEnabled(true);
-
     if (!contenter.heroTexture.loadFromFile("images/hero_sheet_blue.png"))
         cout << "Erreur chargement texture hero" << endl;
     
@@ -129,20 +127,3 @@ int main()
     }
     return 0;
 }
-
-// int main() {
-//     sf::RenderWindow window(sf::VideoMode(800, 600), "Zappy GUI");
-
-//     while (window.isOpen()) {
-//         sf::Event event;
-//         while (window.pollEvent(event)) {
-//             if (event.type == sf::Event::Closed)
-//                 window.close();
-//         }
-        
-//         window.clear();
-//         renderWorld(window);
-//         window.display();
-//     }
-//     return 0;
-// }
