@@ -38,9 +38,5 @@ struct Contenter {
         bool heroIdle = true;
         bool needResetAnim = false;
 }/*contenter*/;
-struct Map {
-    int map_width;
-    int map_height;
-    std::vector<std::vector<int>> tileStates;
-};
+
 #endif

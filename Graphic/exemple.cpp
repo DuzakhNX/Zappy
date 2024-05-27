@@ -9,18 +9,6 @@
 //#include "header.hpp"
 #include "input.hpp"
 Contenter contenter;
-
-Map gameMap = {10, 10, {{0, 1, 0, 0, 1, 0, 0, 1, 0, 0},
-                        {1, 0, 1, 0, 0, 1, 0, 1, 0, 0},
-                        {0, 1, 0, 1, 0, 0, 1, 0, 1, 0},
-                        {1, 0, 1, 0, 0, 1, 0, 1, 0, 0},
-                        {0, 1, 0, 1, 0, 0, 1, 0, 1, 0},
-                        {1, 0, 1, 0, 0, 1, 0, 1, 0, 0},
-                        {0, 1, 0, 1, 0, 0, 1, 0, 1, 0},
-                        {1, 0, 1, 0, 0, 1, 0, 1, 0, 0},
-                        {0, 1, 0, 1, 0, 0, 1, 0, 1, 0},
-                        {1, 0, 1, 0, 0, 1, 0, 1, 0, 0}}};
-
 Vector2i heroAnim(0, Down);
 
 void checkBtn()
@@ -92,25 +80,6 @@ sf::Color getTileColor(int state) {
         default: return sf::Color::White; // Default color
     }
 }
-
-// void renderWorld(sf::RenderWindow& window) {
-//     sf::RectangleShape tile(sf::Vector2f(80, 80));
-//     for (int x = 0; x < gameMap.map_width; ++x) {
-//         for (int y = 0; y < gameMap.map_height; ++y) {
-//             tile.setPosition(x * 80, y * 80);
-//             // Ensure we are within bounds
-//             if (x < gameMap.tileStates.size() && y < gameMap.tileStates[x].size()) {
-//                 int state = gameMap.tileStates[y][x]; // Get the state of the current tile
-//                 tile.setFillColor(getTileColor(state)); // Set the color based on the state
-//             } else {
-//                 // Debugging output in case of out-of-bounds access
-//                 std::cerr << "Out of bounds access at (" << x << ", " << y << ")" << std::endl;
-//                 tile.setFillColor(sf::Color::Magenta); // Color for out-of-bounds, for visual debugging
-//             }
-//             window.draw(tile);
-//         }
-//     }
-// }
 
 void renderWorld(sf::RenderWindow& window)
 {

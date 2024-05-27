@@ -27,6 +27,5 @@ using namespace std;
 void checkBtn();
 void animPlayer();
 void renderWorld(sf::RenderWindow& window);
-sf::Color getTileColor(int state);
 //void inputHandler(Event event, RenderWindow &window);
 #endif
