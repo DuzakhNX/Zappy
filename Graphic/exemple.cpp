@@ -10,6 +10,17 @@
 #include "input.hpp"
 Contenter contenter;
 
+Map gameMap = {10, 10, {{0, 1, 0, 0, 1, 0, 0, 1, 0, 0},
+                        {1, 0, 1, 0, 0, 1, 0, 1, 0, 0},
+                        {0, 1, 0, 1, 0, 0, 1, 0, 1, 0},
+                        {1, 0, 1, 0, 0, 1, 0, 1, 0, 0},
+                        {0, 1, 0, 1, 0, 0, 1, 0, 1, 0},
+                        {1, 0, 1, 0, 0, 1, 0, 1, 0, 0},
+                        {0, 1, 0, 1, 0, 0, 1, 0, 1, 0},
+                        {1, 0, 1, 0, 0, 1, 0, 1, 0, 0},
+                        {0, 1, 0, 1, 0, 0, 1, 0, 1, 0},
+                        {1, 0, 1, 0, 0, 1, 0, 1, 0, 0}}};
+
 Vector2i heroAnim(0, Down);
 
 void checkBtn()
@@ -73,6 +84,54 @@ void animPlayer()
     }
 }
 
+sf::Color getTileColor(int state) {
+    switch (state) {
+        case 0: return sf::Color::Green;  // Example: Empty tile
+        case 1: return sf::Color::Blue;   // Example: Tile with a player
+        case 2: return sf::Color::Red;    // Example: Tile with a resource
+        default: return sf::Color::White; // Default color
+    }
+}
+
+// void renderWorld(sf::RenderWindow& window) {
+//     sf::RectangleShape tile(sf::Vector2f(80, 80));
+//     for (int x = 0; x < gameMap.map_width; ++x) {
+//         for (int y = 0; y < gameMap.map_height; ++y) {
+//             tile.setPosition(x * 80, y * 80);
+//             // Ensure we are within bounds
+//             if (x < gameMap.tileStates.size() && y < gameMap.tileStates[x].size()) {
+//                 int state = gameMap.tileStates[y][x]; // Get the state of the current tile
+//                 tile.setFillColor(getTileColor(state)); // Set the color based on the state
+//             } else {
+//                 // Debugging output in case of out-of-bounds access
+//                 std::cerr << "Out of bounds access at (" << x << ", " << y << ")" << std::endl;
+//                 tile.setFillColor(sf::Color::Magenta); // Color for out-of-bounds, for visual debugging
+//             }
+//             window.draw(tile);
+//         }
+//     }
+// }
+
+void renderWorld(sf::RenderWindow& window)
+{
+    int rows = 8;
+    int cols = 8;
+
+    float tileWidth = static_cast<float>(WIN_WIDTH) / cols;
+    float tileHeight = static_cast<float>(WIN_HEIGHT) / rows;
+
+    for (int i = 0; i < cols; ++i) {
+        for (int j = 0; j < rows; ++j) {
+            sf::RectangleShape tile(sf::Vector2f(tileWidth, tileHeight));
+            tile.setPosition(i * tileWidth, j * tileHeight);
+            tile.setFillColor(sf::Color::White);
+            tile.setOutlineThickness(1);
+            tile.setOutlineColor(sf::Color::Black);
+            window.draw(tile);
+        }
+    }
+}
+
 int main()
 {
     contenter.window.create(VideoMode(WIN_WIDTH, WIN_HEIGHT), "Joel's C++ game graphics");
@@ -95,11 +154,26 @@ int main()
         animPlayer();
 
         contenter.window.clear(Color::Black);
-
+        renderWorld(contenter.window);
         contenter.window.draw(contenter.heroSprite);
-
         contenter.window.display();
     }
     return 0;
 }
 
+// int main() {
+//     sf::RenderWindow window(sf::VideoMode(800, 600), "Zappy GUI");
+
+//     while (window.isOpen()) {
+//         sf::Event event;
+//         while (window.pollEvent(event)) {
+//             if (event.type == sf::Event::Closed)
+//                 window.close();
+//         }
+        
+//         window.clear();
+//         renderWorld(window);
+//         window.display();
+//     }
+//     return 0;
+// }
