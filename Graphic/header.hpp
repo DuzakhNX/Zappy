@@ -4,8 +4,12 @@
 ** File description:
 ** header.hpp
 */
+
+#ifndef HEADER_HPP
+        #define HEADER_HPP
 #include <SFML/Graphics.hpp>
 #include <SFML/Window.hpp>
+#include <SFML/Network.hpp>
 #include <iostream>
 #include <fstream>
 #include <vector>
@@ -14,6 +18,7 @@
 #include <utility>
 #include <random>
 #include <ctime>
+#include <cstring>
 
 
 const int WIN_WIDTH = 1248;
@@ -22,14 +27,14 @@ const int SPRITE_SIZE = 64;
 const int WALK_SPEED = 2;
 const int TILE_SIZE = 64;
 
-#ifndef HEADER_HPP
-        #define HEADER_HPP
 
 using namespace sf;
 using namespace std;
 
 void checkBtn();
 void animPlayer();
-void renderWorld(sf::RenderWindow& window);
+int gui_server();
+void draw_map();
+void renderWorld(sf::RenderWindow& window, const std::vector<std::vector<std::string>>& map);
 //void inputHandler(Event event, RenderWindow &window);
 #endif

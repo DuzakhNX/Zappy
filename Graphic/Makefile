@@ -6,7 +6,8 @@
 ##
 
 SRC	=	exemple.cpp	\
-		input.cpp
+		input.cpp	\
+		gui_main.cpp
 
 CPPFLAGS = -std=c++20 -Wall -Wextra -Werror
 
@@ -17,7 +18,7 @@ NAME	=	graphic
 all:	$(NAME)
 
 $(NAME):	$(OBJ)
-	g++ $(CPPFLAGS) -o $(NAME) $(OBJ) -lsfml-graphics -lsfml-window -lsfml-system
+	g++ $(CPPFLAGS) -o $(NAME) $(OBJ) -lsfml-graphics -lsfml-window -lsfml-system -lsfml-network
 clean:
 	rm -f $(OBJ)
 

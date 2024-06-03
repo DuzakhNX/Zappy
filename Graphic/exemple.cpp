@@ -5,16 +5,12 @@
 ** exemple.cpp
 */
 
-
-//#include "header.hpp"
 #include "input.hpp"
+#include "header.hpp"
+
 Contenter contenter;
 Vector2i heroAnim(0, Down);
 
-struct Resource {
-    std::string name;
-    float density;
-};
 
 void checkBtn()
 {
@@ -77,31 +73,6 @@ void animPlayer()
     }
 }
 
-std::vector<Resource> resources = {
-    {"food", 0.5},
-    {"linemate", 0.3},
-    {"deraumere", 0.15},
-    {"sibur", 0.1},
-    {"mendiane", 0.1},
-    {"phiras", 0.08},
-    {"thystame", 0.05}
-};
-
-void populateResources(std::vector<std::vector<std::string>>& map, int rows, int cols) {
-    std::mt19937 gen(static_cast<unsigned int>(std::time(0)));
-    std::uniform_int_distribution<int> distRows(0, rows - 1);
-    std::uniform_int_distribution<int> distCols(0, cols - 1);
-
-    for (const auto& resource : resources) {
-        int totalResources = static_cast<int>(rows * cols * resource.density);
-        for (int i = 0; i < totalResources; ++i) {
-            int r = distRows(gen);
-            int c = distCols(gen);
-            map[r][c] = resource.name;
-        }
-    }
-}
-
 void renderWorld(sf::RenderWindow& window, const std::vector<std::vector<std::string>>& map) {
     int rows = map.size();
     int cols = map[0].size();
@@ -135,7 +106,7 @@ void renderWorld(sf::RenderWindow& window, const std::vector<std::vector<std::st
     }
 }
 
-int main()
+void draw_map()
 {
     contenter.window.create(VideoMode(WIN_WIDTH, WIN_HEIGHT), "Joel's C++ game graphics");
     contenter.window.setVerticalSyncEnabled(true);
@@ -146,8 +117,6 @@ int main()
     int rows = 8;
     int cols = 8;
     std::vector<std::vector<std::string>> map(rows, std::vector<std::string>(cols, ""));
-    populateResources(map, rows, cols);
-
     //contenter.heroSprite.setTextureRect(IntRect(heroAnim.x * SPRITE_SIZE, heroAnim.y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE));
 
     while (contenter.window.isOpen()) {
@@ -164,5 +133,10 @@ int main()
         contenter.window.draw(contenter.heroSprite);
         contenter.window.display();
     }
+}
+
+int main()
+{
+    gui_server();
     return 0;
 }
