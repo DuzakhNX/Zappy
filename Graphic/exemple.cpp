@@ -6,8 +6,6 @@
 */
 
 #include "input.hpp"
-#include "header.hpp"
-
 Contenter contenter;
 Vector2i heroAnim(0, Down);
 
