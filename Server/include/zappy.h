@@ -1,0 +1,20 @@
+/*
+** EPITECH PROJECT, 2024
+** Epitech YEP Zappy
+** File description:
+** Structure de gestion de zappy
+*/
+
+#pragma once
+
+#include "./network.h"
+#include "./player.h"
+#include "./map.h"
+
+typedef struct zappy_s {
+    int freq;
+    int nb_teams;
+    char **teams;
+    map_t map;
+    inventory_t inventory;
+} zappy_t;
