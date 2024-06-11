@@ -7,7 +7,7 @@ void client_gui_message(client_t *sml)
     int valread;
     int sd;
 
-    valread = read(sml->sd, sml->buffer, 1024);
+    valread = read(sd, sml->buffer, 1024);
     sml->buffer[valread] = '\0';
     if (valread == 0) {
         } else {
