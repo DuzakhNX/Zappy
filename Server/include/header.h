@@ -16,3 +16,14 @@
 #include <stdbool.h>
 #include <sys/socket.h>
 #include <signal.h>
+
+typedef struct zappy_s zappy_t;
+
+int get_port(int, char **);
+int get_width(int, char **);
+int get_height(int, char **);
+int get_nbclients(int, char **);
+int get_freq(int, char**);
+void initialise_utils(int, char **, zappy_t *);
+void initialise_map(zappy_t *);
+void initialise_inventory(zappy_t *, inventory_t *);
