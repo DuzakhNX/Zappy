@@ -29,3 +29,4 @@ void get_teams(int, int, char **, zappy_t *);
 void initialise_utils(int, char **, zappy_t *);
 void initialise_map(zappy_t *);
 void initialise_inventory(zappy_t *, inventory_t *);
+void intialise_teams(int, char **, zappy_t *);

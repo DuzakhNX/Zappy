@@ -28,6 +28,7 @@ typedef enum direction_s {
 } direction_t;
 
 typedef enum statut_s {
+    NONE,
     OEUF,
     VIVANT,
     MORT
@@ -37,9 +38,9 @@ typedef struct player_s {
     int id;
     int level;
     char *team_name;
-    statut_t state;
+    statut_t statut;
     inventory_t inventory;
-    position_t coords;
+    position_t position;
     direction_t direction;
     char message[4096];
     SLIST_ENTRY(player_t) next;

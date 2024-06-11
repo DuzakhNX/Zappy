@@ -12,6 +12,7 @@
 #include "./map.h"
 
 typedef struct zappy_s {
+    int player_id;
     int freq;
     int nb_teams;
     char **teams;
