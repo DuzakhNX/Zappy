@@ -16,6 +16,7 @@ typedef struct zappy_s {
     int nb_teams;
     char **teams;
     map_t map;
+    SLIST_HEAD(, player_t) head;
     //player_t **players;
     //queue player_t;
     inventory_t inventory;

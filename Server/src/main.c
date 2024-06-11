@@ -26,9 +26,8 @@ int main(int ac, char **av)
     
     signal(SIGINT, signal_handler);
     initialise_utils(ac, av, &zappy);
-    // init_network(ac, av, &server);
+    // initialise_network(ac, av, &server);
     // start_server(&server);
-    // use_main_loop(&zappy, &server);
-    // destroy_everything(&zappy, &server);
+    // free_utils(&zappy, &server);
     return 0;
 }

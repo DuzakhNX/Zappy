@@ -17,6 +17,7 @@ typedef struct client_s {
     char write_buffer[8];
     char read_buffer[4096];
     player_t *player;
+    SLIST_ENTRY(client_t) next;
 } client_t;
 
 typedef struct server_s {

@@ -42,4 +42,5 @@ typedef struct player_s {
     position_t coords;
     direction_t direction;
     char message[4096];
+    SLIST_ENTRY(player_t) next;
 } player_t;

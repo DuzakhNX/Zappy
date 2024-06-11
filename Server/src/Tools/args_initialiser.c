@@ -86,3 +86,12 @@ int get_freq(int ac, char **av)
     freq = atoi(av[i + 1]);
     return freq;
 }
+
+void get_teams(int i, int ac, char **av, zappy_t *zappy)
+{
+    for (i = i + 1; i < ac && av[i] && av[i][0] != '-'; i++) {
+        zappy->teams = realloc(zappy->teams, sizeof(char *) * (zappy->nb_teams + 1));
+        zappy->teams[zappy->nb_teams] = strdup(av[i]);
+        zappy->nb_teams++;
+    }
+}
