@@ -26,7 +26,7 @@ void client_gui_message(client_t *sml)
         return;
     }
     if (strncasecmp(sml->read_buffer, "tna\n", 4) == 0) {
-        write(sd, "tna N\n * nbr_teams", strlen("tna N\n * nbr_teams"));;
+        write(sd, "tna N\n * nbr_teams", strlen("tna N\n * nbr_teams"));
         return;
     }
     if (strncasecmp(sml->read_buffer, "bct X Y\n", 4) == 0) {
