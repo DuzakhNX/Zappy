@@ -34,7 +34,7 @@ void client_gui_message(client_t *sml)
         return;
     }
     if (strncasecmp(sml->read_buffer, "plv #n\n ", 7) == 0) {
-        write(sd, "plv #n L\n", strlen("bct X Y q0 q1 q2 q3 q4 q5 q6\n"));
+        write(sd, "plv #n L\n", strlen("plv #n L\n"));
         return;
     }
     if (strncasecmp(sml->read_buffer, "bct X Y\n", 4) == 0) {
