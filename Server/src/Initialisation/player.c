@@ -25,7 +25,7 @@ void intialise_teams(int ac, char **av, zappy_t *zappy)
     zappy->teams[zappy->nb_teams] = NULL;
 }
 
-void init_players(int nb_cli, zappy_t *zappy)
+void initialise_players(int nbclients, zappy_t *zappy)
 {
     player_t tmp;
 
@@ -36,7 +36,7 @@ void init_players(int nb_cli, zappy_t *zappy)
     zappy->player_id++;
     for (int i = 0; zappy->teams[i]; i++)
     {
-        for (int j = 0; j != nb_cli; j++, zappy->player_id++)
+        for (int j = 0; j != nbclients; j++, zappy->player_id++)
         {
             create_player(&tmp, zappy->teams[i], zappy);
             append_player_node(&zappy->head, tmp);
