@@ -14,11 +14,11 @@ void client_gui_message(client_t *sml)
             sml->read_buffer[valread] = '\0';
         }
     if (strncasecmp(sml->read_buffer, "msz\n", 4) == 0) {
-        write(sd, "msz X Y\n", strlen("msz X Y\n"));
+        write(sd, "msz X Y\n", strlen("msz width height\n"));
         return;
     }
-    if (strncasecmp(sml->read_buffer, "bct X Y\n", 8) == 0) {
-        write(sd, "bct X Y q0 q1 q2 q3 q4 q5 q6\n", strlen("bct X Y q0 q1 q2 q3 q4 q5 q6\n"));
+    if (strncasecmp(sml->read_buffer, "bct width heigth\n", 8) == 0) {
+        write(sd, "bct width heigth q0 q1 q2 q3 q4 q5 q6\n", strlen("bct width heigth q0 q1 q2 q3 q4 q5 q6\n"));
         return;
     }
     if (strncasecmp(sml->read_buffer, "mct\n ", 4) == 0) {
@@ -30,7 +30,7 @@ void client_gui_message(client_t *sml)
         return;
     }
     if (strncasecmp(sml->read_buffer, "ppo #n\n", 7) == 0) {
-        write(sd, "ppo #n X Y O\n", strlen("ppo #n X Y O\n"));
+        write(sd, "ppo #n width heigth O\n", strlen("ppo #n X Y O\n"));
         return;
     }
     if (strncasecmp(sml->read_buffer, "plv #n\n ", 7) == 0) {
