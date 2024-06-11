@@ -46,8 +46,8 @@ void client_gui_message(client_t *sml)
         write(sd, "sgt\n", strlen("sgt\n"));
         return;
     }
-     if (strncasecmp(sml->read_buffer, "pin #n\n", 7) == 0) {
-        write(sd, "pin #n\n", strlen("pin #n\n"));
+     if (strncasecmp(sml->read_buffer, "sst T\n", 7) == 0) {
+        write(sd, "sst T\n", strlen("sst T\n"));
         return;
     }
 }
