@@ -29,12 +29,12 @@ void client_gui_message(client_t *sml)
         write(sd, "tna N\n * nbr_teams", strlen("tna N\n * nbr_teams"));
         return;
     }
-    if (strncasecmp(sml->read_buffer, "bct X Y\n", 4) == 0) {
-        write(sd, "bct X Y q0 q1 q2 q3 q4 q5 q6\n", strlen("bct X Y q0 q1 q2 q3 q4 q5 q6\n"));
+    if (strncasecmp(sml->read_buffer, "ppo #n\n", 7) == 0) {
+        write(sd, "ppo #n X Y O\n", strlen("ppo #n X Y O\n"));
         return;
     }
-    if (strncasecmp(sml->read_buffer, "bct X Y\n", 4) == 0) {
-        write(sd, "bct X Y q0 q1 q2 q3 q4 q5 q6\n", strlen("bct X Y q0 q1 q2 q3 q4 q5 q6\n"));
+    if (strncasecmp(sml->read_buffer, "plv #n\n ", 7) == 0) {
+        write(sd, "plv #n L\n", strlen("bct X Y q0 q1 q2 q3 q4 q5 q6\n"));
         return;
     }
     if (strncasecmp(sml->read_buffer, "bct X Y\n", 4) == 0) {
