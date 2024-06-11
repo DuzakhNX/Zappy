@@ -89,9 +89,23 @@ int get_freq(int ac, char **av)
 
 void get_teams(int i, int ac, char **av, zappy_t *zappy)
 {
-    for (i = i + 1; i < ac && av[i] && av[i][0] != '-'; i++) {
+    for (i = i + 1; i < ac && av[i] && av[i][0] != '-'; i++)
+    {
         zappy->teams = realloc(zappy->teams, sizeof(char *) * (zappy->nb_teams + 1));
         zappy->teams[zappy->nb_teams] = strdup(av[i]);
         zappy->nb_teams++;
     }
+}
+
+void random_position(zappy_t *zappy, position_t *position)
+{
+    position->x = rand() % zappy->map.width;
+    position->y = rand() % zappy->map.height;
+}
+
+int random_mouvement(void)
+{
+    mouvement_t direction = RIGHT;
+    direction = rand() % 4;
+    return direction;
 }

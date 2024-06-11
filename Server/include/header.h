@@ -31,3 +31,7 @@ void initialise_map(zappy_t *);
 void initialise_inventory(zappy_t *, inventory_t *);
 void intialise_teams(int, char **, zappy_t *);
 void initialise_players(int, zappy_t *);
+void new_player(player_t *, char *, zappy_t *);
+void new_egg(player_t *, char *, zappy_t *, position_t);
+void random_position(zappy_t *, position_t *);
+int random_mouvement(void);

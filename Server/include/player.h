@@ -27,6 +27,13 @@ typedef enum direction_s {
     NONE
 } direction_t;
 
+typedef enum mouvement_s {
+    UP,
+    RIGHT,
+    DOWN,
+    LEFT
+} mouvement_t;
+
 typedef enum statut_s {
     NONE,
     OEUF,
@@ -41,7 +48,7 @@ typedef struct player_s {
     statut_t statut;
     inventory_t inventory;
     position_t position;
-    direction_t direction;
+    mouvement_t mouv;
     char message[4096];
     SLIST_ENTRY(player_t) next;
 } player_t;

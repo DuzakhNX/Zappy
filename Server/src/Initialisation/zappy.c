@@ -11,12 +11,13 @@ void initialise_utils(int ac, char **av, zappy_t *zappy)
 {
     int nbclients = get_nbclients(ac, av);
 
+    SLIST_INIT(&zappy->head);
     zappy->freq = get_freq(ac, av);
     zappy->map.width = get_width(ac, av);
     zappy->map.height = get_height(ac, av);
     initialise_map(zappy);
+    initialise_inventory(zappy, &zappy->inventory);
     initialise_teams(ac, av, zappy);
     initialise_players(nbclients, zappy);
-    initialise_inventory(zappy, &zappy->inventory);
     generate_ressources(zappy);
 }
