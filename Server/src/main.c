@@ -5,8 +5,8 @@
 ** Main du programme
 */
 
-#include "./include/network.h"
-#include "./include/zappy.h"
+#include "../include/network.h"
+#include "../include/zappy.h"
 
 //zappy_server -p port -x width -y height -n name1 name2 ... -c clientsNb -f freq
 bool quit = false;
@@ -26,8 +26,7 @@ int main(int ac, char **av)
     
     signal(SIGINT, signal_handler);
     initialise_utils(ac, av, &zappy);
-    // initialise_network(ac, av, &server);
-    // start_server(&server);
-    // free_utils(&zappy, &server);
+    initialise_connexion(ac, av, &server);
+    start_zappy(&zappy, &server);
     return 0;
 }

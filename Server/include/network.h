@@ -10,6 +10,13 @@
 #include "./header.h"
 #include "./player.h"
 
+typedef struct zappy_s zappy_t;
+typedef struct inventory_s inventory_t;
+typedef struct player_s player_t;
+typedef struct position_s position_t;
+typedef struct server_s server_t;
+typedef enum inv_s inv_t;
+
 typedef struct client_s {
     struct sockaddr_in addr;
     int fd;
@@ -17,7 +24,7 @@ typedef struct client_s {
     char write_buffer[8];
     char read_buffer[4096];
     player_t *player;
-    SLIST_ENTRY(client_t) next;
+    SLIST_ENTRY(client_s) next;
 } client_t;
 
 typedef struct server_s {
@@ -26,4 +33,5 @@ typedef struct server_s {
     struct sockaddr_in addr_serv;
     socklen_t size;
     client_t *server_client;
+    SLIST_HEAD(client_list, client_s) head;
 } server_t;

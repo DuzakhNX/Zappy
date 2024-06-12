@@ -11,14 +11,21 @@
 #include "./player.h"
 #include "./map.h"
 
+extern bool quit;
+
+typedef struct zappy_s zappy_t;
+typedef struct inventory_s inventory_t;
+typedef struct player_s player_t;
+typedef struct position_s position_t;
+typedef struct server_s server_t;
+typedef enum inv_s inv_t;
+
 typedef struct zappy_s {
     int player_id;
     int freq;
     int nb_teams;
     char **teams;
     map_t map;
-    SLIST_HEAD(, player_t) head;
-    //player_t **players;
-    //queue player_t;
+    SLIST_HEAD(player_list, player_s) head;
     inventory_t inventory;
 } zappy_t;

@@ -16,7 +16,7 @@ void initialise_utils(int ac, char **av, zappy_t *zappy)
     zappy->map.width = get_width(ac, av);
     zappy->map.height = get_height(ac, av);
     initialise_map(zappy);
-    initialise_inventory(zappy, &zappy->inventory);
+    initialise_inventory_map(zappy, &zappy->inventory);
     initialise_teams(ac, av, zappy);
     initialise_players(nbclients, zappy);
     generate_ressources(zappy);

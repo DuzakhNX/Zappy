@@ -2,6 +2,29 @@
 ## EPITECH PROJECT, 2024
 ## Epitech YEP Zappy
 ## File description:
-## Makefile de compilation du projet zappy
+## Makefile de génération du binaire zappy_server
 ##
 
+SRC	=	./src/Initialisation/connexion.c	\
+		./src/Initialisation/inventory.c	\
+		./src/Initialisation/map.c			\
+		./src/Initialisation/player.c		\
+		./src/Initialisation/zappy.c		\
+		./src/PlayerManagement/new_player.c	\
+		./src/Tools/args_initialiser.c		\
+		./src/generate_ressource.c			\
+		./src/main.c						\
+		./src/start_zappy.c
+
+NAME	=	zappy_server
+
+all:
+	gcc -o $(NAME) $(SRC)
+
+clean:
+	rm -f *~
+
+fclean:	clean
+	rm -f $(NAME)
+
+re:	fclean all

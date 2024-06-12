@@ -7,7 +7,7 @@
 
 #include "../../include/zappy.h"
 
-void intialise_teams(int ac, char **av, zappy_t *zappy)
+void initialise_teams(int ac, char **av, zappy_t *zappy)
 {
     int i = 0;
 

@@ -10,6 +10,13 @@
 #include "./header.h"
 #include "./inventory.h"
 
+typedef struct zappy_s zappy_t;
+typedef struct inventory_s inventory_t;
+typedef struct player_s player_t;
+typedef struct position_s position_t;
+typedef struct server_s server_t;
+typedef enum inv_s inv_t;
+
 typedef struct position_s {
     int x;
     int y;
@@ -24,7 +31,7 @@ typedef enum direction_s {
     DOWN_RIGHT,
     CENTER_RIGHT,
     UP_RIGHT,
-    NONE
+    NOWHERE
 } direction_t;
 
 typedef enum mouvement_s {
@@ -35,7 +42,7 @@ typedef enum mouvement_s {
 } mouvement_t;
 
 typedef enum statut_s {
-    NONE,
+    INEXISTANT,
     OEUF,
     VIVANT,
     MORT
@@ -50,5 +57,5 @@ typedef struct player_s {
     position_t position;
     mouvement_t mouv;
     char message[4096];
-    SLIST_ENTRY(player_t) next;
+    SLIST_ENTRY(player_s) next;
 } player_t;

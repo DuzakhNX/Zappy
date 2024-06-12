@@ -19,6 +19,11 @@
 #include <sys/queue.h>
 
 typedef struct zappy_s zappy_t;
+typedef struct inventory_s inventory_t;
+typedef struct player_s player_t;
+typedef struct position_s position_t;
+typedef struct server_s server_t;
+typedef enum inv_s inv_t;
 
 int get_port(int, char **);
 int get_width(int, char **);
@@ -29,9 +34,16 @@ void get_teams(int, int, char **, zappy_t *);
 void initialise_utils(int, char **, zappy_t *);
 void initialise_map(zappy_t *);
 void initialise_inventory(zappy_t *, inventory_t *);
-void intialise_teams(int, char **, zappy_t *);
+void initialise_inventory_map(zappy_t *, inventory_t *);
+void initialise_teams(int, char **, zappy_t *);
 void initialise_players(int, zappy_t *);
 void new_player(player_t *, char *, zappy_t *);
 void new_egg(player_t *, char *, zappy_t *, position_t);
 void random_position(zappy_t *, position_t *);
 int random_mouvement(void);
+void start_zappy(zappy_t *, server_t *);
+void signal_handler(int);
+void generate_ressources(zappy_t *);
+void random_ressource(zappy_t *, inv_t);
+void add_ressource_to_map(int, int, inventory_t, zappy_t *);
+void initialise_connexion(int, char **, server_t *);

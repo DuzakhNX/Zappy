@@ -10,6 +10,13 @@
 #include "./header.h"
 #include "./inventory.h"
 
+typedef struct zappy_s zappy_t;
+typedef struct inventory_s inventory_t;
+typedef struct player_s player_t;
+typedef struct position_s position_t;
+typedef struct server_s server_t;
+typedef enum inv_s inv_t;
+
 typedef struct map_s {
     int width;
     int height;
