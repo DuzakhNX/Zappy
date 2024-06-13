@@ -23,6 +23,7 @@ typedef struct inventory_s inventory_t;
 typedef struct player_s player_t;
 typedef struct position_s position_t;
 typedef struct server_s server_t;
+typedef struct client_s client_t;
 typedef enum inv_s inv_t;
 
 int get_port(int, char **);
@@ -48,3 +49,5 @@ void random_ressource(zappy_t *, inv_t);
 void add_ressource_to_map(int, int, inventory_t, zappy_t *);
 void initialise_connexion(int, char **, server_t *);
 void clean_fd_set(fd_set *, server_t *);
+void initialise_client(client_t *, struct sockaddr_in, int);
+void accept_connexion(fd_set *, server_t *);

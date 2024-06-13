@@ -5,15 +5,17 @@
 ## Makefile de génération du binaire zappy_server
 ##
 
-SRC	=	./src/Initialisation/connexion.c	\
-		./src/Initialisation/inventory.c	\
-		./src/Initialisation/map.c			\
-		./src/Initialisation/player.c		\
-		./src/Initialisation/zappy.c		\
-		./src/PlayerManagement/new_player.c	\
-		./src/Tools/args_initialiser.c		\
-		./src/generate_ressource.c			\
-		./src/main.c						\
+SRC	=	./src/ClientManagement/accept_connexion.c	\
+		./src/Initialisation/client.c				\
+		./src/Initialisation/connexion.c			\
+		./src/Initialisation/inventory.c			\
+		./src/Initialisation/map.c					\
+		./src/Initialisation/player.c				\
+		./src/Initialisation/zappy.c				\
+		./src/PlayerManagement/new_player.c			\
+		./src/Tools/args_initialiser.c				\
+		./src/generate_ressource.c					\
+		./src/main.c								\
 		./src/start_zappy.c
 
 NAME	=	zappy_server

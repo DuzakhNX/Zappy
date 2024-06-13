@@ -15,6 +15,7 @@ typedef struct inventory_s inventory_t;
 typedef struct player_s player_t;
 typedef struct position_s position_t;
 typedef struct server_s server_t;
+typedef struct client_s client_t;
 typedef enum inv_s inv_t;
 
 typedef struct position_s {
