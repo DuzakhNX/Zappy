@@ -31,9 +31,5 @@ void start_zappy(zappy_t *zappy, server_t *server)
         if (quit == true)
             break;
         accept_connexion(&readfds, server);
-        // manage_client_msg(&readfds, zappy, server);
-        // exec_command(zappy);
-        // write_buffer(server, &writefds);
-        //disconnect_clients(&server, zappy);
     }
 }
