@@ -36,7 +36,7 @@ int gui_server()
 
         sf::Text text("Welcome to Zappy", font, 30);
         text.setFillColor(sf::Color::White);
-        text.setPosition(100, 100);
+        text.setPosition(WIN_WIDTH / 2 , WIN_HEIGHT / 2);
 
         window.draw(text);
         window.display();

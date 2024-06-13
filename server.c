@@ -9,7 +9,7 @@
 #define PORT 8080
 #define MAX_CLIENTS 10
 #define BUFFER_SIZE 1024
-#define DRAW_MAP_INTERVAL 1
+#define DRAW_MAP_INTERVAL 
 
 void handle_client(int client_socket) {
     char buffer[BUFFER_SIZE];
@@ -123,6 +123,7 @@ int main() {
             }
         }
     }
+
     close(server_socket);
     return 0;
 }
