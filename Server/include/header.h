@@ -47,3 +47,4 @@ void generate_ressources(zappy_t *);
 void random_ressource(zappy_t *, inv_t);
 void add_ressource_to_map(int, int, inventory_t, zappy_t *);
 void initialise_connexion(int, char **, server_t *);
+void clean_fd_set(fd_set *, server_t *);

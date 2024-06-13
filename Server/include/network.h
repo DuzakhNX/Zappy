@@ -20,7 +20,7 @@ typedef enum inv_s inv_t;
 typedef struct client_s {
     struct sockaddr_in addr;
     int fd;
-    bool disconnect;
+    bool disconnected;
     char write_buffer[8];
     char read_buffer[4096];
     player_t *player;
