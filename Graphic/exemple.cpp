@@ -71,18 +71,22 @@ void animPlayer()
     }
 }
 
-void renderWorld(sf::RenderWindow& window, const std::vector<std::vector<std::string>>& map) {
+void renderWorld(sf::RenderWindow& window, const std::vector<std::vector<std::string>>& map,
+    int mapWidth, int mapHeight) {
     int rows = map.size();
     int cols = map[0].size();
 
-    float tileWidth = static_cast<float>(WIN_WIDTH) / cols;
-    float tileHeight = static_cast<float>(WIN_HEIGHT) / rows;
+    float tileWidth = static_cast<float>(mapWidth) / cols;
+    float tileHeight = static_cast<float>(mapHeight) / rows;
+
+    float offsetX = (WIN_WIDTH - mapWidth) / 2;
+    float offsetY = (WIN_HEIGHT - mapHeight) / 2;
 
     for (int i = 0; i < cols; ++i) {
         for (int j = 0; j < rows; ++j) {
             sf::RectangleShape tile(sf::Vector2f(tileWidth, tileHeight));
-            tile.setPosition(i * tileWidth, j * tileHeight);
-            tile.setFillColor(sf::Color::White);
+            tile.setPosition(offsetX + i * tileWidth, offsetY + j * tileHeight);
+            tile.setFillColor(sf::Color::Green);
             tile.setOutlineThickness(1);
             tile.setOutlineColor(sf::Color::Black);
             window.draw(tile);
@@ -96,40 +100,42 @@ void renderWorld(sf::RenderWindow& window, const std::vector<std::vector<std::st
                 text.setFont(font);
                 text.setString(map[j][i]);
                 text.setCharacterSize(12);
-                text.setFillColor(sf::Color::Black);
-                text.setPosition(i * tileWidth, j * tileHeight);
+                text.setFillColor(sf::Color::White);
+                text.setPosition(offsetX + i * tileWidth, offsetY + j * tileHeight);
                 window.draw(text);
             }
         }
     }
 }
 
-void draw_map()
+void draw_map(sf::RenderWindow& window)
 {
-    contenter.window.create(VideoMode(WIN_WIDTH, WIN_HEIGHT), "Joel's C++ game graphics");
-    contenter.window.setVerticalSyncEnabled(true);
+    window.clear(Color::Black);
+    window.setVerticalSyncEnabled(true);
     if (!contenter.heroTexture.loadFromFile("images/hero_sheet_blue.png"))
         cout << "Erreur chargement texture hero" << endl;
     
     contenter.heroSprite.setTexture(contenter.heroTexture);
     int rows = 8;
     int cols = 8;
+    int mapWidth = WIN_WIDTH;
+    int mapHeight = WIN_HEIGHT;
     std::vector<std::vector<std::string>> map(rows, std::vector<std::string>(cols, ""));
     //contenter.heroSprite.setTextureRect(IntRect(heroAnim.x * SPRITE_SIZE, heroAnim.y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE));
 
-    while (contenter.window.isOpen()) {
+    while (window.isOpen()) {
         Event event;
-        while (contenter.window.pollEvent(event)) {
+        while (window.pollEvent(event)) {
 
-           contenter.input.inputHandler(event, contenter.window);
+           contenter.input.inputHandler(event, window);
         }
         checkBtn();
         animPlayer();
 
-        contenter.window.clear(Color::Black);
-        renderWorld(contenter.window, map);
-        contenter.window.draw(contenter.heroSprite);
-        contenter.window.display();
+        window.clear(Color::Black);
+        renderWorld(window, map, mapWidth, mapHeight);
+        window.draw(contenter.heroSprite);
+        window.display();
     }
 }
 

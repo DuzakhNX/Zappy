@@ -34,7 +34,9 @@ using namespace std;
 void checkBtn();
 void animPlayer();
 int gui_server();
-void draw_map();
-void renderWorld(sf::RenderWindow& window, const std::vector<std::vector<std::string>>& map);
-//void inputHandler(Event event, RenderWindow &window);
+void draw_map(sf::RenderWindow& window);
+void renderWorld(sf::RenderWindow& window, const std::vector<std::vector<std::string>>& map,
+int mapWidth, int mapHeight);
+void playVideo(sf::RenderWindow& window);
+void displayLoading(sf::RenderWindow& window);
 #endif

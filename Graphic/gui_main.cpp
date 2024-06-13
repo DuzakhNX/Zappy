@@ -18,7 +18,7 @@ int gui_server()
         return -1;
     }
 
-    sf::RenderWindow window(sf::VideoMode(800, 600), "SFML Client");
+    sf::RenderWindow window(sf::VideoMode(WIN_WIDTH, WIN_HEIGHT), "SFML Client");
 
     while (window.isOpen()) {
         sf::Event event;
@@ -31,8 +31,7 @@ int gui_server()
         window.clear(sf::Color::Black);
 
         sf::Font font;
-        if (!font.loadFromFile("../font.ttf")) {
-            // Handle error
+        if (!font.loadFromFile("font/font.ttf")) {
         }
 
         sf::Text text("Welcome to Zappy", font, 30);
@@ -50,8 +49,7 @@ int gui_server()
             std::cout << "Received from server: " << buffer << std::endl;
 
             if (strcmp(buffer, "draw map") == 0) {
-                window.close();
-                draw_map();
+                playVideo(window);
             }
         }
     }
