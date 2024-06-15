@@ -14,6 +14,7 @@ void add_ressource_to_map(int x, int y, inventory_t inventory, zappy_t *zappy)
     sprintf(str, "bct %d %d %d %d %d %d %d %d %d\n", x, y, inventory.food,
     inventory.linemate, inventory.deraumere, inventory.sibur, inventory.mendiane,
     inventory.phiras, inventory.thystame);
+    add_info_to_gui(zappy, str);
 }
 
 void random_ressource(zappy_t *zappy, inv_t elem)

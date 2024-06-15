@@ -24,6 +24,8 @@ int main(int ac, char **av)
     zappy_t zappy;
     server_t server = {.addr_serv = {0}};
     
+    if (ac < 2)
+        exit(84);
     signal(SIGINT, signal_handler);
     initialise_utils(ac, av, &zappy);
     initialise_connexion(ac, av, &server);

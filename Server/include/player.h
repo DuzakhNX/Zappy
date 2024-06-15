@@ -57,6 +57,6 @@ typedef struct player_s {
     inventory_t inventory;
     position_t position;
     mouvement_t mouv;
-    char message[4096];
+    char message[40096];
     SLIST_ENTRY(player_s) next;
 } player_t;

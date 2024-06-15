@@ -13,7 +13,7 @@ void new_player(player_t *new, char *name, zappy_t *zappy)
     new->team_name = strdup(name);
     new->id = zappy->player_id;
     new->level = 1;
-    new->statut = NONE;
+    new->statut = INEXISTANT;
     strcpy(new->message, "");
     new->mouv = random_mouvement();
     random_position(zappy, &(new->position));
