@@ -12,12 +12,12 @@ void initialise_connexion(int ac, char **av, server_t *server)
     int sockfd = socket(AF_INET, SOCK_STREAM, 0);
     int opt = 1;
 
-    server->port = get_port(ac, av);
-    printf("Port: %d\n", server->port);
-    SLIST_INIT(&server->head);
-    server->server_client = NULL;
     if (sockfd < 0)
         exit(84);
+    SLIST_INIT(&server->head);
+    server->port = get_port(ac, av);
+    printf("Port: %d\n", server->port);
+    server->server_client = NULL;
     server->addr_serv.sin_addr.s_addr = INADDR_ANY;
     server->addr_serv.sin_family = AF_INET;
     server->addr_serv.sin_port = server->port == 0 ? 0 : htons(server->port);
