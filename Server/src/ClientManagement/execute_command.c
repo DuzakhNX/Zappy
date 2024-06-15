@@ -7,59 +7,6 @@
 
 #include "../../include/zappy.h"
 
-void free_array(char ***largs)
-{
-    char **args = *largs;
-
-    for (size_t i = 0; args[i]; i++) {
-        free(args[i]);
-    }
-    free(*largs);
-}
-
-bool is_empty(int val, client_t *client)
-{
-    if (val == 0)
-    {
-        client->disconnected = true;
-        return true;
-    }
-    return false;
-}
-
-bool verify_empty(char *str)
-{
-    bool empty = true;
-    for (size_t i = 0; str[i]; i++)
-    {
-        if (str[i] != ' ')
-        {
-            empty = false;
-            return empty;
-        }
-    }
-    return empty;
-}
-
-void recup_args(char ***args, char *command)
-{
-    char *separator = " ";
-    char *token = strtok(command, separator);
-    char **array = malloc(sizeof(char *));
-
-    array[0] = NULL;
-    for (int i = 0; token != NULL; i++)
-    {
-        array = realloc(array, sizeof(char *) * (i + 2));
-        if (array == NULL)
-            exit(84);
-        array[i] = strdup(token);
-        array[i + 1] = NULL;
-        token = strtok(NULL, separator);
-    }
-    *args = array;
-}
-
 void handle_first_command(zappy_t *zappy, client_t *client, char **args)
 {
     player_t *tmp = malloc(sizeof(player_t));
