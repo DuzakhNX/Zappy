@@ -6,6 +6,10 @@
 ##
 
 SRC	=	./src/ClientManagement/accept_connexion.c	\
+		./src/ClientManagement/add_info_to_gui.c	\
+		./src/ClientManagement/execute_command.c	\
+		./src/ClientManagement/manage_player.c		\
+		./src/ClientManagement/receive_message.c	\
 		./src/Initialisation/client.c				\
 		./src/Initialisation/connexion.c			\
 		./src/Initialisation/inventory.c			\

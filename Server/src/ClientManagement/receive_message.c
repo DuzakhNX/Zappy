@@ -20,7 +20,7 @@ void receive_message(zappy_t *zappy, server_t *server, fd_set *readfds)
             for (int i = 0; i < 4096; i++)
                 buffer[i] = '\0';
             readval = read(tmp->fd, &buffer, 4095);
-            execute_command(readval, buffer, tmp, zappy);
+            execute_command(zappy, tmp, readval, buffer);
         }
     }
 }

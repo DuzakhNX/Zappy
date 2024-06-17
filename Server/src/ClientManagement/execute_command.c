@@ -25,7 +25,7 @@ void handle_first_command(zappy_t *zappy, client_t *client, char **args)
     }
     else
     {
-        manage_player(args, client, zappy);
+        manage_player(zappy, client, args);
     }
 }
 
@@ -44,8 +44,6 @@ void execute_one_command(zappy_t *zappy, client_t *client, char *command)
     recup_args(&args, command);
     if (client->player == NULL)
         handle_first_command(zappy, client, args);
-    // else
-    //     use_command(client, args);
     free_array(&args);
 }
 

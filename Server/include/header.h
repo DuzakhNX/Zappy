@@ -63,3 +63,4 @@ void recup_args(char ***, char *);
 bool verify_empty(char *);
 bool is_empty(int, client_t *);
 void free_array(char ***);
+void add_info_to_gui(zappy_t *, char *);
