@@ -44,6 +44,14 @@ class ZappyAI:
     def send_command(self, command):
         self.sock.sendall(f"{command}\n".encode())
         return self.sock.recv(1024).decode()
+    
+    def collect_resource(self, resource, vision):
+    for i, cell in enumerate(vision):
+        if resource in cell:
+            self.move_to_cell(i)
+            self.send_command(f'Take {resource}')
+            return
+    self.send_command('Forward')
 
     def close(self):
         self.sock.close()
