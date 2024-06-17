@@ -22,18 +22,24 @@ class ZappyAI:
             print("Failed to receive WELCOME message from server.")
 
     def handle_server_messages(self):
-        try:
-            client_num_response = self.sock.recv(1024).decode().strip()
-            print(f"Client number: {client_num_response}")
+    try:
+        responses = []
+        while len(responses) < 3:
+            response = self.sock.recv(1024).decode().strip()
+            responses.append(response)
+            print(f"Received: {response}")
 
-            world_size_response = self.sock.recv(1024).decode().strip()
-            print(f"World size: {world_size_response}")
+        client_num_response = responses[0]
+        print(f"Client number: {client_num_response}")
 
-            if "dead" in world_size_response:
-                print("Received 'dead' message, disconnecting.")
-                return
-        except Exception as e:
-            print(f"An error occurred while handling server messages: {e}")
+        world_size_response = responses[1]
+        print(f"World size: {world_size_response}")
+
+        if "dead" in world_size_response:
+            print("Received 'dead' message, disconnecting.")
+            return
+    except Exception as e:
+        print(f"An error occurred while handling server messages: {e}")
 
     def send_command(self, command):
         self.sock.sendall(f"{command}\n".encode())
