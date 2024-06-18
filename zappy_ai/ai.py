@@ -72,7 +72,33 @@ class ZappyAI:
         
     def handle_broadcast(self, message):
         if 'incantation ready' in message:
-            self.send_command('Forward')
+            self.send_command('Forward')if
+    
+    def move_to_cell(self, cell_index):
+        if cell_index == 0:
+            return
+
+        moves = []
+        if cell_index == 1:
+            moves = ['Forward']
+        elif cell_index in [2, 3]:
+            moves = ['Forward'] * 2
+        elif cell_index in [4, 5, 6, 7, 8]:
+            moves = ['Forward'] * 3
+            if cell_index == 4:
+                moves.append('Left')
+            elif cell_index == 5:
+                moves.append('Forward')
+            elif cell_index == 6:
+                moves.append('Right')
+            elif cell_index == 7:
+                moves.extend(['Right', 'Forward'])
+            elif cell_index == 8:
+                moves.extend(['Right', 'Right'])
+
+        for move in moves:
+            self.send_command(move)
+            time.sleep(0.1)
 
     def close(self):
         self.sock.close()
