@@ -100,5 +100,20 @@ class ZappyAI:
             self.send_command(move)
             time.sleep(0.1)
 
+    def main_loop(self):
+        while True:
+            look_response = self.send_command('Look')
+            vision = self.parse_look_response(look_response)
+            inventory_response = self.send_command('Inventory')
+            self.inventory = self.parse_inventory_response(inventory_response)
+
+            self.decide_next_action(vision, self.inventory)
+
+            broadcast_response = self.send_command('Listen')
+            if broadcast_response:
+                self.handle_broadcast(broadcast_response)
+
+            time.sleep(0.1)
+
     def close(self):
         self.sock.close()
