@@ -1,31 +1,44 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+#include <iostream>
+#include <cstring>
+#include <sys/types.h>
+#include <sys/socket.h>
+#include <netinet/in.h>
 #include <unistd.h>
 #include <arpa/inet.h>
+#include <cstdlib>
+#include <cstdio>
 #include <sys/time.h>
-#include <sys/types.h>
+#include <errno.h>
 
-#define PORT 8080
-#define MAX_CLIENTS 10
+#define MAX_CLIENTS 30
 #define BUFFER_SIZE 1024
-#define DRAW_MAP_INTERVAL 1
 
-void handle_client(int client_socket) {
-    char buffer[BUFFER_SIZE];
-    int bytes_received;
-
-    while ((bytes_received = recv(client_socket, buffer, BUFFER_SIZE, 0)) > 0) {
-        buffer[bytes_received] = '\0';
-        printf("Received: %s\n", buffer);
-
-        send(client_socket, buffer, bytes_received, 0);
+int main(int argc, char* argv[]) {
+    if (argc != 7) {
+        std::cerr << "Usage: " << argv[0] << " -p <port> -x <width> -y <height>" << std::endl;
+        return 1;
     }
 
-    close(client_socket);
-}
+    int port = 0, width = 0, height = 0;
 
-int main() {
+    for (int i = 1; i < argc; ++i) {
+        if (std::string(argv[i]) == "-p" && i + 1 < argc) {
+            port = std::stoi(argv[i + 1]);
+            ++i;
+        } else if (std::string(argv[i]) == "-x" && i + 1 < argc) {
+            width = std::stoi(argv[i + 1]);
+            ++i;
+        } else if (std::string(argv[i]) == "-y" && i + 1 < argc) {
+            height = std::stoi(argv[i + 1]);
+            ++i;
+        }
+    }
+
+    if (port == 0 || width == 0 || height == 0) {
+        std::cerr << "Invalid port, width, or height" << std::endl;
+        return 1;
+    }
+
     int server_socket, client_socket;
     struct sockaddr_in server_addr, client_addr;
     socklen_t client_addr_len = sizeof(client_addr);
@@ -48,7 +61,7 @@ int main() {
 
     server_addr.sin_family = AF_INET;
     server_addr.sin_addr.s_addr = INADDR_ANY;
-    server_addr.sin_port = htons(PORT);
+    server_addr.sin_port = htons(port);
     if (bind(server_socket, (struct sockaddr *)&server_addr, sizeof(server_addr)) == -1) {
         perror("Socket binding failed");
         close(server_socket);
@@ -61,7 +74,7 @@ int main() {
         exit(EXIT_FAILURE);
     }
 
-    printf("Server is listening on port %d\n", PORT);
+    printf("Server is listening on port %d\n", port);
 
     FD_ZERO(&master_set);
     FD_SET(server_socket, &master_set);
@@ -78,17 +91,6 @@ int main() {
         if (activity == -1) {
             perror("select");
             exit(EXIT_FAILURE);
-        }
-
-        gettimeofday(&current_time, NULL);
-        if ((current_time.tv_sec - last_draw_time.tv_sec) >= DRAW_MAP_INTERVAL) {
-            for (int i = 0; i <= fdmax; i++) {
-                if (FD_ISSET(i, &master_set) && i != server_socket) {
-                    char *message = "draw map";
-                    send(i, message, strlen(message), 0);
-                }
-            }
-            gettimeofday(&last_draw_time, NULL);
         }
 
         if (FD_ISSET(server_socket, &read_fds)) {
@@ -119,6 +121,13 @@ int main() {
                 } else {
                     buffer[bytes_received] = '\0';
                     printf("Received: %s\n", buffer);
+
+                    // Check if the received command is "msz\n"
+                    if (strcmp(buffer, "msz\n") == 0) {
+                        char response[BUFFER_SIZE];
+                        snprintf(response, sizeof(response), "msz %d %d\n", width, height);
+                        send(i, response, strlen(response), 0);
+                    }
                 }
             }
         }
