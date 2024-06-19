@@ -37,7 +37,6 @@ struct Contenter {
         Clock heroAnimClock;
         bool heroIdle = true;
         bool needResetAnim = false;
-}/*contenter
-  enum and data*/;
+};
 
 #endif
