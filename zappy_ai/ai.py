@@ -26,3 +26,32 @@ class ZappyAI:
         except Exception as e:
             print(f"An error occurred: {e}")
             self.close()
+
+    def handle_server_messages(self):
+        try:
+            responses = []
+            while len(responses) < 3:
+                response = self.sock.recv(1024).decode().strip()
+                if response:
+                    responses.append(response)
+                    print(f"Received: {response}")
+
+            if len(responses) >= 3:
+                client_num_response = responses[0]
+                self.client_num = int(client_num_response)
+                print(f"Client number: {self.client_num}")
+
+                world_size_response = responses[1]
+                world_size_parts = world_size_response.split()
+                if len(world_size_parts) == 2:
+                    self.world_size = (int(world_size_parts[0]), int(world_size_parts[1]))
+                    print(f"World size: {self.world_size}")
+
+                for response in responses:
+                    if "dead" in response:
+                        print("Received 'dead' message, disconnecting.")
+                        self.close()
+                        return
+        except Exception as e:
+            print(f"An error occurred while handling server messages: {e}")
+            self.close()
