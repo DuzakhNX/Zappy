@@ -157,3 +157,18 @@ class ZappyAI:
      def handle_broadcast(self, message):
         if 'incantation ready' in message:
             self.move_forward()
+
+    def main_loop(self):
+        while True:
+            look_response = self.look_around()
+            vision = self.parse_look_response(look_response)
+            inventory_response = self.check_inventory()
+            self.inventory = self.parse_inventory_response(inventory_response)
+
+            self.decide_next_action(vision, self.inventory)
+
+            broadcast_response = self.send_command('Listen')
+            if broadcast_response:
+                self.handle_broadcast(broadcast_response)
+
+            time.sleep(0.1)
