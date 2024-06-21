@@ -153,3 +153,7 @@ class ZappyAI:
             self.broadcast_message('incantation ready')
             response = self.start_incantation()
             print(response)
+
+     def handle_broadcast(self, message):
+        if 'incantation ready' in message:
+            self.move_forward()
