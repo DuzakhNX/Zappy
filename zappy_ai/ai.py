@@ -55,3 +55,12 @@ class ZappyAI:
         except Exception as e:
             print(f"An error occurred while handling server messages: {e}")
             self.close()
+
+    def send_command(self, command):
+        try:
+            self.sock.sendall(f"{command}\n".encode())
+            time.sleep(0.1)
+            return self.sock.recv(1024).decode()
+        except Exception as e:
+            print(f"An error occurred while sending command '{command}': {e}")
+            self.close()
