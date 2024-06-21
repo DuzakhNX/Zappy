@@ -108,3 +108,11 @@ class ZappyAI:
                 self.take_object(resource)
                 return
         self.move_forward()
+
+    def parse_inventory_response(self, response):
+        response = response.strip().lstrip('{').rstrip('}')
+        inventory = {}
+        for item in response.split(', '):
+            key, value = item.split()
+            inventory[key] = int(value)
+        return inventory
