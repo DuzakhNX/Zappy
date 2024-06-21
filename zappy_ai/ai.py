@@ -117,6 +117,10 @@ class ZappyAI:
             inventory[key] = int(value)
         return inventory
 
+    def parse_look_response(self, response):
+        response = response.strip().lstrip('{').rstrip('}')
+        return [cell.split() for cell in response.split(', ')]
+
     def decide_next_action(self, vision, inventory):
         needed_resources = {
             'linemate': 1,
