@@ -64,3 +64,39 @@ class ZappyAI:
         except Exception as e:
             print(f"An error occurred while sending command '{command}': {e}")
             self.close()
+
+    def move_forward(self):
+        return self.send_command('Forward')
+
+    def turn_right(self):
+        return self.send_command('Right')
+
+    def turn_left(self):
+        return self.send_command('Left')
+
+    def look_around(self):
+        return self.send_command('Look')
+
+    def check_inventory(self):
+        return self.send_command('Inventory')
+
+    def broadcast_message(self, message):
+        return self.send_command(f'Broadcast {message}')
+
+    def connect_nbr(self):
+        return self.send_command('Connect_nbr')
+
+    def fork_player(self):
+        return self.send_command('Fork')
+
+    def eject_players(self):
+        return self.send_command('Eject')
+
+    def take_object(self, obj):
+        return self.send_command(f'Take {obj}')
+
+    def set_object_down(self, obj):
+        return self.send_command(f'Set {obj}')
+
+    def start_incantation(self):
+        return self.send_command('Incantation')
