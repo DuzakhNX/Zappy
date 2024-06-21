@@ -148,7 +148,7 @@ class ZappyAI:
             7: {'linemate': 2, 'deraumere': 2, 'sibur': 2, 'mendiane': 2, 'phiras': 2, 'thystame': 1},
         }
 
-        current_level = 1  # Assurez-vous de mettre à jour cela selon le niveau actuel de l'IA
+        current_level = 1
         if all(self.inventory.get(resource, 0) >= amount for resource, amount in required_resources[current_level].items()):
             self.broadcast_message('incantation ready')
             response = self.start_incantation()
