@@ -202,3 +202,9 @@ class ZappyAI:
                 self.handle_broadcast(broadcast_response)
 
             time.sleep(0.1)
+
+    def close(self):
+        try:
+            self.sock.close()
+        except Exception as e:
+            print(f"An error occurred while closing the socket: {e}")
