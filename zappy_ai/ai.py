@@ -116,3 +116,23 @@ class ZappyAI:
             key, value = item.split()
             inventory[key] = int(value)
         return inventory
+
+    def decide_next_action(self, vision, inventory):
+        needed_resources = {
+            'linemate': 1,
+            'deraumere': 1,
+            'sibur': 2,
+            'mendiane': 1,
+            'phiras': 0,
+            'thystame': 0,
+        }
+
+        for resource, amount in needed_resources.items():
+            if inventory.get(resource, 0) < amount:
+                self.collect_resource(resource, vision)
+                return
+
+        if inventory.get('food', 0) < 5:
+            self.collect_resource('food', vision)
+        else:
+            self.check_incantation()
