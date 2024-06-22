@@ -17,6 +17,7 @@
 #include <sys/socket.h>
 #include <signal.h>
 #include <sys/queue.h>
+#include <time.h>
 
 typedef struct zappy_s zappy_t;
 typedef struct inventory_s inventory_t;
@@ -24,6 +25,7 @@ typedef struct player_s player_t;
 typedef struct position_s position_t;
 typedef struct server_s server_t;
 typedef struct client_s client_t;
+typedef struct command_s command_t;
 typedef enum inv_s inv_t;
 
 int get_port(int, char **);
@@ -56,11 +58,38 @@ void manage_player(zappy_t *, client_t *, char **);
 void player_to_team(zappy_t *, client_t *, char *);
 bool is_valid_team_name(zappy_t *, char *);
 int get_unsued_player(zappy_t *, char *);
-void execute_command(zappy_t *, client_t *, int, char *);
-void execute_one_command(zappy_t *, client_t *, char *);
+void assign_command(zappy_t *, client_t *, int, char *);
+void assign_one_command(zappy_t *, client_t *, char *);
 void handle_first_command(zappy_t *, client_t *, char **);
 void recup_args(char ***, char *);
 bool verify_empty(char *);
 bool is_empty(int, client_t *);
 void free_array(char ***);
 void add_info_to_gui(zappy_t *, char *);
+void generate_ressources_time(zappy_t *);
+size_t count_args(char **);
+bool execute_function(zappy_t *, player_t *);
+void execute(zappy_t *, player_t *);
+void player_eat(zappy_t *, player_t *);
+void execute_command(zappy_t *);
+void disconnect_player(zappy_t *, client_t *);
+void disconnect(zappy_t *, server_t *);
+void gui_command(client_t *, char **);
+void player_command(client_t *, char **);
+void manage_command(client_t *, char **);
+void add_new_command(player_t *, command_t *, char **);
+void remove_command(player_t *);
+void print_message(int, char *);
+void write_buffer(client_t *);
+void write_client(server_t *, fd_set *);
+void handle_first_command(zappy_t *, client_t *, char **);
+void assign_one_command(zappy_t *, client_t *, char *);
+void assign_command(zappy_t *, client_t *, int, char *);
+void bct(zappy_t *, player_t *, char **);
+void mct(zappy_t *, player_t *, char **);
+void msz(zappy_t *, player_t *, char **);
+void pin(zappy_t *, player_t *, char **);
+void plv(zappy_t *, player_t *, char **);
+void ppo(zappy_t *, player_t *, char **);
+void sgt(zappy_t *, player_t *, char **);
+void tna(zappy_t *, player_t *, char **);

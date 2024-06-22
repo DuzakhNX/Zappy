@@ -15,6 +15,9 @@ void new_player(player_t *new, char *name, zappy_t *zappy)
     new->level = 1;
     new->statut = INEXISTANT;
     strcpy(new->message, "");
+    for (int i = 0; i < 11; i++) {
+        new->command[i] = NULL;
+    }
     new->mouv = random_mouvement();
     random_position(zappy, &(new->position));
     initialise_inventory(zappy, &(new->inventory));

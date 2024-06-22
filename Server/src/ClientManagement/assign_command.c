@@ -17,6 +17,7 @@ void handle_first_command(zappy_t *zappy, client_t *client, char **args)
         {
             if (strcmp(tmp->team_name, "GUI") == 0)
             {
+                printf("%s", str);
                 client->player = tmp;
                 client->player->statut = VIVANT;
             }
@@ -29,7 +30,7 @@ void handle_first_command(zappy_t *zappy, client_t *client, char **args)
     }
 }
 
-void execute_one_command(zappy_t *zappy, client_t *client, char *command)
+void assign_one_command(zappy_t *zappy, client_t *client, char *command)
 {
     size_t end = 0;
     char **args = NULL;
@@ -44,10 +45,12 @@ void execute_one_command(zappy_t *zappy, client_t *client, char *command)
     recup_args(&args, command);
     if (client->player == NULL)
         handle_first_command(zappy, client, args);
+    else
+        manage_command(client, args);
     free_array(&args);
 }
 
-void execute_command(zappy_t *zappy, client_t *client, int val, char *command)
+void assign_command(zappy_t *zappy, client_t *client, int val, char *command)
 {
     char buff[4096];
     int i = 0;
@@ -62,7 +65,7 @@ void execute_command(zappy_t *zappy, client_t *client, int val, char *command)
         if (buff[i] == '\n')
         {
             buff[i] = '\0';
-            execute_one_command(zappy, client, buff);
+            assign_one_command(zappy, client, buff);
             strcpy(buff, "");
             memmove(client->read_buffer, client->read_buffer + i + 1, strlen(client->read_buffer) + i + 1);
             i = 0;

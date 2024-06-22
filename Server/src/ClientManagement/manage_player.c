@@ -15,13 +15,18 @@ void player_to_team(zappy_t *zappy, client_t *client, char *name)
 
     SLIST_FOREACH(tmp, &zappy->head, next) {
         if (strcmp(tmp->team_name, name) == 0 && tmp->statut == INEXISTANT) {
+            printf("Welcome Player N°%d from team [%s]\n", tmp->id, tmp->team_name);
             tmp->statut = VIVANT;
             client->player = tmp;
             sprintf(buffer, "%d\n%d %d\n",
             get_unsued_player(zappy, name),
             zappy->map.width, zappy->map.height);
             memmove(client->player->message + strlen(client->player->message), buffer, strlen(buffer) + 1);
-            sprintf(str, "pns %d %d\n", client->player->id, VIVANT);
+            sprintf(str, "pnw %d %d %d %d %d %s\n", client->player->id,
+            client->player->position.x, client->player->position.y,
+            client->player->mouv + 1,
+            client->player->level,
+            client->player->team_name);
             add_info_to_gui(zappy, str);
             break;
         }

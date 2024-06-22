@@ -7,15 +7,28 @@
 
 SRC	=	./src/ClientManagement/accept_connexion.c	\
 		./src/ClientManagement/add_info_to_gui.c	\
-		./src/ClientManagement/execute_command.c	\
+		./src/ClientManagement/assign_command.c		\
 		./src/ClientManagement/manage_player.c		\
 		./src/ClientManagement/receive_message.c	\
+		./src/ClientManagement/write.c				\
+		./src/CommandManagement/GUI/bct.c			\
+		./src/CommandManagement/GUI/mct.c			\
+		./src/CommandManagement/GUI/msz.c			\
+		./src/CommandManagement/GUI/pin.c			\
+		./src/CommandManagement/GUI/plv.c			\
+		./src/CommandManagement/GUI/ppo.c			\
+		./src/CommandManagement/GUI/sgt.c			\
+		./src/CommandManagement/GUI/tna.c			\
+		./src/CommandManagement/add_new_command.c	\
+		./src/CommandManagement/command_management.c\
 		./src/Initialisation/client.c				\
 		./src/Initialisation/connexion.c			\
 		./src/Initialisation/inventory.c			\
 		./src/Initialisation/map.c					\
 		./src/Initialisation/player.c				\
 		./src/Initialisation/zappy.c				\
+		./src/PlayerManagement/disconnect.c			\
+		./src/PlayerManagement/execute_command.c	\
 		./src/PlayerManagement/new_player.c			\
 		./src/Tools/args_initialiser.c				\
 		./src/generate_ressource.c					\

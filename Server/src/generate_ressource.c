@@ -7,6 +7,16 @@
 
 #include "../include/zappy.h"
 
+void generate_ressources_time(zappy_t *zappy)
+{
+    double waiting = (clock() - zappy->gen_time) / CLOCKS_PER_SEC;
+
+    if (waiting >= (20 / zappy->freq)) {
+        generate_ressources(zappy);
+        zappy->gen_time = clock();
+    }
+}
+
 void add_ressource_to_map(int x, int y, inventory_t inventory, zappy_t *zappy)
 {
     char str[256];

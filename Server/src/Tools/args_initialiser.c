@@ -97,6 +97,16 @@ void get_teams(int i, int ac, char **av, zappy_t *zappy)
     }
 }
 
+size_t count_args(char **args)
+{
+    size_t i = 0;
+
+    if (args == NULL)
+        return i;
+    for (; args[i]; i++);
+    return i;
+}
+
 void random_position(zappy_t *zappy, position_t *position)
 {
     position->x = rand() % zappy->map.width;

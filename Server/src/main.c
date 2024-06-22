@@ -23,7 +23,9 @@ int main(int ac, char **av)
 {
     zappy_t zappy;
     server_t server = {.addr_serv = {0}};
-    
+    time_t tim;
+
+    srand((unsigned)time(&tim));
     if (ac < 2)
         exit(84);
     signal(SIGINT, signal_handler);

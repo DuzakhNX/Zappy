@@ -16,6 +16,7 @@ typedef struct player_s player_t;
 typedef struct position_s position_t;
 typedef struct server_s server_t;
 typedef struct client_s client_t;
+typedef struct command_s command_t;
 typedef enum inv_s inv_t;
 
 typedef struct position_s {
@@ -53,6 +54,9 @@ typedef struct player_s {
     int id;
     int level;
     char *team_name;
+    long int eat_time;
+    long int start;
+    command_t *command[11];
     statut_t statut;
     inventory_t inventory;
     position_t position;

@@ -10,7 +10,7 @@
 void receive_message(zappy_t *zappy, server_t *server, fd_set *readfds)
 {
     char buffer[4096];
-    ssize_t readval = 0;
+    ssize_t val = 0;
     client_t *tmp = malloc(sizeof(client_t));
 
     SLIST_FOREACH(tmp, &server->head, next)
@@ -19,8 +19,8 @@ void receive_message(zappy_t *zappy, server_t *server, fd_set *readfds)
         {
             for (int i = 0; i < 4096; i++)
                 buffer[i] = '\0';
-            readval = read(tmp->fd, &buffer, 4095);
-            execute_command(zappy, tmp, readval, buffer);
+            val = read(tmp->fd, &buffer, 4095);
+            assign_command(zappy, tmp, val, buffer);
         }
     }
 }
