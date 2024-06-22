@@ -28,33 +28,35 @@ typedef struct look_s {
 typedef struct command_s {
     char *cmd;
     void (*function)(zappy_t *, player_t *, char **);
+    void (*second_function)(zappy_t *, player_t *, char **);
     char **args;
+    int exec_time;
 } command_t;
 
 static command_t PLAYER_COMMANDS[] = {
-    {"Forward", NULL, NULL},
-    {"Right", NULL, NULL},
-    {"Left", NULL, NULL},
-    {"Look", NULL, NULL},
-    {"Inventory", NULL, NULL},
-    {"Broadcast", NULL, NULL},
-    {"Connect_nbr", NULL, NULL},
-    {"Fork", NULL, NULL},
-    {"Eject", NULL, NULL},
-    {"Take", NULL, NULL},
-    {"Set", NULL, NULL},
-    {"Incantation", NULL, NULL},
-    {NULL, NULL, NULL}
+    {"Forward", NULL, NULL, NULL, 0},
+    {"Right", NULL, NULL, NULL, 0},
+    {"Left", NULL, NULL, NULL, 0},
+    {"Look", NULL, NULL, NULL, 0},
+    {"Inventory", NULL, NULL, NULL, 0},
+    {"Broadcast", NULL, NULL, NULL, 0},
+    {"Connect_nbr", NULL, NULL, NULL, 0},
+    {"Fork", NULL, NULL, NULL, 0},
+    {"Eject", NULL, NULL, NULL, 0},
+    {"Take", NULL, NULL, NULL, 0},
+    {"Set", NULL, NULL, NULL, 0},
+    {"Incantation", NULL, NULL, NULL, 0},
+    {NULL, NULL, NULL, NULL, 0}
 };
 
 static command_t GUI_COMMANDS[] = {
-    {"msz", msz, NULL},
-    {"bct", bct, NULL},
-    {"mct", mct, NULL},
-    {"tna", tna, NULL},
-    {"ppo", ppo, NULL},
-    {"plv", plv, NULL},
-    {"pin", pin, NULL},
-    {"sgt", sgt, NULL},
-    {NULL, NULL, NULL}
+    {"msz", msz, NULL, NULL, 0},
+    {"bct", bct, NULL, NULL, 0},
+    {"mct", mct, NULL, NULL, 0},
+    {"tna", tna, NULL, NULL, 0},
+    {"ppo", ppo, NULL, NULL, 0},
+    {"plv", plv, NULL, NULL, 0},
+    {"pin", pin, NULL, NULL, 0},
+    {"sgt", sgt, NULL, NULL, 0},
+    {NULL, NULL, NULL, NULL, 0}
 };

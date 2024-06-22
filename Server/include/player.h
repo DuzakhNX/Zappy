@@ -26,6 +26,7 @@ typedef struct position_s {
 } position_t;
 
 typedef enum direction_s {
+    NOWHERE,
     UP_CENTER,
     UP_LEFT,
     CENTER_LEFT,
@@ -33,8 +34,7 @@ typedef enum direction_s {
     DOWN_CENTER,
     DOWN_RIGHT,
     CENTER_RIGHT,
-    UP_RIGHT,
-    NOWHERE
+    UP_RIGHT
 } direction_t;
 
 typedef enum mouvement_s {
