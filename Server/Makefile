@@ -11,6 +11,13 @@ SRC	=	./src/ClientManagement/accept_connexion.c	\
 		./src/ClientManagement/manage_player.c		\
 		./src/ClientManagement/receive_message.c	\
 		./src/ClientManagement/write.c				\
+		./src/CommandManagement/AI/broadcast.c		\
+		./src/CommandManagement/AI/forward.c		\
+		./src/CommandManagement/AI/inventory.c		\
+		./src/CommandManagement/AI/left.c			\
+		./src/CommandManagement/AI/look.c			\
+		./src/CommandManagement/AI/move.c			\
+		./src/CommandManagement/AI/right.c			\
 		./src/CommandManagement/GUI/bct.c			\
 		./src/CommandManagement/GUI/mct.c			\
 		./src/CommandManagement/GUI/msz.c			\

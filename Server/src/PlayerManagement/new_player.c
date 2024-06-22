@@ -10,6 +10,8 @@
 void new_player(player_t *new, char *name, zappy_t *zappy)
 {
     new->team_name = malloc(sizeof(char) * 4096);
+    new->start = -1;
+    new->eat_time = clock();
     new->team_name = strdup(name);
     new->id = zappy->player_id;
     new->level = 1;

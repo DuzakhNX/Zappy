@@ -17,7 +17,11 @@ typedef struct position_s position_t;
 typedef struct server_s server_t;
 typedef struct client_s client_t;
 typedef struct command_s command_t;
+typedef struct look_s look_t;
 typedef enum inv_s inv_t;
+typedef enum mouvement_s mouvement_t;
+typedef enum direction_s direction_t;
+typedef enum statut_s statut_t;
 
 typedef struct position_s {
     int x;
@@ -25,6 +29,7 @@ typedef struct position_s {
 } position_t;
 
 typedef enum direction_s {
+    NOWHERE,
     UP_CENTER,
     UP_LEFT,
     CENTER_LEFT,
@@ -32,8 +37,7 @@ typedef enum direction_s {
     DOWN_CENTER,
     DOWN_RIGHT,
     CENTER_RIGHT,
-    UP_RIGHT,
-    NOWHERE
+    UP_RIGHT
 } direction_t;
 
 typedef enum mouvement_s {
