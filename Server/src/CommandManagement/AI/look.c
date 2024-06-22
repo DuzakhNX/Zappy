@@ -36,28 +36,28 @@ int player_on_tile(zappy_t *zappy, position_t xy)
 void up_sep(player_t *player, look_t coords, int i, int n)
 {
     if (i + 1 != coords.l || n + 1 != coords.k) {
-        add_messsage(player->message, ",");
+        add_message(player->message, ",");
     }
 }
 
 void down_sep(player_t *player, look_t coords, int i, int n)
 {
     if (i - 1 != coords.l || n - 1 != coords.k) {
-        add_messsage(player->message, ",");
+        add_message(player->message, ",");
     }
 }
 
 void left_sep(player_t *player, look_t coords, int i, int n)
 {
     if (i - 1 != coords.k || n + 1 != coords.l) {
-        add_messsage(player->message, ",");
+        add_message(player->message, ",");
     }
 }
 
 void right_sep(player_t *player, look_t coords, int i, int n)
 {
     if (i + 1 != coords.k || n - 1 != coords.l) {
-        add_messsage(player->message, ",");
+        add_message(player->message, ",");
     }
 }
 
@@ -76,23 +76,23 @@ void tile_content(player_t *player, zappy_t *zappy, int x, int y)
     int total = 0;
 
     for (int i = 0; i != nb_players; i++, total++)
-        add_messsage(player->message, " player");
+        add_message(player->message, " player");
     for (int i = 0; i != food; i++, total++)
-        add_messsage(player->message, " food");
+        add_message(player->message, " food");
     for (int i = 0; i != linemate; i++, total++)
-        add_messsage(player->message, " linemate");
+        add_message(player->message, " linemate");
     for (int i = 0; i != deraumere; i++, total++)
-        add_messsage(player->message, " deraumere");
+        add_message(player->message, " deraumere");
     for (int i = 0; i != sibur; i++, total++)
-        add_messsage(player->message, " sibur");
+        add_message(player->message, " sibur");
     for (int i = 0; i != mendiane; i++, total++)
-        add_messsage(player->message, " mendiane");
+        add_message(player->message, " mendiane");
     for (int i = 0; i != phiras; i++, total++)
-        add_messsage(player->message, " phiras");
+        add_message(player->message, " phiras");
     for (int i = 0; i != thystame; i++, total++)
-        add_messsage(player->message, " thystame");
+        add_message(player->message, " thystame");
     if (total == 0)
-        add_messsage(player->message, " ");
+        add_message(player->message, " ");
 }
 
 void correct_posi(int *n, int *goal, int lim)
@@ -117,7 +117,7 @@ void look_up(zappy_t *zappy, player_t *player)
     player->position.x + 1,
     player->position.y + player->level + 1};
 
-    add_messsage(player->message, "[");
+    add_message(player->message, "[");
     for (int i = player->position.y; i != position.l;
     i++, position.i += 2, position.j -= 1) {
         correct_posi(&i, &position.l, zappy->map.height);
@@ -129,7 +129,7 @@ void look_up(zappy_t *zappy, player_t *player)
             up_sep(player, position, i, n);
         }
     }
-    add_messsage(player->message, " ]\n");
+    add_message(player->message, " ]\n");
 }
 
 void look_down(zappy_t *zappy, player_t *player)
@@ -137,7 +137,7 @@ void look_down(zappy_t *zappy, player_t *player)
     look_t position = {1, player->position.x, player->position.x + 1,
     player->position.y - player->level - 1};
 
-    add_messsage(player->message, "[");
+    add_message(player->message, "[");
     for (int i = player->position.y; i != position.l; i--,
     position.j += 2, position.j += 1) {
         correct_posi(&i, &position.l, zappy->map.height);
@@ -149,7 +149,7 @@ void look_down(zappy_t *zappy, player_t *player)
             down_sep(player, position, i, n);
         }
     }
-    add_messsage(player->message, " ]\n");
+    add_message(player->message, " ]\n");
 }
 
 void look_right(zappy_t *zappy, player_t *player)
@@ -157,7 +157,7 @@ void look_right(zappy_t *zappy, player_t *player)
     look_t position = {1, player->position.y,
     player->position.x + player->level + 1, player->position.y + 1};
 
-    add_messsage(player->message, "[");
+    add_message(player->message, "[");
     for (int i = player->position.x; i != position.k; i++,
     position.i += 2, position.j += 1) {
         correct_posi(&i, &position.k, zappy->map.width);
@@ -169,7 +169,7 @@ void look_right(zappy_t *zappy, player_t *player)
             right_sep(player, position, i, n);
         }
     }
-    add_messsage(player->message, " ]\n");
+    add_message(player->message, " ]\n");
 }
 
 void look_left(zappy_t *zappy, player_t *player)
@@ -177,7 +177,7 @@ void look_left(zappy_t *zappy, player_t *player)
     look_t position = {1, player->position.y,
     player->position.x - player->level - 1, player->position.y + 1};
 
-    add_messsage(player->message, "[");
+    add_message(player->message, "[");
     for (int i = player->position.x; i != position.k; i--,
     position.i += 2, position.j -= 1) {
         correct_posi(&i, &position.k, zappy->map.width);
@@ -189,7 +189,7 @@ void look_left(zappy_t *zappy, player_t *player)
             left_sep(player, position, i, n);
         }
     }
-    add_messsage(player->message, " ]\n");
+    add_message(player->message, " ]\n");
 }
 
 void look(zappy_t *zappy, player_t *player, char **args)

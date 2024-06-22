@@ -19,6 +19,9 @@ typedef struct client_s client_t;
 typedef struct command_s command_t;
 typedef struct look_s look_t;
 typedef enum inv_s inv_t;
+typedef enum mouvement_s mouvement_t;
+typedef enum direction_s direction_t;
+typedef enum statut_s statut_t;
 
 typedef struct client_s {
     struct sockaddr_in addr;
