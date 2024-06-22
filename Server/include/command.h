@@ -34,12 +34,12 @@ typedef struct command_s {
 } command_t;
 
 static command_t PLAYER_COMMANDS[] = {
-    {"Forward", NULL, NULL, NULL, 0},
-    {"Right", NULL, NULL, NULL, 0},
-    {"Left", NULL, NULL, NULL, 0},
-    {"Look", NULL, NULL, NULL, 0},
-    {"Inventory", NULL, NULL, NULL, 0},
-    {"Broadcast", NULL, NULL, NULL, 0},
+    {"Forward", first_forward, forward, NULL, 7},
+    {"Right", first_right, right, NULL, 7},
+    {"Left", first_left, left, NULL, 7},
+    {"Look", first_look, look, NULL, 7},
+    {"Inventory", first_inventory, inventory, NULL, 1},
+    {"Broadcast", first_broadcast, broadcast, NULL, 7},
     {"Connect_nbr", NULL, NULL, NULL, 0},
     {"Fork", NULL, NULL, NULL, 0},
     {"Eject", NULL, NULL, NULL, 0},

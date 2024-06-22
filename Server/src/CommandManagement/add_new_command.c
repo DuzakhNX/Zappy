@@ -20,6 +20,8 @@ void add_new_command(player_t *player, command_t *new, char **args)
         player->command[i] = malloc(sizeof(*player->command[i]));
         player->command[i]->cmd = new->cmd;
         player->command[i]->function = new->function;
+        player->command[i]->second_function = new->second_function;
+        player->command[i]->exec_time = new->exec_time;
     }
     player->command[i]->args = malloc(sizeof(char *) * (nb_args + 1));
     for (j = 0; args[j]; j++)
