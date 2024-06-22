@@ -6,6 +6,7 @@
 */
 
 #include "input.hpp"
+#include "tiles.hpp"
 
 Contenter contenter;
 Vector2i heroAnim(0, Down);
@@ -72,43 +73,6 @@ void animPlayer()
     }
 }
 
-// void renderWorld(sf::RenderWindow& window, const std::vector<std::vector<std::string>>& map,
-//     int mapWidth, int mapHeight) {
-//     int rows = map.size();
-//     int cols = map[0].size();
-
-//     float tileWidth = static_cast<float>(mapWidth) / cols;
-//     float tileHeight = static_cast<float>(mapHeight) / rows;
-
-//     float offsetX = (WIN_WIDTH - mapWidth) / 2;
-//     float offsetY = (WIN_HEIGHT - mapHeight) / 2;
-
-//     for (int i = 0; i < cols; ++i) {
-//         for (int j = 0; j < rows; ++j) {
-//             sf::RectangleShape tile(sf::Vector2f(tileWidth, tileHeight));
-//             tile.setPosition(offsetX + i * tileWidth, offsetY + j * tileHeight);
-//             tile.setFillColor(sf::Color::Green);
-//             tile.setOutlineThickness(1);
-//             tile.setOutlineColor(sf::Color::Black);
-//             window.draw(tile);
-
-//             if (!map[j][i].empty()) {
-//                 sf::Text text;
-//                 sf::Font font;
-//                 if (!font.loadFromFile("font/font.ttf")) {
-//                     std::cout << "Erreur chargement police" << std::endl;
-//                 }
-//                 text.setFont(font);
-//                 text.setString(map[j][i]);
-//                 text.setCharacterSize(12);
-//                 text.setFillColor(sf::Color::White);
-//                 text.setPosition(offsetX + i * tileWidth, offsetY + j * tileHeight);
-//                 window.draw(text);
-//             }
-//         }
-//     }
-// }
-
 // void draw_map(sf::RenderWindow& window)
 // {
 //     window.clear(Color::Black);
@@ -140,30 +104,97 @@ void animPlayer()
 //     }
 // }
 
-void draw_map(sf::RenderWindow *window, mapdata_t *mapData) {
-    
-    const int tileSize = 50;
-    float offsetX = WIN_WIDTH / 2 - (mapData->width * tileSize) / 8;
-    float offsetY = WIN_HEIGHT / 2 - (mapData->height * tileSize) / 8;
+void fillScreenWithSprite(sf::RenderWindow *window) {
 
-    for (int y = 0; y < mapData->height; ++y) {
-        for (int x = 0; x < mapData->width; ++x) {
-            sf::ConvexShape tile;
-            tile.setPointCount(4);
-            tile.setPoint(0, sf::Vector2f((x - y) * tileSize / 2 + offsetX, (x + y) * tileSize / 4 + offsetY));
-            tile.setPoint(1, sf::Vector2f((x - y + 1) * tileSize / 2 + offsetX, (x + y) * tileSize / 4 + offsetY));
-            tile.setPoint(2, sf::Vector2f((x - y + 1) * tileSize / 2 + offsetX, (x + y + 1) * tileSize / 4 + offsetY));
-            tile.setPoint(3, sf::Vector2f((x - y) * tileSize / 2 + offsetX, (x + y + 1) * tileSize / 4 + offsetY));
+    sf::Texture spriteTexture;
+    if (!spriteTexture.loadFromFile("images/Water.jpg")) {
+        std::cerr << "Failed to load sprite texture" << std::endl;
+        return;
+    }
+    sf::Sprite sprite(spriteTexture);
+    sf::Vector2u textureSize = sprite.getTexture()->getSize();
+    int spriteWidth = textureSize.x;
+    int spriteHeight = textureSize.y;
 
-            if ((x + y) % 2 == 0) {
-                tile.setFillColor(sf::Color(200, 200, 200));
-            } else {
-                tile.setFillColor(sf::Color(150, 150, 150));
+    for (int y = 0; y < WIN_HEIGHT; y += spriteHeight) {
+        for (int x = 0; x < WIN_WIDTH; x += spriteWidth) {
+            sprite.setPosition(static_cast<float>(x), static_cast<float>(y));
+            window->draw(sprite);
+        }
+    }
+}
+
+void displayResources(sf::RenderWindow *window, const Resources& resources) {
+    sf::Font font;
+    if (!font.loadFromFile("font/arial.ttf")) {
+        std::cerr << "Failed to load font" << std::endl;
+        return;
+    }
+
+    sf::Text text;
+    text.setFont(font);
+    text.setCharacterSize(14);
+    text.setFillColor(sf::Color::Black);
+
+    std::stringstream ss;
+    ss << "Food: " << resources.food << "\n"
+       << "Linemate: " << resources.linemate << "\n"
+       << "Deraumere: " << resources.deraumere << "\n"
+       << "Sibur: " << resources.sibur << "\n"
+       << "Mendiane: " << resources.mendiane << "\n"
+       << "Phiras: " << resources.phiras << "\n"
+       << "Thystame: " << resources.thystame << "\n";
+
+    text.setString(ss.str());
+    text.setPosition(300, 50);
+
+    window->draw(text);
+}
+
+void parse_tna_message(const std::string& message, TeamData* teamData) {
+    std::istringstream stream(message);
+    std::string command, teamName;
+
+    stream >> command;
+    if (command == "tna") {
+        while (stream >> teamName) {
+            teamData->teamNames.push_back(teamName);
+        }
+    }
+}
+
+void parse_ppo_message(const std::string& message, std::vector<PlayerData>& players) {
+    std::istringstream stream(message);
+    std::string command;
+    int id, x, y, orientation;
+
+    stream >> command >> id >> x >> y >> orientation;
+
+    if (command == "ppo") {
+        for (auto& player : players) {
+            if (player.id == id) {
+                player.x = x;
+                player.y = y;
+                player.orientation = orientation;
+                break;
             }
+        }
+    }
+}
 
-            tile.setOutlineThickness(1);
-            tile.setOutlineColor(sf::Color::Black);
-            window->draw(tile);
+void parse_plv_message(const std::string& message, std::vector<PlayerData>& players) {
+    std::istringstream stream(message);
+    std::string command;
+    int id, level;
+
+    stream >> command >> id >> level;
+
+    if (command == "plv") {
+        for (auto& player : players) {
+            if (player.id == id) {
+                player.level = level;
+                break;
+            }
         }
     }
 }
