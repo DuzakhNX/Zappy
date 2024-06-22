@@ -93,3 +93,5 @@ void plv(zappy_t *, player_t *, char **);
 void ppo(zappy_t *, player_t *, char **);
 void sgt(zappy_t *, player_t *, char **);
 void tna(zappy_t *, player_t *, char **);
+void verify_limit(zappy_t *, player_t *);
+void change_direction(player_t *, mouvement_t);
