@@ -36,8 +36,6 @@ static command_t PLAYER_COMMANDS[] = {
     {"Take", NULL, NULL},
     {"Set", NULL, NULL},
     {"Incantation", NULL, NULL},
-    {"Hatch", NULL, NULL},
-    {"fake_end", NULL, NULL},
     {NULL, NULL, NULL}
 };
 
