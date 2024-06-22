@@ -1,0 +1,55 @@
+/*
+** EPITECH PROJECT, 2024
+** Epitech YEP Zappy
+** File description:
+** Structure de gestion de l'inventaire
+*/
+
+#pragma once
+#include "./header.h"
+
+typedef struct zappy_s zappy_t;
+typedef struct inventory_s inventory_t;
+typedef struct player_s player_t;
+typedef struct position_s position_t;
+typedef struct server_s server_t;
+typedef struct client_s client_t;
+typedef struct command_s command_t;
+typedef enum inv_s inv_t;
+
+typedef enum inv_s {
+    FOOD,
+    LINEMATE,
+    DERAUMERE,
+    SIBUR,
+    MENDIANE,
+    PHIRAS,
+    THYSTAME,
+    NONE
+} inv_t;
+
+typedef struct {
+    const char *elem;
+    double value;
+} density;
+
+static const density densite[8] = {
+    {"FOOD", 0.5},
+    {"LINEMATE", 0.3},
+    {"DERAUMERE", 0.15},
+    {"SIBUR", 0.1},
+    {"MENDIANE", 0.1},
+    {"PHIRAS", 0.08},
+    {"THYSTAME", 0.05},
+    {"NONE", -0.9}
+};
+
+typedef struct inventory_s {
+    int linemate;
+    int deraumere;
+    int sibur;
+    int mendiane;
+    int phiras;
+    int thystame;
+    int food;
+} inventory_t;
