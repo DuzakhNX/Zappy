@@ -2,17 +2,13 @@
 #include <SFML/Window.hpp>
 
 int main() {
-    // Create a window
     sf::RenderWindow window(sf::VideoMode(800, 600), "SFML Window with View Movement and Zoom");
 
-    // Create a view
     sf::View view = window.getDefaultView();
 
-    // Movement and zoom factors
-    const float moveSpeed = 200.0f; // units per second
+    const float moveSpeed = 200.0f;
     const float zoomFactor = 1.1f;
 
-    // Clock for delta time
     sf::Clock clock;
 
     while (window.isOpen()) {
@@ -26,10 +22,8 @@ int main() {
             }
         }
 
-        // Get delta time
         float deltaTime = clock.restart().asSeconds();
 
-        // Handle keyboard input for view movement
         if (sf::Keyboard::isKeyPressed(sf::Keyboard::W)) {
             view.move(0, -moveSpeed * deltaTime);
         }
@@ -43,7 +37,6 @@ int main() {
             view.move(moveSpeed * deltaTime, 0);
         }
 
-        // Handle keyboard input for view zoom
         if (sf::Keyboard::isKeyPressed(sf::Keyboard::Up)) {
             view.zoom(1.0f / zoomFactor);
         }
@@ -51,20 +44,15 @@ int main() {
             view.zoom(zoomFactor);
         }
 
-        // Set the view
         window.setView(view);
 
-        // Clear the window
         window.clear(sf::Color::Black);
 
-        // Draw everything here
-        // For example, you can draw a rectangle to see the effect of zoom and movement
         sf::RectangleShape rectangle(sf::Vector2f(100, 100));
         rectangle.setFillColor(sf::Color::Green);
-        rectangle.setPosition(350, 250); // Center the rectangle
+        rectangle.setPosition(350, 250);
         window.draw(rectangle);
 
-        // Display the window
         window.display();
     }
 
