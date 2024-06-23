@@ -40,8 +40,6 @@ void initialise_players(int nbclients, zappy_t *zappy)
         {
             player_t *temp = (player_t *)malloc(sizeof(player_t));
             new_player(temp, zappy->teams[i], zappy);
-            temp->position.x = -1;
-            temp->position.y = -1;
             SLIST_INSERT_HEAD(&zappy->head, temp, next);
         }
     }

@@ -7,6 +7,34 @@
 
 #include "../../include/zappy.h"
 
+void add_command_priority(player_t *player, command_t *new, char **args)
+{
+    int i = 0;
+    int j = 0;
+
+    for (i = 0; player->command[i]; i++);
+    for (; i != 0; i--) {
+        if (i == 9) {
+            free(player->command[i]);
+            player->command[i] = NULL;
+        }
+        player->command[i] = player->command[i - 1];
+    }
+    if (!player->command[0]) {
+        player->command[0] = malloc(sizeof(*player->command[0]));
+        player->command[0]->cmd = new->cmd;
+        player->command[0]->function = new->function;
+        player->command[0]->second_function = new->second_function;
+        player->command[0]->exec_time = new->exec_time;
+    }
+    player->command[0]->args = malloc(sizeof(char *) * (count_args(args) + 1));
+    if (args) {
+        for (j = 0; args[j]; j++)
+            player->command[i]->args[j] = strdup(args[j]);
+    }
+    player->command[i]->args[j] = NULL;
+}
+
 void add_new_command(player_t *player, command_t *new, char **args)
 {
     int i = 0;

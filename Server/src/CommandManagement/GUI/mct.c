@@ -14,7 +14,7 @@ void mct(zappy_t *zappy, player_t *player, char **args)
 
     for (int i = 0; i != zappy->map.height; i++) {
         for (int j = 0; j != zappy->map.width; j++) {
-            sprintf(str, "bct %d %d %d %d %d %d %d %d %d |", j, i,
+            sprintf(str, "bct %d %d %d %d %d %d %d %d %d \n", j, i,
             zappy->map.tiles[i][j].food,
             zappy->map.tiles[i][j].linemate,
             zappy->map.tiles[i][j].deraumere,
