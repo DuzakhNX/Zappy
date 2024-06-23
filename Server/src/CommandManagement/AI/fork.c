@@ -12,7 +12,7 @@ void first_fork(zappy_t *zappy, player_t *player, char **args)
     player->start = clock();
 }
 
-void fork(zappy_t *zappy, player_t *player, char **args)
+void forke(zappy_t *zappy, player_t *player, char **args)
 {
     char str[128];
     char ok[8] = "ok\n";
@@ -20,7 +20,7 @@ void fork(zappy_t *zappy, player_t *player, char **args)
 
     new_egg(egg, player->team_name, zappy, player->position);
     memmove(player->message + strlen(player->message), ok, strlen(ok) + 1);
-    add_command_priority(egg, NULL, &PLAYER_COMMANDS[8]);
+    add_command_priority(egg, &PLAYER_COMMANDS[8], NULL);
     egg->start = clock();
     SLIST_INSERT_HEAD(&zappy->head, egg, next);
     zappy->player_id++;

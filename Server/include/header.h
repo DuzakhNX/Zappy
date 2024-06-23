@@ -115,7 +115,7 @@ void right(zappy_t *, player_t *, char **);
 void first_connect_nbr(zappy_t *, player_t *, char **);
 void connect_nbr(zappy_t *, player_t *, char **);
 void first_fork(zappy_t *, player_t *, char **);
-void fork(zappy_t *, player_t *, char **);
+void forke(zappy_t *, player_t *, char **);
 void hatching(zappy_t *, player_t *, char **);
 void first_eject(zappy_t *, player_t *, char **);
 void eject(zappy_t *, player_t *, char **);

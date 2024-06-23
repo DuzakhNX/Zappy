@@ -44,7 +44,7 @@ static command_t PLAYER_COMMANDS[] = {
     {"Inventory", first_inventory, inventory, NULL, 1},
     {"Broadcast", first_broadcast, broadcast, NULL, 7},
     {"Connect_nbr", first_connect_nbr, connect_nbr, NULL, 0},
-    {"Fork", first_fork, fork, NULL, 42},
+    {"Fork", first_fork, forke, NULL, 42},
     {"Closegg", NULL, hatching, NULL, 600},
     {"Eject", first_eject, eject, NULL, 7},
     {"Take", NULL, NULL, NULL, 0},

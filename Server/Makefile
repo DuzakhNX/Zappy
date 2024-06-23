@@ -18,6 +18,10 @@ SRC	=	./src/ClientManagement/accept_connexion.c	\
 		./src/CommandManagement/AI/look.c			\
 		./src/CommandManagement/AI/move.c			\
 		./src/CommandManagement/AI/right.c			\
+		./src/CommandManagement/AI/fork.c			\
+		./src/CommandManagement/AI/connect.c		\
+		./src/CommandManagement/AI/hatching.c		\
+		./src/CommandManagement/AI/eject.c			\
 		./src/CommandManagement/GUI/bct.c			\
 		./src/CommandManagement/GUI/mct.c			\
 		./src/CommandManagement/GUI/msz.c			\
