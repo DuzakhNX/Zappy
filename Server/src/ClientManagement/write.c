@@ -47,7 +47,7 @@ void write_client(server_t *server, fd_set *writefds)
     client_t *tmp = malloc(sizeof(client_t));
 
     SLIST_FOREACH(tmp, &server->head, next) {
-        if (FD_ISSET(tmp->fd, writefds) && !tmp->disconnected) {
+        if (!tmp->disconnected) {
             write_buffer(tmp);
         }
     }
