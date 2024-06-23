@@ -203,3 +203,14 @@ class ZappyAI:
         for move in moves:
             self.send_command(move)
             time.sleep(0.1)
+
+    def main_loop(self):
+        while True:
+            look_response = self.look_around()
+            print(f"Look response: {look_response}")
+            vision = self.parse_look_response(look_response)
+            inventory_response = self.check_inventory()
+            print(f"Inventory response: {inventory_response}")
+            self.inventory = self.parse_inventory_response(inventory_response)
+            self.decide_next_action(vision, self.inventory)
+            time.sleep(0.1)
