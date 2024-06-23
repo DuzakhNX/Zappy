@@ -108,3 +108,11 @@ class ZappyAI:
 
     def start_incantation(self):
         return self.send_command('Incantation')
+
+    def collect_resource(self, resource, vision):
+        for i, cell in enumerate(vision):
+            if resource in cell:
+                self.move_to_cell(i)
+                self.take_object(resource)
+                return
+        self.move_forward()
