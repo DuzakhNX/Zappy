@@ -12,7 +12,6 @@ def main():
     ai = ZappyAI(args.host, args.port, args.team_name)
     try:
         ai.connect()
-        ai.main_loop()
     except Exception as e:
         print(f"An error occurred: {e}")
     finally:
