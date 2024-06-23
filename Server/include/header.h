@@ -111,3 +111,5 @@ void first_look(zappy_t *, player_t *, char **);
 void look(zappy_t *, player_t *, char **);
 void first_right(zappy_t *, player_t *, char **);
 void right(zappy_t *, player_t *, char **);
+void first_connect_nbr(zappy_t *, player_t *, char **);
+void connect_nbr(zappy_t *, player_t *, char **);
