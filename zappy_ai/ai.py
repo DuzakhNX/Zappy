@@ -134,3 +134,26 @@ class ZappyAI:
     def parse_look_response(self, response):
         response = response.strip().lstrip('{').rstrip('}')
         return [cell.split() for cell in response.split(', ')]
+
+    def decide_next_action(self, vision, inventory):
+        required_resources = {
+            1: {},
+            2: {'linemate': 1},
+            3: {'linemate': 1, 'deraumere': 1, 'sibur': 1},
+            4: {'linemate': 2, 'sibur': 1, 'phiras': 2},
+            5: {'linemate': 1, 'deraumere': 1, 'sibur': 2, 'phiras': 1},
+            6: {'linemate': 1, 'deraumere': 2, 'sibur': 1, 'mendiane': 3},
+            7: {'linemate': 1, 'deraumere': 2, 'sibur': 3, 'phiras': 1},
+            8: {'linemate': 2, 'deraumere': 2, 'sibur': 2, 'mendiane': 2, 'phiras': 2, 'thystame': 1},
+        }
+
+        needed_resources = required_resources.get(self.current_level, {})
+        for resource, amount in needed_resources.items():
+            if inventory.get(resource, 0) < amount:
+                self.collect_resource(resource, vision)
+                return
+
+        if inventory.get('food', 0) < 5:
+            self.collect_resource('food', vision)
+        else:
+            self.check_incantation()
