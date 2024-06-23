@@ -130,3 +130,7 @@ class ZappyAI:
             except ValueError as e:
                 print(f"Error parsing item '{item}': {e}")
         return inventory
+
+    def parse_look_response(self, response):
+        response = response.strip().lstrip('{').rstrip('}')
+        return [cell.split() for cell in response.split(', ')]
