@@ -116,3 +116,17 @@ class ZappyAI:
                 self.take_object(resource)
                 return
         self.move_forward()
+
+    def parse_inventory_response(self, response):
+        print(f"Parsing inventory response: {response}")
+        response = response.strip().lstrip('{').rstrip('}')
+        inventory = {}
+        for item in response.split(', '):
+            try:
+                item = item.strip('[] ')
+                key, value = item.split()
+                value = ''.join(filter(str.isdigit, value))
+                inventory[key] = int(value)
+            except ValueError as e:
+                print(f"Error parsing item '{item}': {e}")
+        return inventory
