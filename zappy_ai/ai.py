@@ -214,3 +214,9 @@ class ZappyAI:
             self.inventory = self.parse_inventory_response(inventory_response)
             self.decide_next_action(vision, self.inventory)
             time.sleep(0.1)
+    
+    def close(self):
+        try:
+            self.sock.close()
+        except Exception as e:
+            print(f"An error occurred while closing the socket: {e}")
