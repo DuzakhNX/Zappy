@@ -27,7 +27,7 @@ bool execute_function(zappy_t *zappy, player_t *player)
 void execute_second_function(zappy_t *zappy, player_t *player)
 {
     long int start = clock();
-    double waiting = (start - player->start) / CLOCKS_PER_SEC;
+    double waiting = (start - player->start) / 1000;
 
     if (waiting >= (player->command[0]->exec_time / zappy->freq)) {
         player->command[0]->second_function(
@@ -51,7 +51,7 @@ void execute(zappy_t *zappy, player_t *player)
 void player_eat(zappy_t *zappy, player_t *player)
 {
     long int start = clock();
-    double waiting = (start - player->eat_time) / CLOCKS_PER_SEC;
+    double waiting = (start - player->eat_time) / 1000;
 
     printf("Time remain to eat for player %d is waiting since %f and his food remaining is %d\n", player->id, waiting, player->inventory.food);
     if (waiting >= (126 / zappy->freq)) {
