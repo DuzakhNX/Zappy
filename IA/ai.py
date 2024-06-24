@@ -110,11 +110,21 @@ class ZappyAI:
         return self.send_command('Incantation')
 
     def collect_resource(self, resource, vision):
+        print(f"Want to collect resource: {resource}")
         for i, cell in enumerate(vision):
+            print(f"Checking cell {i}: {cell}")
             if resource in cell:
-                self.move_to_cell(i)
-                self.take_object(resource)
-                return
+                if i == 0:
+                    print(f"Resource {resource} in cell.")
+                    self.take_object(resource)
+                    return
+                else:
+                    print(f"Resource {resource} found in cell {i}.")
+                    self.move_to_cell(i)
+                    time.sleep(0.7)
+                    self.take_object(resource)
+                    return
+        print(f"Resource {resource} not found in vision, moving forward.")
         self.move_forward()
 
     def parse_inventory_response(self, response):
@@ -202,7 +212,7 @@ class ZappyAI:
 
         for move in moves:
             self.send_command(move)
-            time.sleep(0.1)
+            time.sleep(0.5)
 
     def main_loop(self):
         while True:
