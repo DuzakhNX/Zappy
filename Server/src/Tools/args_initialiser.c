@@ -193,3 +193,27 @@ bool is_valid_team_name(zappy_t *zappy, char *team_name)
     }
     return false;
 }
+
+const char *inventaire[] = {
+    "food",
+    "linemate",
+    "deraumere",
+    "sibur",
+    "mendiane",
+    "phiras",
+    "thystame",
+    NULL
+};
+
+inv_t get_inventory(char *inv)
+{
+    size_t i = 0;
+
+    if (!inv)
+        return NONE;
+    for (; inventaire[i]; i++) {
+        if (strcmp(inventaire[i], inv) == 0)
+            break;
+    }
+    return i;
+}

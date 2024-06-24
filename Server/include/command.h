@@ -47,8 +47,8 @@ static command_t PLAYER_COMMANDS[] = {
     {"Fork", first_fork, forke, NULL, 42},
     {"Closegg", NULL, hatching, NULL, 600},
     {"Eject", first_eject, eject, NULL, 7},
-    {"Take", NULL, NULL, NULL, 0},
-    {"Set", NULL, NULL, NULL, 0},
+    {"Take", first_take, take, NULL, 0},
+    {"Set", first_set, set, NULL, 0},
     {"Incantation", NULL, NULL, NULL, 0},
     {NULL, NULL, NULL, NULL, 0}
 };
