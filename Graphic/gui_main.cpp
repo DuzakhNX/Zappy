@@ -51,7 +51,7 @@ void parse_bct_message(const std::string& message, mapdata_t *mapData) {
     std::string command;
     int x, y;
     Resources resources;
-    std::cout << "the got message in parse_bct_message: " << message << std::endl;
+    //std::cout << "the got message in parse_bct_message: " << message << std::endl;
 
     stream >> command >> x >> y >> resources.food >> resources.linemate >> resources.deraumere
            >> resources.sibur >> resources.mendiane >> resources.phiras >> resources.thystame;
@@ -66,7 +66,7 @@ void handle_server_messages(const std::vector<std::string>& messages, mapdata_t 
 
     //std::cout << "Received from server in handle_server_messages function 2 argv for loop all msg: " << messages << std::endl;
     for (const std::string& message : messages) {
-        std::cout << "Received from server in handle_server_messages function 2 argv for loop: " << message << std::endl;
+        //std::cout << "Received from server in handle_server_messages function 2 argv for loop: " << message << std::endl;
         if (message.substr(0, 3) == "bct") {
             parse_bct_message(message, mapData);
         }
@@ -76,7 +76,7 @@ void handle_server_messages(const std::vector<std::string>& messages, mapdata_t 
 void handle_server_messages(const std::vector<std::string>& messages, mapdata_t* mapData,
     TeamData* teamData, std::vector<PlayerData>& players) {
     for (const std::string& message : messages) {
-        std::cout << "Received from server in handle_server_messages function 4 argv for loop: " << message << std::endl;
+        //std::cout << "Received from server in handle_server_messages function 4 argv for loop: " << message << std::endl;
         if (message.substr(0, 3) == "bct") {
             parse_bct_message(message, mapData);
         } else if (message.substr(0, 3) == "tna") {
@@ -92,8 +92,8 @@ void handle_server_messages(const std::vector<std::string>& messages, mapdata_t*
 
 void draw_map(sf::RenderWindow* window, mapdata_t* mapData,
     const std::unordered_map<std::string, sf::Texture>& textures) {
-    const int tileSize = 20; // Size of the tile
-    const int spacing = 500; // Spacing between tiles
+    const int tileSize = 20;
+    const int spacing = 500;
     sf::Texture tileTexture;
     if (!tileTexture.loadFromFile("images/tiles4.png")) {
         std::cerr << "Failed to load tile texture" << std::endl;
@@ -116,35 +116,11 @@ void draw_map(sf::RenderWindow* window, mapdata_t* mapData,
     }
 }
 
-void sendMessageAfterDelay(sf::TcpSocket* socket, mapdata_t* map) {
-    //1
-    //sf::sleep(sf::milliseconds(500));
+void sendMessageAfterDelay(sf::TcpSocket* socket) {
     std::string message = "mct\n";
     if (socket->send(message.c_str(), message.size()) != sf::Socket::Done) {
         std::cerr << "Failed to send message" << std::endl;
         return;
-    }
-    //sf::sleep(sf::milliseconds(1000));
-    std::size_t received;
-    char buffer[1000000];
-    sf::Socket::Status receiveStatus = socket->receive(buffer, sizeof(buffer) - 1, received);
-    sf::sleep(sf::milliseconds(1000));
-    if (receiveStatus == sf::Socket::Done) {
-        buffer[received] = '\0';
-        std::cout << "Received from server in send message after delay function: " << buffer << std::endl;
-
-        std::istringstream iss(buffer);
-        std::vector<std::string> messages;
-        std::string msg;
-        while (std::getline(iss, msg)) {
-            if (!msg.empty()) {
-                messages.push_back(msg);
-            }
-        }
-
-        handle_server_messages(messages, map);
-    } else {
-        std::cerr << "Failed to receive data from server" << std::endl;
     }
 }
 
@@ -206,15 +182,13 @@ int gui_server(const std::string& machine, unsigned short port, mapdata_t *map) 
 
 
     get_map_size(&socket, map);
-    //std::cout << "msz sent successfully yes" << std::endl;
-    //sf::sleep(sf::milliseconds(500));
 
-    sendMessageAfterDelay(&socket, map);
+    sendMessageAfterDelay(&socket);
     
     sf::RenderWindow window(sf::VideoMode(WIN_WIDTH, WIN_HEIGHT), "SFML Client");
     sf::View view = window.getDefaultView();
 
-    const float moveSpeed = 200.0f;
+    const float moveSpeed = 300.0f;
     const float zoomFactor = 1.1f;
     sf::Clock clock;
 
@@ -235,23 +209,23 @@ int gui_server(const std::string& machine, unsigned short port, mapdata_t *map) 
 
         float deltaTime = clock.restart().asSeconds();
 
-        if (sf::Keyboard::isKeyPressed(sf::Keyboard::W)) {
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Down)) {
             view.move(0, -moveSpeed * deltaTime);
         }
-        if (sf::Keyboard::isKeyPressed(sf::Keyboard::S)) {
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Up)) {
             view.move(0, moveSpeed * deltaTime);
         }
         if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left)) {
-            view.move(-moveSpeed * deltaTime, 0);
-        }
-        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right)) {
             view.move(moveSpeed * deltaTime, 0);
         }
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right)) {
+            view.move(-moveSpeed * deltaTime, 0);
+        }
 
-        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Up)) {
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Add)) {
             view.zoom(1.0f / zoomFactor);
         }
-        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Down)) {
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Subtract)) {
             view.zoom(zoomFactor);
         }
 
@@ -260,6 +234,27 @@ int gui_server(const std::string& machine, unsigned short port, mapdata_t *map) 
         fillScreenWithSprite(&window);
 
         window.setView(view);
+
+        char buffer[1000000];
+        std::size_t received;
+        socket.setBlocking(false);
+        sf::Socket::Status receiveStatus = socket.receive(buffer, sizeof(buffer) - 1, received);
+        if (receiveStatus == sf::Socket::Done) {
+            buffer[received] = '\0';
+            std::istringstream iss(buffer);
+            std::vector<std::string> messages;
+            std::string msg;
+            while (std::getline(iss, msg)) {
+                if (!msg.empty()) {
+                    messages.push_back(msg);
+                }
+            }
+            handle_server_messages(messages, map);
+        } else if (receiveStatus == sf::Socket::NotReady) {
+            // No data available, continue
+        } else {
+            std::cerr << "Failed to receive data from server" << std::endl;
+        }
 
         if (map->width > 0 && map->height > 0) {
             draw_map(&window, map, textures);
