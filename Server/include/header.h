@@ -128,3 +128,7 @@ void first_take(zappy_t *, player_t *, char **);
 void take(zappy_t *, player_t *, char **);
 void first_set(zappy_t *, player_t *, char **);
 void set(zappy_t *, player_t *, char **);
+int player_in_tile(zappy_t *, position_t, int);
+void first_incantation(zappy_t *, player_t *, char **);
+void incantation(zappy_t *, player_t *, char **);
+void freeze_incantation(zappy_t *, player_t *, char **);

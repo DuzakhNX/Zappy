@@ -217,3 +217,17 @@ inv_t get_inventory(char *inv)
     }
     return i;
 }
+
+int player_in_tile(zappy_t *zappy, position_t pos, int lvl)
+{
+    int i = 0;
+    player_t *tmp = malloc(sizeof(player_t));
+
+    SLIST_FOREACH(tmp, &zappy->head, next) {
+        if (tmp->position.x == pos.x &&
+            tmp->position.y == pos.y &&
+            tmp->level == lvl)
+            i++;
+    }
+    return i;
+}

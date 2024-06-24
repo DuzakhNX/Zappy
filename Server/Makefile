@@ -25,6 +25,7 @@ SRC	=	./src/ClientManagement/accept_connexion.c	\
 		./src/CommandManagement/AI/inventory_tool.c	\
 		./src/CommandManagement/AI/set.c			\
 		./src/CommandManagement/AI/take.c			\
+		./src/CommandManagement/AI/incantation.c	\
 		./src/CommandManagement/GUI/bct.c			\
 		./src/CommandManagement/GUI/mct.c			\
 		./src/CommandManagement/GUI/msz.c			\

@@ -77,3 +77,19 @@ void update_inv(zappy_t *zappy, player_t *player, inventory_t all)
     all.food, all.linemate, all.deraumere, all.sibur, all.mendiane, all.phiras, all.thystame);
     add_info_to_gui(zappy, str);
 }
+
+void use_inv_for_incantation(zappy_t *zappy, inventory_t *inv, int lvl)
+{
+    collect_inv(inv, LINEMATE, linemate_required[lvl - 1]);
+    collect_inv(inv, DERAUMERE, deraumere_required[lvl - 1]);
+    collect_inv(inv, SIBUR, sibur_required[lvl - 1]);
+    collect_inv(inv, MENDIANE, mendiane_required[lvl - 1]);
+    collect_inv(inv, PHIRAS, phiras_required[lvl - 1]);
+    collect_inv(inv, THYSTAME, thystame_required[lvl - 1]);
+    drop_inv(&zappy->inventory, LINEMATE, linemate_required[lvl - 1]);
+    drop_inv(&zappy->inventory, DERAUMERE, deraumere_required[lvl - 1]);
+    drop_inv(&zappy->inventory, SIBUR, sibur_required[lvl - 1]);
+    drop_inv(&zappy->inventory, MENDIANE, mendiane_required[lvl - 1]);
+    drop_inv(&zappy->inventory, PHIRAS, phiras_required[lvl - 1]);
+    drop_inv(&zappy->inventory, THYSTAME, thystame_required[lvl - 1]);
+}

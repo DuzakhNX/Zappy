@@ -48,6 +48,14 @@ static const density densite[8] = {
     {"NONE", -0.9}
 };
 
+static const int player_required[] = {1, 2, 2, 4, 4, 6, 6};
+static const int linemate_required[] = {1, 1, 2, 1, 1, 1, 2};
+static const int deraumere_required[] = {0, 1, 0, 1, 2, 2, 2};
+static const int sibur_required[] = {0, 1, 1, 2, 1, 3, 2};
+static const int mendiane_required[] = {0, 0, 0, 0, 3, 0, 2};
+static const int phiras_required[] = {0, 0, 2, 1, 0, 1, 2};
+static const int thystame_required[] = {0, 0, 0, 0, 0, 0, 1};
+
 typedef struct inventory_s {
     int linemate;
     int deraumere;
