@@ -26,7 +26,8 @@ bool execute_function(zappy_t *zappy, player_t *player)
 
 void execute_second_function(zappy_t *zappy, player_t *player)
 {
-    double waiting = (clock() - player->start) / CLOCKS_PER_SEC;
+    long int start = clock();
+    double waiting = (start - player->start) / CLOCKS_PER_SEC;
 
     if (waiting >= (player->command[0]->exec_time / zappy->freq)) {
         player->command[0]->second_function(
@@ -49,12 +50,14 @@ void execute(zappy_t *zappy, player_t *player)
 
 void player_eat(zappy_t *zappy, player_t *player)
 {
-    double waiting = (clock() - player->eat_time) / CLOCKS_PER_SEC;
+    long int start = clock();
+    double waiting = (start - player->eat_time) / CLOCKS_PER_SEC;
 
+    printf("Time remain to eat for player %d is waiting since %f and his food remaining is %d\n", player->id, waiting, player->inventory.food);
     if (waiting >= (126 / zappy->freq)) {
         player->inventory.food--;
         if (player->inventory.food == 0) {
-            ;//mort;
+            player_death(zappy, player, NULL);
         } else
             player->eat_time = clock();
     }
@@ -68,8 +71,7 @@ void execute_command(zappy_t *zappy)
     SLIST_FOREACH(tmp, &zappy->head, next) {
         if (tmp->command[0] != NULL)
             execute(zappy, tmp);
-        if (strcmp(tmp->team_name, "GUI") &&
-        tmp->statut == VIVANT)
+        if (strcmp(tmp->team_name, "GUI") != 0 && tmp->statut == VIVANT)
             player_eat(zappy, tmp);
     }
 }
