@@ -133,3 +133,4 @@ int player_in_tile(zappy_t *, position_t, int);
 void first_incantation(zappy_t *, player_t *, char **);
 void incantation(zappy_t *, player_t *, char **);
 void freeze_incantation(zappy_t *, player_t *, char **);
+void player_death(zappy_t *, player_t *, char **);

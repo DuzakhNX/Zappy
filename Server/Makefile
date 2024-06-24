@@ -45,6 +45,7 @@ SRC	=	./src/ClientManagement/accept_connexion.c	\
 		./src/PlayerManagement/disconnect.c			\
 		./src/PlayerManagement/execute_command.c	\
 		./src/PlayerManagement/new_player.c			\
+		./src/PlayerManagement/player_death.c		\
 		./src/Tools/args_initialiser.c				\
 		./src/generate_ressource.c					\
 		./src/main.c								\
