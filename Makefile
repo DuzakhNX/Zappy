@@ -7,7 +7,7 @@
 
 SERVER	=	./Server
 
-AI	=	./zappy_ai
+AI	=	./Ai
 
 GUI	=	./Graphic
 

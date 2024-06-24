@@ -16,7 +16,7 @@ CPPFLAGS = -std=c++20 -Wall -Wextra -Werror
 
 OBJ	=	$(SRC:.cpp=.o)
 
-NAME	=	zappy_gui
+NAME	=	../zappy_gui
 
 all:	$(NAME)
 

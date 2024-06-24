@@ -50,7 +50,7 @@ SRC	=	./src/ClientManagement/accept_connexion.c	\
 		./src/main.c								\
 		./src/start_zappy.c
 
-NAME	=	zappy_server
+NAME	=	../zappy_server
 
 all:
 	gcc -o $(NAME) $(SRC)

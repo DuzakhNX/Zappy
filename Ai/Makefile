@@ -1,6 +1,6 @@
 SOURCE = main.py
 
-BINARY = zappy_ai
+BINARY = ../zappy_ai
 
 all: $(BINARY)
 
