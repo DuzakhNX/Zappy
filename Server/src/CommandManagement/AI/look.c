@@ -12,8 +12,6 @@ void first_look(zappy_t *zappy, player_t *player, char **args)
     char str[128];
 
     player->start = clock();
-    sprintf(str, "look %d\n", player->id);
-    add_info_to_gui(zappy, str);
 }
 
 void add_message(char *new, char *old)
