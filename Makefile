@@ -7,7 +7,7 @@
 
 SERVER	=	./Server
 
-AI	=	./Ai
+AI	=	./IA
 
 GUI	=	./Graphic
 

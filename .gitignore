@@ -1,0 +1,6 @@
+IA/__pycache__
+*.txt
+*.o
+zappy_server
+zappy_ai
+zappy_gui
