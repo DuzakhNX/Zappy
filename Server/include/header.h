@@ -124,6 +124,7 @@ bool remain_inv(inventory_t, inv_t, int);
 void collect_inv(inventory_t *, inv_t, int);
 void drop_inv(inventory_t *, inv_t, int);
 void update_inv(zappy_t *, player_t *, inventory_t);
+void use_inv_for_incantation(zappy_t *, inventory_t *, int);
 void first_take(zappy_t *, player_t *, char **);
 void take(zappy_t *, player_t *, char **);
 void first_set(zappy_t *, player_t *, char **);
