@@ -10,7 +10,7 @@
 void generate_ressources_time(zappy_t *zappy)
 {
     long int start = clock();
-    double waiting = (start - zappy->gen_time) / CLOCKS_PER_SEC;
+    double waiting = (start - zappy->gen_time) / 1000;
 
     if (waiting >= (20 / zappy->freq)) {
         generate_ressources(zappy);
