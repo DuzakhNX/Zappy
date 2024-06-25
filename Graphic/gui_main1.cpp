@@ -9,15 +9,6 @@
 #include <cstring>
 #include "tiles.hpp"
 
-void sendMessageAfterDelay(sf::TcpSocket* socket) {
-    //1
-    //sf::sleep(sf::milliseconds(500));
-    std::string message = "mct\n";
-    if (socket->send(message.c_str(), message.size()) != sf::Socket::Done) {
-        std::cerr << "Failed to send message" << std::endl;
-        return;
-    }
-}
 
 void get_map_size(sf::TcpSocket* socket, mapdata_t* map) {
     std::string message = "msz\n";
