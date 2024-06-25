@@ -1,0 +1,82 @@
+#include "header.hpp"
+#include "tiles.hpp"
+
+void draw_map(sf::RenderWindow* window, mapdata_t* mapData,
+    const std::unordered_map<std::string, sf::Texture>& textures, const std::vector<PlayerData>& players) {
+    const int tileSize = 20; // Size of the tile
+    const int spacing = 500; // Spacing between tiles
+    sf::Texture tileTexture;
+    sf::Font font;
+    sf::Text playerInfoText;
+
+    if (!font.loadFromFile("font/arial.ttf")) {
+        std::cerr << "Failed to load font" << std::endl;
+        return;
+    }
+
+    playerInfoText.setFont(font);
+    playerInfoText.setCharacterSize(20);
+    playerInfoText.setFillColor(sf::Color::Black);
+    playerInfoText.setString("Test Text");
+    playerInfoText.setPosition(10, 10);
+
+    if (!tileTexture.loadFromFile("images/tiles4.png")) {
+        std::cerr << "Failed to load tile texture" << std::endl;
+        return;
+    }
+
+    float offsetX = WIN_WIDTH / 2 - (mapData->width * (tileSize + spacing)) / 4;
+    float offsetY = WIN_HEIGHT / 2 - (mapData->height * (tileSize + spacing)) / 4;
+
+    for (int y = 0; y < mapData->height; ++y) {
+        for (int x = 0; x < mapData->width; ++x) {
+            Tile tile(tileTexture,
+                (x - y) * (tileSize + spacing) / 2 + offsetX,
+                (x + y) * (tileSize + spacing) / 4 + offsetY);
+            tile.setResources(mapData->tiles[y][x].resources, textures);
+
+            tile.draw(*window);
+        }
+    }
+    
+    sf::Vector2i mousePos = sf::Mouse::getPosition(*window);
+    sf::Vector2f worldPos = window->mapPixelToCoords(mousePos);
+    bool playerHovered = false;
+
+    sf::RectangleShape infoBackground(sf::Vector2f(200, 300));
+    infoBackground.setFillColor(sf::Color(200, 200, 200, 150));
+
+    for (const auto& player : players) {
+        float tileX = (player.x - player.y) * (tileSize + spacing) / 2 + offsetX + 175;
+        float tileY = (player.x + player.y) * (tileSize + spacing) / 4 + offsetY + 25;
+
+        sf::Sprite spriteCopy = player.sprite;
+        spriteCopy.setScale(3.5f, 3.5f);
+        spriteCopy.setPosition(tileX, tileY);
+        window->draw(spriteCopy);
+
+        sf::FloatRect playerBounds = spriteCopy.getGlobalBounds();
+
+        if (playerBounds.contains(worldPos)) {
+            playerInfoText.setString("ID: " + std::to_string(player.id) + 
+                                     "\nTeam: " + player.teamName + 
+                                     "\nLevel: " + std::to_string(player.level) +
+                                     "\nResources:" +
+                                     "\nFood: " + std::to_string(player.inventory.food) +
+                                     "\nLinemate: " + std::to_string(player.inventory.linemate) +
+                                     "\nDeraumere: " + std::to_string(player.inventory.deraumere) +
+                                     "\nSibur: " + std::to_string(player.inventory.sibur) + 
+                                     "\nMendiane: " + std::to_string(player.inventory.mendiane) + 
+                                     "\nPhiras: " + std::to_string(player.inventory.phiras) + 
+                                     "\nThystame: " + std::to_string(player.inventory.thystame));
+            playerInfoText.setPosition(worldPos.x + 20, worldPos.y + 20);
+            infoBackground.setPosition(worldPos.x + 10, worldPos.y + 10);
+            playerHovered = true;
+        }
+    }
+
+    if (playerHovered) {
+        window->draw(infoBackground);
+        window->draw(playerInfoText);
+    }
+}

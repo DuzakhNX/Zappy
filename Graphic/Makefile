@@ -8,7 +8,10 @@
 SRC	=	exemple.cpp	\
 		input.cpp	\
 		gui_main.cpp	\
-		tiles.cpp
+		tiles.cpp	\
+		send_commands.cpp	\
+		parse_commands.cpp	\
+		draw_map.cpp
 
 CPPFLAGS = -std=c++20 -Wall -Wextra -Werror
 

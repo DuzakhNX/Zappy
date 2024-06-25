@@ -1,0 +1,133 @@
+#include "header.hpp"
+
+void log_tile_resources(int x, int y, const Resources& resources) {
+    std::cout << "Tile (" << x << ", " << y << ") Resources:\n"
+              << "  Food: " << resources.food << "\n"
+              << "  Linemate: " << resources.linemate << "\n"
+              << "  Deraumere: " << resources.deraumere << "\n"
+              << "  Sibur: " << resources.sibur << "\n"
+              << "  Mendiane: " << resources.mendiane << "\n"
+              << "  Phiras: " << resources.phiras << "\n"
+              << "  Thystame: " << resources.thystame << "\n";
+}
+
+void parse_pbc_message(const std::string& message) {
+    std::cout << "Broadcast message: " << message << std::endl;
+}
+
+void parse_pic_message(const std::string& message) {
+    std::cout << "Incantation started: " << message << std::endl;
+}
+
+
+void parse_bct_message(const std::string& message, mapdata_t* mapData) {
+    std::istringstream stream(message);
+    std::string command;
+    int x, y;
+    Resources resources;
+    std::cout << "Received message in parse_bct_message: " << message << std::endl;
+
+    stream >> command >> x >> y >> resources.food >> resources.linemate >> resources.deraumere
+        >> resources.sibur >> resources.mendiane >> resources.phiras >> resources.thystame;
+
+    if (command == "bct" && x >= 0 && x < mapData->width && y >= 0 && y < mapData->height) {
+        mapData->tiles[y][x].resources = resources;
+        log_tile_resources(x, y, resources);
+    }
+}
+
+void parse_pnw_message(const std::string& message, std::vector<PlayerData>& players, const std::unordered_map<std::string, sf::Texture>& textures, mapdata_t *map) {
+    std::istringstream stream(message);
+    std::string command;
+    int id, x, y, orientation, level;
+    std::string teamName;
+
+    stream >> command >> id >> x >> y >> orientation >> level >> teamName;
+
+    if (command == "pnw") {
+        PlayerData newPlayer;
+        newPlayer.id = id;
+        newPlayer.x = x;
+        newPlayer.y = y;
+        newPlayer.orientation = orientation;
+        newPlayer.level = level;
+        newPlayer.teamName = teamName;
+        newPlayer.sprite.setTexture(textures.at("player"));
+        std::cout << newPlayer.x <<  newPlayer.y << std::endl;
+
+        switch (orientation) {
+            case 1: newPlayer.sprite.setTextureRect(sf::IntRect(0, Down * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE)); break;
+            case 2: newPlayer.sprite.setTextureRect(sf::IntRect(0, Right * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE)); break;
+            case 3: newPlayer.sprite.setTextureRect(sf::IntRect(0, Up * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE)); break;
+            case 4: newPlayer.sprite.setTextureRect(sf::IntRect(0, Left * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE)); break;
+        }
+        players.push_back(newPlayer);
+        map->start_ppo = true;
+    }
+}
+
+void parse_tna_message(const std::string& message, TeamData* teamData) {
+    std::istringstream stream(message);
+    std::string command, teamName;
+
+    stream >> command;
+    if (command == "tna") {
+        while (stream >> teamName) {
+            teamData->teamNames.push_back(teamName);
+        }
+    }
+    std::cout << "Team Names:\n";
+    for (const std::string& name : teamData->teamNames) {
+        std::cout << name << "\n";
+    }
+}
+
+void parse_pin_message(const std::string& command, std::vector<PlayerData>& players) {
+    std::istringstream iss(command);
+    std::string token;
+    std::vector<std::string> tokens;
+
+    while (iss >> token) {
+        tokens.push_back(token);
+    }
+
+    int id = std::stoi(tokens[1]);
+    int x = std::stoi(tokens[2]);
+    int y = std::stoi(tokens[3]);
+
+    Resources inventory;
+    inventory.food = std::stoi(tokens[4]);
+    inventory.linemate = std::stoi(tokens[5]);
+    inventory.deraumere = std::stoi(tokens[6]);
+    inventory.sibur = std::stoi(tokens[7]);
+    inventory.mendiane = std::stoi(tokens[8]);
+    inventory.phiras = std::stoi(tokens[9]);
+    inventory.thystame = std::stoi(tokens[10]);
+
+    auto it = findPlayerById(players, id);
+
+    if (it != players.end()) {
+        it->x = x;
+        it->y = y;
+        it->inventory = inventory;
+    } else {
+        PlayerData newPlayer;
+        newPlayer.id = id;
+        newPlayer.x = x;
+        newPlayer.y = y;
+        newPlayer.inventory = inventory;
+        players.push_back(newPlayer);
+    }
+    for (const auto& player : players) {
+        std::cout << "Player ID: " << player.id << std::endl;
+        std::cout << "Position: (" << player.x << ", " << player.y << ")" << std::endl;
+        std::cout << "Resources: " << std::endl;
+        std::cout << "  Food: " << player.inventory.food << std::endl;
+        std::cout << "  Linemate: " << player.inventory.linemate << std::endl;
+        std::cout << "  Deraumere: " << player.inventory.deraumere << std::endl;
+        std::cout << "  Sibur: " << player.inventory.sibur << std::endl;
+        std::cout << "  Mendiane: " << player.inventory.mendiane << std::endl;
+        std::cout << "  Phiras: " << player.inventory.phiras << std::endl;
+        std::cout << "  Thystame: " << player.inventory.thystame << std::endl;
+    }
+}
