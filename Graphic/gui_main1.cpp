@@ -9,18 +9,6 @@
 #include <cstring>
 #include "tiles.hpp"
 
-void log_tile_resources(int x, int y, const Resources& resources) {
-    std::cout << "Tile (" << x << ", " << y << ") Resources:\n"
-              << "  Food: " << resources.food << "\n"
-              << "  Linemate: " << resources.linemate << "\n"
-              << "  Deraumere: " << resources.deraumere << "\n"
-              << "  Sibur: " << resources.sibur << "\n"
-              << "  Mendiane: " << resources.mendiane << "\n"
-              << "  Phiras: " << resources.phiras << "\n"
-              << "  Thystame: " << resources.thystame << "\n";
-}
-
-
 void parse_bct_message(const std::string& message, mapdata_t *mapData) {
     std::istringstream stream(message);
     std::string command;
