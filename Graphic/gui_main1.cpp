@@ -9,32 +9,6 @@
 #include <cstring>
 #include "tiles.hpp"
 
-void draw_map(sf::RenderWindow* window, mapdata_t* mapData,
-    const std::unordered_map<std::string, sf::Texture>& textures) {
-    const int tileSize = 20; // Size of the tile
-    const int spacing = 500; // Spacing between tiles
-    sf::Texture tileTexture;
-    if (!tileTexture.loadFromFile("images/tiles4.png")) {
-        std::cerr << "Failed to load tile texture" << std::endl;
-        return;
-    }
-
-    float offsetX = WIN_WIDTH / 2 - (mapData->width * (tileSize + spacing)) / 4;
-    float offsetY = WIN_HEIGHT / 2 - (mapData->height * (tileSize + spacing)) / 4;
-
-    for (int y = 0; y < mapData->height; ++y) {
-        for (int x = 0; x < mapData->width; ++x) {
-            Tile tile(tileTexture, 
-            (x - y) * (tileSize + spacing) / 2 + offsetX, 
-            (x + y) * (tileSize + spacing) / 4 + offsetY);
-            tile.setResources(mapData->tiles[y][x].resources, textures);
-
-            tile.draw(*window);
-
-        }
-    }
-}
-
 void sendMessageAfterDelay(sf::TcpSocket* socket) {
     //1
     //sf::sleep(sf::milliseconds(500));
