@@ -1,29 +1,4 @@
 
-    if (port == 0 || width == 0 || height == 0) {
-        std::cerr << "Invalid port, width, or height" << std::endl;
-        return 1;
-    }
-
-    int server_socket, client_socket;
-    struct sockaddr_in server_addr, client_addr;
-    socklen_t client_addr_len = sizeof(client_addr);
-    fd_set master_set, read_fds;
-    int fdmax;
-    struct timeval tv, last_draw_time, current_time;
-
-    server_socket = socket(AF_INET, SOCK_STREAM, 0);
-    if (server_socket == -1) {
-        perror("Socket creation failed");
-        exit(EXIT_FAILURE);
-    }
-
-    int opt = 1;
-    if (setsockopt(server_socket, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt)) < 0) {
-        perror("setsockopt failed");
-        close(server_socket);
-        exit(EXIT_FAILURE);
-    }
-
     server_addr.sin_family = AF_INET;
     server_addr.sin_addr.s_addr = INADDR_ANY;
     server_addr.sin_port = htons(port);
