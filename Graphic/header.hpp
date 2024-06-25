@@ -46,7 +46,9 @@ typedef struct {
     int y;
     int orientation;
     int level;
+    Resources inventory;
     std::string teamName;
+    sf::Sprite sprite;
 } PlayerData;
 
 typedef struct {
@@ -65,12 +67,13 @@ typedef struct {
     std::vector<std::vector<TileData>> tiles;
 } mapdata_t;
 
-void checkBtn();
-void animPlayer();
+// void checkBtn();
+// void animPlayer();
 void fillScreenWithSprite(sf::RenderWindow *window);
 int gui_server(const std::string&, unsigned short ,  mapdata_t *map);
 void parse_tna_message(const std::string& message, TeamData* teamData);
 void displayResources(sf::RenderWindow *window, const Resources& resources);
 void parse_plv_message(const std::string& message, std::vector<PlayerData>& players);
 void parse_ppo_message(const std::string& message, std::vector<PlayerData>& players);
+void update_player_orientation(PlayerData& player, int newOrientation, int x, int y);
 #endif

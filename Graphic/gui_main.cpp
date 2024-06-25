@@ -1,4 +1,3 @@
-
 #include "header.hpp"
 #include <SFML/Graphics.hpp>
 #include <SFML/Network.hpp>
@@ -8,6 +7,13 @@
 #include <unordered_map>
 #include <cstring>
 #include "tiles.hpp"
+
+enum Orientation {
+    Up = 0,
+    Right = 1,
+    Down = 2,
+    Left = 3
+};
 
 std::unordered_map<std::string, sf::Texture> loadResourceTextures() {
     std::unordered_map<std::string, sf::Texture> textures;
@@ -19,7 +25,8 @@ std::unordered_map<std::string, sf::Texture> loadResourceTextures() {
         {"sibur", "images/sibur.png"},
         {"mendiane", "images/mendiane.png"},
         {"phiras", "images/phiras.png"},
-        {"thystame", "images/thystame.png"}
+        {"thystame", "images/thystame.png"},
+        {"player", "images/hero_sheet1.png"}
     };
 
     for (const auto& resource : resourceFiles) {
@@ -34,6 +41,21 @@ std::unordered_map<std::string, sf::Texture> loadResourceTextures() {
     return textures;
 }
 
+void update_player_orientation(PlayerData& player, int newOrientation, int x, int y) {
+    player.orientation = newOrientation;
+    player.x = x;
+    player.y = y;
+    player.sprite.setPosition(static_cast<float>(x * SPRITE_SIZE), static_cast<float>(y * SPRITE_SIZE)); // Update position
+
+    switch (newOrientation) {
+        case 1: player.sprite.setTextureRect(sf::IntRect(0, Down * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE)); break;
+        case 2: player.sprite.setTextureRect(sf::IntRect(0, Right * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE)); break;
+        case 3: player.sprite.setTextureRect(sf::IntRect(0, Up * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE)); break;
+        case 4: player.sprite.setTextureRect(sf::IntRect(0, Left * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE)); break;
+    }
+}
+
+
 void log_tile_resources(int x, int y, const Resources& resources) {
     std::cout << "Tile (" << x << ", " << y << ") Resources:\n"
               << "  Food: " << resources.food << "\n"
@@ -45,16 +67,15 @@ void log_tile_resources(int x, int y, const Resources& resources) {
               << "  Thystame: " << resources.thystame << "\n";
 }
 
-
-void parse_bct_message(const std::string& message, mapdata_t *mapData) {
+void parse_bct_message(const std::string& message, mapdata_t* mapData) {
     std::istringstream stream(message);
     std::string command;
     int x, y;
     Resources resources;
-    //std::cout << "the got message in parse_bct_message: " << message << std::endl;
+    std::cout << "Received message in parse_bct_message: " << message << std::endl;
 
     stream >> command >> x >> y >> resources.food >> resources.linemate >> resources.deraumere
-           >> resources.sibur >> resources.mendiane >> resources.phiras >> resources.thystame;
+        >> resources.sibur >> resources.mendiane >> resources.phiras >> resources.thystame;
 
     if (command == "bct" && x >= 0 && x < mapData->width && y >= 0 && y < mapData->height) {
         mapData->tiles[y][x].resources = resources;
@@ -62,21 +83,48 @@ void parse_bct_message(const std::string& message, mapdata_t *mapData) {
     }
 }
 
-void handle_server_messages(const std::vector<std::string>& messages, mapdata_t *mapData) {
+void parse_pnw_message(const std::string& message, std::vector<PlayerData>& players, const std::unordered_map<std::string, sf::Texture>& textures) {
+    std::istringstream stream(message);
+    std::string command;
+    int id, x, y, orientation, level;
+    std::string teamName;
 
-    //std::cout << "Received from server in handle_server_messages function 2 argv for loop all msg: " << messages << std::endl;
-    for (const std::string& message : messages) {
-        //std::cout << "Received from server in handle_server_messages function 2 argv for loop: " << message << std::endl;
-        if (message.substr(0, 3) == "bct") {
-            parse_bct_message(message, mapData);
+    stream >> command >> id >> x >> y >> orientation >> level >> teamName;
+
+    if (command == "pnw") {
+        PlayerData newPlayer;
+        newPlayer.id = id;
+        newPlayer.x = x;
+        newPlayer.y = y;
+        newPlayer.orientation = orientation;
+        newPlayer.level = level;
+        newPlayer.teamName = teamName;
+        newPlayer.sprite.setTexture(textures.at("player"));
+        std::cout << newPlayer.x <<  newPlayer.y << std::endl;
+
+        switch (orientation) {
+            case 1: newPlayer.sprite.setTextureRect(sf::IntRect(0, Down * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE)); break;
+            case 2: newPlayer.sprite.setTextureRect(sf::IntRect(0, Right * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE)); break;
+            case 3: newPlayer.sprite.setTextureRect(sf::IntRect(0, Up * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE)); break;
+            case 4: newPlayer.sprite.setTextureRect(sf::IntRect(0, Left * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE)); break;
         }
+        //newPlayer.sprite.setPosition(x * SPRITE_SIZE, y * SPRITE_SIZE);
+        players.push_back(newPlayer);
     }
 }
 
+void parse_pbc_message(const std::string& message) {
+    std::cout << "Broadcast message: " << message << std::endl;
+}
+
+void parse_pic_message(const std::string& message) {
+    std::cout << "Incantation started: " << message << std::endl;
+}
+
 void handle_server_messages(const std::vector<std::string>& messages, mapdata_t* mapData,
+    const std::unordered_map<std::string, sf::Texture>& textures,
     TeamData* teamData, std::vector<PlayerData>& players) {
     for (const std::string& message : messages) {
-        //std::cout << "Received from server in handle_server_messages function 4 argv for loop: " << message << std::endl;
         if (message.substr(0, 3) == "bct") {
             parse_bct_message(message, mapData);
         } else if (message.substr(0, 3) == "tna") {
@@ -85,15 +133,16 @@ void handle_server_messages(const std::vector<std::string>& messages, mapdata_t*
             parse_ppo_message(message, players);
         } else if (message.substr(0, 3) == "plv") {
             parse_plv_message(message, players);
+        } else if (message.substr(0, 3) == "pnw") {
+            parse_pnw_message(message, players, textures);
         }
     }
 }
 
-
 void draw_map(sf::RenderWindow* window, mapdata_t* mapData,
-    const std::unordered_map<std::string, sf::Texture>& textures) {
-    const int tileSize = 20;
-    const int spacing = 500;
+    const std::unordered_map<std::string, sf::Texture>& textures, const std::vector<PlayerData>& players) {
+    const int tileSize = 20; // Size of the tile
+    const int spacing = 500; // Spacing between tiles
     sf::Texture tileTexture;
     if (!tileTexture.loadFromFile("images/tiles4.png")) {
         std::cerr << "Failed to load tile texture" << std::endl;
@@ -105,14 +154,22 @@ void draw_map(sf::RenderWindow* window, mapdata_t* mapData,
 
     for (int y = 0; y < mapData->height; ++y) {
         for (int x = 0; x < mapData->width; ++x) {
-            Tile tile(tileTexture, 
-            (x - y) * (tileSize + spacing) / 2 + offsetX, 
-            (x + y) * (tileSize + spacing) / 4 + offsetY);
+            Tile tile(tileTexture,
+                (x - y) * (tileSize + spacing) / 2 + offsetX,
+                (x + y) * (tileSize + spacing) / 4 + offsetY);
             tile.setResources(mapData->tiles[y][x].resources, textures);
 
             tile.draw(*window);
-
         }
+    }
+    for (const auto& player : players) {
+        float tileX = (player.x - player.y) * (tileSize + spacing) / 2 + offsetX;
+        float tileY = (player.x + player.y) * (tileSize + spacing) / 4 + offsetY;
+        
+        sf::Sprite spriteCopy = player.sprite;
+        spriteCopy.setPosition(tileX, tileY);
+        window->draw(spriteCopy);
+       // window->draw(player.sprite);
     }
 }
 
@@ -155,10 +212,35 @@ void get_map_size(sf::TcpSocket* socket, mapdata_t* map) {
     }
 }
 
+void parse_tna_message(const std::string& message, TeamData* teamData) {
+    std::istringstream stream(message);
+    std::string command, teamName;
 
-int gui_server(const std::string& machine, unsigned short port, mapdata_t *map) {
+    stream >> command;
+    if (command == "tna") {
+        while (stream >> teamName) {
+            teamData->teamNames.push_back(teamName);
+        }
+    }
+    std::cout << "Team Names:\n";
+    for (const std::string& name : teamData->teamNames) {
+        std::cout << name << "\n";
+    }
+}
+
+void send_tna(sf::TcpSocket* socket) {
+    std::string message = "tna\n";
+    if (socket->send(message.c_str(), message.size()) != sf::Socket::Done) {
+        std::cerr << "Failed to send team name request" << std::endl;
+        return;
+    }
+}
+
+int gui_server(const std::string& machine, unsigned short port, mapdata_t* map) {
     sf::TcpSocket socket;
     sf::Socket::Status status = socket.connect(machine, port);
+    TeamData teamData;
+    std::vector<PlayerData> players;
     if (status != sf::Socket::Done) {
         std::cerr << "Connection failed" << std::endl;
         return -1;
@@ -168,7 +250,7 @@ int gui_server(const std::string& machine, unsigned short port, mapdata_t *map) 
         std::cerr << "Failed to send GUI message" << std::endl;
         return -1;
     }
-    std::cout << "gui sent successfully" << std::endl;
+    std::cout << "GUI message sent successfully" << std::endl;
 
     sf::sleep(sf::milliseconds(500));
 
@@ -180,11 +262,11 @@ int gui_server(const std::string& machine, unsigned short port, mapdata_t *map) 
         std::cout << "Initial server response: " << initialBuffer << std::endl;
     }
 
-
     get_map_size(&socket, map);
-
+    send_tna(&socket);
+    sf::sleep(sf::milliseconds(500));
     sendMessageAfterDelay(&socket);
-    
+
     sf::RenderWindow window(sf::VideoMode(WIN_WIDTH, WIN_HEIGHT), "SFML Client");
     sf::View view = window.getDefaultView();
 
@@ -194,9 +276,11 @@ int gui_server(const std::string& machine, unsigned short port, mapdata_t *map) 
 
     auto textures = loadResourceTextures();
 
-    TeamData teamData;
-    std::vector<PlayerData> players;
-    Board board;
+    sf::SocketSelector selector;
+    selector.add(socket);
+
+    // sf::Clock messageClock;
+    // const sf::Time messageInterval = sf::seconds(5);
 
     while (window.isOpen()) {
         sf::Event event;
@@ -216,10 +300,10 @@ int gui_server(const std::string& machine, unsigned short port, mapdata_t *map) 
             view.move(0, moveSpeed * deltaTime);
         }
         if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left)) {
-            view.move(moveSpeed * deltaTime, 0);
+            view.move(-moveSpeed * deltaTime, 0);
         }
         if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right)) {
-            view.move(-moveSpeed * deltaTime, 0);
+            view.move(moveSpeed * deltaTime, 0);
         }
 
         if (sf::Keyboard::isKeyPressed(sf::Keyboard::Add)) {
@@ -235,29 +319,37 @@ int gui_server(const std::string& machine, unsigned short port, mapdata_t *map) 
 
         window.setView(view);
 
-        char buffer[1000000];
-        std::size_t received;
-        socket.setBlocking(false);
-        sf::Socket::Status receiveStatus = socket.receive(buffer, sizeof(buffer) - 1, received);
-        if (receiveStatus == sf::Socket::Done) {
-            buffer[received] = '\0';
-            std::istringstream iss(buffer);
-            std::vector<std::string> messages;
-            std::string msg;
-            while (std::getline(iss, msg)) {
-                if (!msg.empty()) {
-                    messages.push_back(msg);
+        if (selector.wait(sf::milliseconds(100))) {
+            if (selector.isReady(socket)) {
+                char buffer[1000000];
+                std::size_t received;
+                sf::Socket::Status receiveStatus = socket.receive(buffer, sizeof(buffer) - 1, received);
+                if (receiveStatus == sf::Socket::Done) {
+                    buffer[received] = '\0';
+                    std::istringstream iss(buffer);
+                    std::vector<std::string> messages;
+                    std::string msg;
+                    while (std::getline(iss, msg)) {
+                        if (!msg.empty()) {
+                            messages.push_back(msg);
+                        }
+                    }
+                    handle_server_messages(messages, map, textures, &teamData, players);
+                } else if (receiveStatus != sf::Socket::NotReady) {
+                    window.close();
+                    return 0;
+                    //std::cerr << "Failed to receive data from server" << std::endl;
                 }
             }
-            handle_server_messages(messages, map);
-        } else if (receiveStatus == sf::Socket::NotReady) {
-            // No data available, continue
-        } else {
-            std::cerr << "Failed to receive data from server" << std::endl;
         }
 
+        // if (messageClock.getElapsedTime() >= messageInterval) {
+        //     sendMessageAfterDelay(&socket);
+        //     messageClock.restart();
+        // }
+
         if (map->width > 0 && map->height > 0) {
-            draw_map(&window, map, textures);
+            draw_map(&window, map, textures, players);
         }
         window.display();
     }

@@ -9,20 +9,25 @@ void Tile::setResources(const Resources& res, const std::unordered_map<std::stri
     resources = res;
     resourceSprites.clear();
 
-    // Collect all resources to be displayed
-    if (res.food > 0) resourceSprites.emplace_back(textures.at("food"));
-    if (res.linemate > 0) resourceSprites.emplace_back(textures.at("linemate"));
-    if (res.deraumere > 0) resourceSprites.emplace_back(textures.at("deraumere"));
-    if (res.sibur > 0) resourceSprites.emplace_back(textures.at("sibur"));
-    if (res.mendiane > 0) resourceSprites.emplace_back(textures.at("mendiane"));
-    if (res.phiras > 0) resourceSprites.emplace_back(textures.at("phiras"));
-    if (res.thystame > 0) resourceSprites.emplace_back(textures.at("thystame"));
+    auto addResourceSprites = [&](const std::string& resourceName, int count) {
+        for (int i = 0; i < count; ++i) {
+            resourceSprites.emplace_back(textures.at(resourceName));
+        }
+    };
+
+    if (res.food > 0) addResourceSprites("food", res.food);
+    if (res.linemate > 0) addResourceSprites("linemate", res.linemate);
+    if (res.deraumere > 0) addResourceSprites("deraumere", res.deraumere);
+    if (res.sibur > 0) addResourceSprites("sibur", res.sibur);
+    if (res.mendiane > 0) addResourceSprites("mendiane", res.mendiane);
+    if (res.phiras > 0) addResourceSprites("phiras", res.phiras);
+    if (res.thystame > 0) addResourceSprites("thystame", res.thystame);
 
     // Calculate positions for resource sprites
     const int maxResourcesPerRow = 7;
     const float spacing = 30.0f;
     const float resourceSize = 10.0f;
-    const float additionalOffsetX = 250.0f; // Add this line for additional rightward offset
+    const float additionalOffsetX = 250.0f;
 
     for (size_t i = 0; i < resourceSprites.size(); ++i) {
         float offsetX = (i % maxResourcesPerRow) * (resourceSize + spacing) + additionalOffsetX; // Adjusted line
