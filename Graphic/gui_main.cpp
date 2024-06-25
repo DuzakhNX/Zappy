@@ -163,10 +163,11 @@ void draw_map(sf::RenderWindow* window, mapdata_t* mapData,
         }
     }
     for (const auto& player : players) {
-        float tileX = (player.x - player.y) * (tileSize + spacing) / 2 + offsetX;
-        float tileY = (player.x + player.y) * (tileSize + spacing) / 4 + offsetY;
+        float tileX = (player.x - player.y) * (tileSize + spacing) / 2 + offsetX + 175;
+        float tileY = (player.x + player.y) * (tileSize + spacing) / 4 + offsetY + 25;
         
         sf::Sprite spriteCopy = player.sprite;
+        spriteCopy.setScale(3.5f, 3.5f);
         spriteCopy.setPosition(tileX, tileY);
         window->draw(spriteCopy);
        // window->draw(player.sprite);
@@ -300,10 +301,10 @@ int gui_server(const std::string& machine, unsigned short port, mapdata_t* map) 
             view.move(0, moveSpeed * deltaTime);
         }
         if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left)) {
-            view.move(-moveSpeed * deltaTime, 0);
+            view.move(moveSpeed * deltaTime, 0);
         }
         if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right)) {
-            view.move(moveSpeed * deltaTime, 0);
+            view.move(-moveSpeed * deltaTime, 0);
         }
 
         if (sf::Keyboard::isKeyPressed(sf::Keyboard::Add)) {
