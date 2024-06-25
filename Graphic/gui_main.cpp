@@ -374,10 +374,10 @@ int gui_server(const std::string& machine, unsigned short port, mapdata_t* map) 
             view.move(0, moveSpeed * deltaTime);
         }
         if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left)) {
-            view.move(-moveSpeed * deltaTime, 0);
+            view.move(moveSpeed * deltaTime, 0);
         }
         if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right)) {
-            view.move(moveSpeed * deltaTime, 0);
+            view.move(-moveSpeed * deltaTime, 0);
         }
 
         if (sf::Keyboard::isKeyPressed(sf::Keyboard::Add)) {
