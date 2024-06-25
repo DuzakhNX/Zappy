@@ -8,18 +8,6 @@
 #include "input.hpp"
 #include "tiles.hpp"
 
-//         if (contenter.input.getButton().attack == true) {
-//             contenter.needResetAnim = true;
-//             heroAnim.x = 0;
-//             heroAnim.y += 4;
-//         }
-//     }
-    
-//     if (contenter.input.getButton().escape == true) {
-//         contenter.window.close();
-//     }
-// }
-
 // void animPlayer()
 // {
 //     contenter.heroSprite.setTextureRect(IntRect(heroAnim.x * SPRITE_SIZE, heroAnim.y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE));
