@@ -1,58 +1,357 @@
-
 #include "header.hpp"
+#include <SFML/Graphics.hpp>
+#include <SFML/Network.hpp>
+#include <iostream>
+#include <sstream>
+#include <vector>
+#include <unordered_map>
+#include <cstring>
+#include "tiles.hpp"
 
-int gui_server()
-{
+enum Orientation {
+    Up = 0,
+    Right = 1,
+    Down = 2,
+    Left = 3
+};
+
+std::unordered_map<std::string, sf::Texture> loadResourceTextures() {
+    std::unordered_map<std::string, sf::Texture> textures;
+
+    const std::vector<std::pair<std::string, std::string>> resourceFiles = {
+        {"food", "images/food1.png"},
+        {"linemate", "images/linemate.png"},
+        {"deraumere", "images/deraumere.png"},
+        {"sibur", "images/sibur.png"},
+        {"mendiane", "images/mendiane.png"},
+        {"phiras", "images/phiras.png"},
+        {"thystame", "images/thystame.png"},
+        {"player", "images/hero_sheet1.png"}
+    };
+
+    for (const auto& resource : resourceFiles) {
+        sf::Texture texture;
+        if (texture.loadFromFile(resource.second)) {
+            textures[resource.first] = texture;
+        } else {
+            std::cerr << "Failed to load texture for " << resource.first << std::endl;
+        }
+    }
+
+    return textures;
+}
+
+void update_player_orientation(PlayerData& player, int newOrientation, int x, int y) {
+    player.orientation = newOrientation;
+    player.x = x;
+    player.y = y;
+    player.sprite.setPosition(static_cast<float>(x * SPRITE_SIZE), static_cast<float>(y * SPRITE_SIZE)); // Update position
+
+    switch (newOrientation) {
+        case 1: player.sprite.setTextureRect(sf::IntRect(0, Down * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE)); break;
+        case 2: player.sprite.setTextureRect(sf::IntRect(0, Right * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE)); break;
+        case 3: player.sprite.setTextureRect(sf::IntRect(0, Up * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE)); break;
+        case 4: player.sprite.setTextureRect(sf::IntRect(0, Left * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE)); break;
+    }
+}
+
+
+void log_tile_resources(int x, int y, const Resources& resources) {
+    std::cout << "Tile (" << x << ", " << y << ") Resources:\n"
+              << "  Food: " << resources.food << "\n"
+              << "  Linemate: " << resources.linemate << "\n"
+              << "  Deraumere: " << resources.deraumere << "\n"
+              << "  Sibur: " << resources.sibur << "\n"
+              << "  Mendiane: " << resources.mendiane << "\n"
+              << "  Phiras: " << resources.phiras << "\n"
+              << "  Thystame: " << resources.thystame << "\n";
+}
+
+void parse_bct_message(const std::string& message, mapdata_t* mapData) {
+    std::istringstream stream(message);
+    std::string command;
+    int x, y;
+    Resources resources;
+    std::cout << "Received message in parse_bct_message: " << message << std::endl;
+
+    stream >> command >> x >> y >> resources.food >> resources.linemate >> resources.deraumere
+        >> resources.sibur >> resources.mendiane >> resources.phiras >> resources.thystame;
+
+    if (command == "bct" && x >= 0 && x < mapData->width && y >= 0 && y < mapData->height) {
+        mapData->tiles[y][x].resources = resources;
+        log_tile_resources(x, y, resources);
+    }
+}
+
+void parse_pnw_message(const std::string& message, std::vector<PlayerData>& players, const std::unordered_map<std::string, sf::Texture>& textures) {
+    std::istringstream stream(message);
+    std::string command;
+    int id, x, y, orientation, level;
+    std::string teamName;
+
+    stream >> command >> id >> x >> y >> orientation >> level >> teamName;
+
+    if (command == "pnw") {
+        PlayerData newPlayer;
+        newPlayer.id = id;
+        newPlayer.x = x;
+        newPlayer.y = y;
+        newPlayer.orientation = orientation;
+        newPlayer.level = level;
+        newPlayer.teamName = teamName;
+        newPlayer.sprite.setTexture(textures.at("player"));
+        std::cout << newPlayer.x <<  newPlayer.y << std::endl;
+
+        switch (orientation) {
+            case 1: newPlayer.sprite.setTextureRect(sf::IntRect(0, Down * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE)); break;
+            case 2: newPlayer.sprite.setTextureRect(sf::IntRect(0, Right * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE)); break;
+            case 3: newPlayer.sprite.setTextureRect(sf::IntRect(0, Up * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE)); break;
+            case 4: newPlayer.sprite.setTextureRect(sf::IntRect(0, Left * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE)); break;
+        }
+        //newPlayer.sprite.setPosition(x * SPRITE_SIZE, y * SPRITE_SIZE);
+        players.push_back(newPlayer);
+    }
+}
+
+void parse_pbc_message(const std::string& message) {
+    std::cout << "Broadcast message: " << message << std::endl;
+}
+
+void parse_pic_message(const std::string& message) {
+    std::cout << "Incantation started: " << message << std::endl;
+}
+
+void handle_server_messages(const std::vector<std::string>& messages, mapdata_t* mapData,
+    const std::unordered_map<std::string, sf::Texture>& textures,
+    TeamData* teamData, std::vector<PlayerData>& players) {
+    for (const std::string& message : messages) {
+        if (message.substr(0, 3) == "bct") {
+            parse_bct_message(message, mapData);
+        } else if (message.substr(0, 3) == "tna") {
+            parse_tna_message(message, teamData);
+        } else if (message.substr(0, 3) == "ppo") {
+            parse_ppo_message(message, players);
+        } else if (message.substr(0, 3) == "plv") {
+            parse_plv_message(message, players);
+        } else if (message.substr(0, 3) == "pnw") {
+            parse_pnw_message(message, players, textures);
+        }
+    }
+}
+
+void draw_map(sf::RenderWindow* window, mapdata_t* mapData,
+    const std::unordered_map<std::string, sf::Texture>& textures, const std::vector<PlayerData>& players) {
+    const int tileSize = 20; // Size of the tile
+    const int spacing = 500; // Spacing between tiles
+    sf::Texture tileTexture;
+    if (!tileTexture.loadFromFile("images/tiles4.png")) {
+        std::cerr << "Failed to load tile texture" << std::endl;
+        return;
+    }
+
+    float offsetX = WIN_WIDTH / 2 - (mapData->width * (tileSize + spacing)) / 4;
+    float offsetY = WIN_HEIGHT / 2 - (mapData->height * (tileSize + spacing)) / 4;
+
+    for (int y = 0; y < mapData->height; ++y) {
+        for (int x = 0; x < mapData->width; ++x) {
+            Tile tile(tileTexture,
+                (x - y) * (tileSize + spacing) / 2 + offsetX,
+                (x + y) * (tileSize + spacing) / 4 + offsetY);
+            tile.setResources(mapData->tiles[y][x].resources, textures);
+
+            tile.draw(*window);
+        }
+    }
+    for (const auto& player : players) {
+        float tileX = (player.x - player.y) * (tileSize + spacing) / 2 + offsetX;
+        float tileY = (player.x + player.y) * (tileSize + spacing) / 4 + offsetY;
+        
+        sf::Sprite spriteCopy = player.sprite;
+        spriteCopy.setPosition(tileX, tileY);
+        window->draw(spriteCopy);
+       // window->draw(player.sprite);
+    }
+}
+
+void sendMessageAfterDelay(sf::TcpSocket* socket) {
+    std::string message = "mct\n";
+    if (socket->send(message.c_str(), message.size()) != sf::Socket::Done) {
+        std::cerr << "Failed to send message" << std::endl;
+        return;
+    }
+}
+
+void get_map_size(sf::TcpSocket* socket, mapdata_t* map) {
+    std::string message = "msz\n";
+    if (socket->send(message.c_str(), message.size()) != sf::Socket::Done) {
+        std::cerr << "Failed to send msz message" << std::endl;
+        return;
+    }
+    std::cout << "Sent: " << message << std::endl;
+
+    char buffer[1000024];
+    std::size_t received;
+    sf::Socket::Status receiveStatus = socket->receive(buffer, sizeof(buffer) - 1, received);
+    if (receiveStatus == sf::Socket::Done) {
+        buffer[received] = '\0';
+        std::cout << "Received from server in msz function: " << buffer << std::endl;
+
+        std::istringstream iss(buffer);
+        std::string command;
+        iss >> command;
+        if (command == "msz") {
+            int x, y;
+            iss >> x >> y;
+            map->width = x;
+            map->height = y;
+            map->tiles.resize(map->height, std::vector<TileData>(map->width));
+            std::cout << "Map size set to " << x << " x " << y << std::endl;
+        }
+    } else {
+        std::cerr << "Failed to receive data from server" << std::endl;
+    }
+}
+
+void parse_tna_message(const std::string& message, TeamData* teamData) {
+    std::istringstream stream(message);
+    std::string command, teamName;
+
+    stream >> command;
+    if (command == "tna") {
+        while (stream >> teamName) {
+            teamData->teamNames.push_back(teamName);
+        }
+    }
+    std::cout << "Team Names:\n";
+    for (const std::string& name : teamData->teamNames) {
+        std::cout << name << "\n";
+    }
+}
+
+void send_tna(sf::TcpSocket* socket) {
+    std::string message = "tna\n";
+    if (socket->send(message.c_str(), message.size()) != sf::Socket::Done) {
+        std::cerr << "Failed to send team name request" << std::endl;
+        return;
+    }
+}
+
+int gui_server(const std::string& machine, unsigned short port, mapdata_t* map) {
     sf::TcpSocket socket;
-    sf::Socket::Status status = socket.connect("127.0.0.1", 8080);
+    sf::Socket::Status status = socket.connect(machine, port);
+    TeamData teamData;
+    std::vector<PlayerData> players;
     if (status != sf::Socket::Done) {
         std::cerr << "Connection failed" << std::endl;
         return -1;
     }
 
-    std::cout << "Connected to server" << std::endl;
-
-    std::string message = "Hello from client";
-    if (socket.send(message.c_str(), message.size()) != sf::Socket::Done) {
-        std::cerr << "Failed to send message" << std::endl;
+    if (socket.send("GUI\n", 4) != sf::Socket::Done) {
+        std::cerr << "Failed to send GUI message" << std::endl;
         return -1;
     }
+    std::cout << "GUI message sent successfully" << std::endl;
+
+    sf::sleep(sf::milliseconds(500));
+
+    char initialBuffer[1024];
+    std::size_t initialReceived;
+    status = socket.receive(initialBuffer, sizeof(initialBuffer) - 1, initialReceived);
+    if (status == sf::Socket::Done) {
+        initialBuffer[initialReceived] = '\0';
+        std::cout << "Initial server response: " << initialBuffer << std::endl;
+    }
+
+    get_map_size(&socket, map);
+    send_tna(&socket);
+    sf::sleep(sf::milliseconds(500));
+    sendMessageAfterDelay(&socket);
 
     sf::RenderWindow window(sf::VideoMode(WIN_WIDTH, WIN_HEIGHT), "SFML Client");
+    sf::View view = window.getDefaultView();
+
+    const float moveSpeed = 300.0f;
+    const float zoomFactor = 1.1f;
+    sf::Clock clock;
+
+    auto textures = loadResourceTextures();
+
+    sf::SocketSelector selector;
+    selector.add(socket);
+
+    // sf::Clock messageClock;
+    // const sf::Time messageInterval = sf::seconds(5);
 
     while (window.isOpen()) {
         sf::Event event;
         while (window.pollEvent(event)) {
             if (event.type == sf::Event::Closed) {
                 window.close();
+                return 0;
             }
         }
 
-        window.clear(sf::Color::Black);
+        float deltaTime = clock.restart().asSeconds();
 
-        sf::Font font;
-        if (!font.loadFromFile("font/font.ttf")) {
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Down)) {
+            view.move(0, -moveSpeed * deltaTime);
+        }
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Up)) {
+            view.move(0, moveSpeed * deltaTime);
+        }
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left)) {
+            view.move(-moveSpeed * deltaTime, 0);
+        }
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right)) {
+            view.move(moveSpeed * deltaTime, 0);
         }
 
-        sf::Text text("Welcome to Zappy", font, 30);
-        text.setFillColor(sf::Color::White);
-        text.setPosition(WIN_WIDTH / 2 , WIN_HEIGHT / 2);
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Add)) {
+            view.zoom(1.0f / zoomFactor);
+        }
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Subtract)) {
+            view.zoom(zoomFactor);
+        }
 
-        window.draw(text);
+        window.clear(sf::Color::White);
+        window.setView(window.getDefaultView());
+        fillScreenWithSprite(&window);
+
+        window.setView(view);
+
+        if (selector.wait(sf::milliseconds(100))) {
+            if (selector.isReady(socket)) {
+                char buffer[1000000];
+                std::size_t received;
+                sf::Socket::Status receiveStatus = socket.receive(buffer, sizeof(buffer) - 1, received);
+                if (receiveStatus == sf::Socket::Done) {
+                    buffer[received] = '\0';
+                    std::istringstream iss(buffer);
+                    std::vector<std::string> messages;
+                    std::string msg;
+                    while (std::getline(iss, msg)) {
+                        if (!msg.empty()) {
+                            messages.push_back(msg);
+                        }
+                    }
+                    handle_server_messages(messages, map, textures, &teamData, players);
+                } else if (receiveStatus != sf::Socket::NotReady) {
+                    window.close();
+                    return 0;
+                    //std::cerr << "Failed to receive data from server" << std::endl;
+                }
+            }
+        }
+
+        // if (messageClock.getElapsedTime() >= messageInterval) {
+        //     sendMessageAfterDelay(&socket);
+        //     messageClock.restart();
+        // }
+
+        if (map->width > 0 && map->height > 0) {
+            draw_map(&window, map, textures, players);
+        }
         window.display();
-
-
-        char buffer[1024];
-        std::size_t received;
-        if (socket.receive(buffer, sizeof(buffer), received) == sf::Socket::Done) {
-            buffer[received] = '\0';
-            std::cout << "Received from server: " << buffer << std::endl;
-
-            if (strcmp(buffer, "draw map") == 0) {
-                playVideo(window);
-            }
-        }
     }
-
     return 0;
 }

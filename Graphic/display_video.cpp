@@ -24,13 +24,13 @@ void playVideo(sf::RenderWindow& window)
                 window.close();
         }
         if (currentFrame == totalFrames) {
-            displayLoading(window);
+            //displayLoading(window);
         }
 
         if (clock.getElapsedTime() >= frameDuration) {
             sf::Texture texture;
             if (!texture.loadFromFile(imagePaths[currentFrame])) {
-                //std::cerr << "Error loading image: " << imagePaths[currentFrame] << std::endl;
+                std::cerr << "Error loading image: " << imagePaths[currentFrame] << std::endl;
                 continue;
             }
             sf::Sprite sprite(texture);

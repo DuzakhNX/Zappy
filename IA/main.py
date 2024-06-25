@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 import argparse
-from zappy_ai.ai import ZappyAI
+from IA.ai import ZappyAI
 
 def main():
     parser = argparse.ArgumentParser(description="Zappy AI Client")

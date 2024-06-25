@@ -1,6 +1,6 @@
 /*
-** EPITECH PROJECT, 2023
-** C++game1_Udemy
+** EPITECH PROJECT, 2024
+** zappy
 ** File description:
 ** header.hpp
 */
@@ -25,18 +25,55 @@ const int WIN_WIDTH = 1248;
 const int WIN_HEIGHT = 1024;
 const int SPRITE_SIZE = 64;
 const int WALK_SPEED = 2;
-const int TILE_SIZE = 64;
 
 
 using namespace sf;
 using namespace std;
 
-void checkBtn();
-void animPlayer();
-int gui_server();
-void draw_map(sf::RenderWindow& window);
-void renderWorld(sf::RenderWindow& window, const std::vector<std::vector<std::string>>& map,
-int mapWidth, int mapHeight);
-void playVideo(sf::RenderWindow& window);
-void displayLoading(sf::RenderWindow& window);
+typedef struct {
+    int food;
+    int linemate;
+    int deraumere;
+    int sibur;
+    int mendiane;
+    int phiras;
+    int thystame;
+} Resources;
+
+typedef struct {
+    int id;
+    int x;
+    int y;
+    int orientation;
+    int level;
+    Resources inventory;
+    std::string teamName;
+    sf::Sprite sprite;
+} PlayerData;
+
+typedef struct {
+    std::vector<std::string> teamNames;
+} TeamData;
+
+
+typedef struct {
+    Resources resources;
+    // Other tile-related data
+} TileData;
+
+typedef struct {
+    int width;
+    int height;
+    std::vector<std::vector<TileData>> tiles;
+} mapdata_t;
+
+// void checkBtn();
+// void animPlayer();
+void fillScreenWithSprite(sf::RenderWindow *window);
+int gui_server(const std::string&, unsigned short ,  mapdata_t *map);
+void parse_tna_message(const std::string& message, TeamData* teamData);
+void displayResources(sf::RenderWindow *window, const Resources& resources);
+void parse_plv_message(const std::string& message, std::vector<PlayerData>& players);
+void parse_ppo_message(const std::string& message, std::vector<PlayerData>& players);
+void update_player_orientation(PlayerData& player, int newOrientation, int x, int y);
 #endif

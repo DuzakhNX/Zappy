@@ -39,8 +39,9 @@ void displayLoading(sf::RenderWindow& window)
         window.draw(loadingText);
         window.display();
         static sf::Clock loadingClock;
-        if (loadingClock.getElapsedTime().asSeconds() > 1.0f) {
-             draw_map(window);
+        if (loadingClock.getElapsedTime().asSeconds() > 2.0f) {
+             loading = false;
         }
     }
+   // draw_map(window, mapData);
 }

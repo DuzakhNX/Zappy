@@ -5,6 +5,7 @@ BINARY = ../zappy_ai
 all: $(BINARY)
 
 $(BINARY): $(SOURCE)
+
 		cp $(SOURCE) $(BINARY)
 		chmod 777 $(BINARY)
 
