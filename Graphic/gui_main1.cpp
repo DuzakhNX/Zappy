@@ -9,23 +9,6 @@
 #include <cstring>
 #include "tiles.hpp"
 
-void handle_server_messages(const std::vector<std::string>& messages, mapdata_t* mapData,
-    TeamData* teamData, std::vector<PlayerData>& players) {
-    for (const std::string& message : messages) {
-        std::cout << "Received from server in handle_server_messages function 4 argv for loop: " << message << std::endl;
-        if (message.substr(0, 3) == "bct") {
-            parse_bct_message(message, mapData);
-        } else if (message.substr(0, 3) == "tna") {
-            parse_tna_message(message, teamData);
-        } else if (message.substr(0, 3) == "ppo") {
-            parse_ppo_message(message, players);
-        } else if (message.substr(0, 3) == "plv") {
-            parse_plv_message(message, players);
-        }
-    }
-}
-
-
 void draw_map(sf::RenderWindow* window, mapdata_t* mapData,
     const std::unordered_map<std::string, sf::Texture>& textures) {
     const int tileSize = 20; // Size of the tile
