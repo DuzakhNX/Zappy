@@ -9,21 +9,6 @@
 #include <cstring>
 #include "tiles.hpp"
 
-void parse_bct_message(const std::string& message, mapdata_t *mapData) {
-    std::istringstream stream(message);
-    std::string command;
-    int x, y;
-    Resources resources;
-    std::cout << "the got message in parse_bct_message: " << message << std::endl;
-
-    stream >> command >> x >> y >> resources.food >> resources.linemate >> resources.deraumere
-           >> resources.sibur >> resources.mendiane >> resources.phiras >> resources.thystame;
-
-    if (command == "bct" && x >= 0 && x < mapData->width && y >= 0 && y < mapData->height) {
-        mapData->tiles[y][x].resources = resources;
-        log_tile_resources(x, y, resources);
-    }
-}
 
 void handle_server_messages(const std::vector<std::string>& messages, mapdata_t *mapData) {
 
