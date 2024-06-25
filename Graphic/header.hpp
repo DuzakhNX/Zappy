@@ -73,4 +73,5 @@ void displayResources(sf::RenderWindow *window, const Resources& resources);
 void parse_plv_message(const std::string& message, std::vector<PlayerData>& players);
 void parse_ppo_message(const std::string& message, std::vector<PlayerData>& players);
 void update_player_orientation(PlayerData& player, int newOrientation, int x, int y);
+void parse_pin_message(const std::string& command, std::vector<PlayerData>& players);
 #endif
