@@ -2,11 +2,11 @@ site_name: Zappy Project Documentation
 nav:
   - Home: index.md
   - Installation: docs/Installation.md
-  - Usage: docs/Usage.md
-  - Server: docs/Server.md
-  - GUI: docs/Gui.md
-  - AI: docs/Ai.md
-  - API Documentation: docs/Api.md
-  - Contributing: docs/Contributing.md
-  - License: docs/License.md
+  - Usage: Usage.md
+  - Server: Server.md
+  - GUI: Gui.md
+  - AI: Ai.md
+  - API Documentation: Api.md
+  - Contributing: Contributing.md
+  - License: License.md
 docs_directory: docs
