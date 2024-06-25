@@ -8,16 +8,6 @@
 #include "input.hpp"
 #include "tiles.hpp"
 
-//         checkBtn();
-//         animPlayer();
-
-//         window.clear(Color::Black);
-//         renderWorld(window, map, mapWidth, mapHeight);
-//         window.draw(contenter.heroSprite);
-//         window.display();
-//     }
-// }
-
 void fillScreenWithSprite(sf::RenderWindow *window) {
 
     sf::Texture spriteTexture;
