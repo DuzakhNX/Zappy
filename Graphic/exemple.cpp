@@ -8,17 +8,6 @@
 #include "input.hpp"
 #include "tiles.hpp"
 
-// void draw_map(sf::RenderWindow& window)
-// {
-//     window.clear(Color::Black);
-//     window.setVerticalSyncEnabled(true);
-//     if (!contenter.heroTexture.loadFromFile("images/hero_sheet_blue.png"))
-//         cout << "Erreur chargement texture hero" << endl;
-    
-//     contenter.heroSprite.setTexture(contenter.heroTexture);
-//     int rows = 8;
-//     int cols = 8;
-//     int mapWidth = WIN_WIDTH;
 //     int mapHeight = WIN_HEIGHT;
 //     std::vector<std::vector<std::string>> map(rows, std::vector<std::string>(cols, ""));
 //     //contenter.heroSprite.setTextureRect(IntRect(heroAnim.x * SPRITE_SIZE, heroAnim.y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE));
