@@ -8,21 +8,6 @@
 #include "input.hpp"
 #include "tiles.hpp"
 
-struct Contenter {
-        Font font;
-        Text txt;
-        RenderWindow window;
-        Input input;
-        int posX = 1;
-        char temp[256];
-        Texture heroTexture;
-        Sprite heroSprite;
-        Clock heroAnimClock;
-        bool heroIdle = true;
-        bool needResetAnim = false;
-};
-*/
-
 // void draw_map(sf::RenderWindow& window)
 // {
 //     window.clear(Color::Black);
