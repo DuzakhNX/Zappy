@@ -1,15 +1,3 @@
-#include <SFML/Graphics.hpp>
-#include <SFML/Window.hpp>
-
-int main() {
-    sf::RenderWindow window(sf::VideoMode(800, 600), "SFML Window with View Movement and Zoom");
-
-    sf::View view = window.getDefaultView();
-
-    const float moveSpeed = 200.0f;
-    const float zoomFactor = 1.1f;
-
-    sf::Clock clock;
 
     while (window.isOpen()) {
         sf::Event event;
