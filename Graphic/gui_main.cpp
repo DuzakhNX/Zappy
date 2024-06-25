@@ -138,6 +138,8 @@ void handle_server_messages(const std::vector<std::string>& messages, mapdata_t*
             parse_plv_message(message, players);
         } else if (message.substr(0, 3) == "pnw") {
             parse_pnw_message(message, players, textures);
+        } else if (message.substr(0, 3) == "pin") {
+            parse_pin_message(message, players);
         }
     }
 }
@@ -154,10 +156,6 @@ void draw_map(sf::RenderWindow* window, mapdata_t* mapData,
         std::cerr << "Failed to load font" << std::endl;
         return;
     }
-
-    // playerInfoText.setFont(font);
-    // playerInfoText.setCharacterSize(20);
-    // playerInfoText.setFillColor(sf::Color::Black);
 
     playerInfoText.setFont(font);
     playerInfoText.setCharacterSize(20);
@@ -183,20 +181,12 @@ void draw_map(sf::RenderWindow* window, mapdata_t* mapData,
             tile.draw(*window);
         }
     }
-    // for (const auto& player : players) {
-    //     float tileX = (player.x - player.y) * (tileSize + spacing) / 2 + offsetX + 175;
-    //     float tileY = (player.x + player.y) * (tileSize + spacing) / 4 + offsetY + 25;
-        
-    //     sf::Sprite spriteCopy = player.sprite;
-    //     spriteCopy.setScale(3.5f, 3.5f);
-    //     spriteCopy.setPosition(tileX, tileY);
-    //     window->draw(spriteCopy);
-    // }
+    
     sf::Vector2i mousePos = sf::Mouse::getPosition(*window);
     sf::Vector2f worldPos = window->mapPixelToCoords(mousePos);
     bool playerHovered = false;
 
-    sf::RectangleShape infoBackground(sf::Vector2f(200, 150));
+    sf::RectangleShape infoBackground(sf::Vector2f(200, 300));
     infoBackground.setFillColor(sf::Color(200, 200, 200, 150));
 
     for (const auto& player : players) {
@@ -213,7 +203,15 @@ void draw_map(sf::RenderWindow* window, mapdata_t* mapData,
         if (playerBounds.contains(worldPos)) {
             playerInfoText.setString("ID: " + std::to_string(player.id) + 
                                      "\nTeam: " + player.teamName + 
-                                     "\nLevel: " + std::to_string(player.level));
+                                     "\nLevel: " + std::to_string(player.level) +
+                                     "\nResources:" +
+                                     "\nFood: " + std::to_string(player.inventory.food) +
+                                     "\nLinemate: " + std::to_string(player.inventory.linemate) +
+                                     "\nDeraumere: " + std::to_string(player.inventory.deraumere) +
+                                     "\nSibur: " + std::to_string(player.inventory.sibur) + 
+                                     "\nMendiane: " + std::to_string(player.inventory.mendiane) + 
+                                     "\nPhiras: " + std::to_string(player.inventory.phiras) + 
+                                     "\nThystame: " + std::to_string(player.inventory.thystame));
             playerInfoText.setPosition(worldPos.x + 20, worldPos.y + 20);
             infoBackground.setPosition(worldPos.x + 10, worldPos.y + 10);
             playerHovered = true;
@@ -226,7 +224,7 @@ void draw_map(sf::RenderWindow* window, mapdata_t* mapData,
     }
 }
 
-void sendMessageAfterDelay(sf::TcpSocket* socket) {
+void get_tiles_data(sf::TcpSocket* socket) {
     std::string message = "mct\n";
     if (socket->send(message.c_str(), message.size()) != sf::Socket::Done) {
         std::cerr << "Failed to send message" << std::endl;
@@ -285,6 +283,16 @@ void send_plv_message(sf::TcpSocket* socket, const std::vector<PlayerData>& play
     }
 }
 
+void send_pin_message(sf::TcpSocket* socket, const std::vector<PlayerData>& players) {
+    for (const auto& player : players) {
+        std::string message = "pin " + std::to_string(player.id) + "\n";
+        if (socket->send(message.c_str(), message.size()) != sf::Socket::Done) {
+            std::cerr << "Failed to send message for $player ID " << player.id << std::endl;
+            return;
+        }
+    }
+}
+
 
 void parse_tna_message(const std::string& message, TeamData* teamData) {
     std::istringstream stream(message);
@@ -301,6 +309,63 @@ void parse_tna_message(const std::string& message, TeamData* teamData) {
         std::cout << name << "\n";
     }
 }
+
+std::vector<PlayerData>::iterator findPlayerById(std::vector<PlayerData>& players, int id) {
+    return std::find_if(players.begin(), players.end(), [id](const PlayerData& player) {
+        return player.id == id;
+    });
+}
+
+void parse_pin_message(const std::string& command, std::vector<PlayerData>& players) {
+    std::istringstream iss(command);
+    std::string token;
+    std::vector<std::string> tokens;
+
+    while (iss >> token) {
+        tokens.push_back(token);
+    }
+
+    int id = std::stoi(tokens[1]);
+    int x = std::stoi(tokens[2]);
+    int y = std::stoi(tokens[3]);
+
+    Resources inventory;
+    inventory.food = std::stoi(tokens[4]);
+    inventory.linemate = std::stoi(tokens[5]);
+    inventory.deraumere = std::stoi(tokens[6]);
+    inventory.sibur = std::stoi(tokens[7]);
+    inventory.mendiane = std::stoi(tokens[8]);
+    inventory.phiras = std::stoi(tokens[9]);
+    inventory.thystame = std::stoi(tokens[10]);
+
+    auto it = findPlayerById(players, id);
+
+    if (it != players.end()) {
+        it->x = x;
+        it->y = y;
+        it->inventory = inventory;
+    } else {
+        PlayerData newPlayer;
+        newPlayer.id = id;
+        newPlayer.x = x;
+        newPlayer.y = y;
+        newPlayer.inventory = inventory;
+        players.push_back(newPlayer);
+    }
+     for (const auto& player : players) {
+        std::cout << "Player ID: " << player.id << std::endl;
+        std::cout << "Position: (" << player.x << ", " << player.y << ")" << std::endl;
+        std::cout << "Resources: " << std::endl;
+        std::cout << "  Food: " << player.inventory.food << std::endl;
+        std::cout << "  Linemate: " << player.inventory.linemate << std::endl;
+        std::cout << "  Deraumere: " << player.inventory.deraumere << std::endl;
+        std::cout << "  Sibur: " << player.inventory.sibur << std::endl;
+        std::cout << "  Mendiane: " << player.inventory.mendiane << std::endl;
+        std::cout << "  Phiras: " << player.inventory.phiras << std::endl;
+        std::cout << "  Thystame: " << player.inventory.thystame << std::endl;
+    }
+}
+
 
 void send_tna(sf::TcpSocket* socket) {
     std::string message = "tna\n";
@@ -339,7 +404,7 @@ int gui_server(const std::string& machine, unsigned short port, mapdata_t* map) 
     get_map_size(&socket, map);
     send_tna(&socket);
     sf::sleep(sf::milliseconds(500));
-    sendMessageAfterDelay(&socket);
+    get_tiles_data(&socket);
 
     sf::RenderWindow window(sf::VideoMode(WIN_WIDTH, WIN_HEIGHT), "SFML Client");
     sf::View view = window.getDefaultView();
@@ -353,8 +418,8 @@ int gui_server(const std::string& machine, unsigned short port, mapdata_t* map) 
     sf::SocketSelector selector;
     selector.add(socket);
 
-    // sf::Clock messageClock;
-    // const sf::Time messageInterval = sf::seconds(5);
+    sf::Clock messageClock;
+    const sf::Time messageInterval = sf::seconds(5);
 
     while (window.isOpen()) {
         sf::Event event;
@@ -374,10 +439,10 @@ int gui_server(const std::string& machine, unsigned short port, mapdata_t* map) 
             view.move(0, moveSpeed * deltaTime);
         }
         if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left)) {
-            view.move(moveSpeed * deltaTime, 0);
+            view.move(-moveSpeed * deltaTime, 0);
         }
         if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right)) {
-            view.move(-moveSpeed * deltaTime, 0);
+            view.move(moveSpeed * deltaTime, 0);
         }
 
         if (sf::Keyboard::isKeyPressed(sf::Keyboard::Add)) {
@@ -415,12 +480,17 @@ int gui_server(const std::string& machine, unsigned short port, mapdata_t* map) 
                 }
             }
         }
-        // if (start_ppo == true) {
-        //     if (messageClock.getElapsedTime() >= messageInterval) {
-        //         send_plv_message(&socket, players);
-        //         messageClock.restart();
-        //     }
-        // }
+        if (start_ppo == true) {
+            if (messageClock.getElapsedTime() >= messageInterval) {
+                send_ppo_message(&socket, players);
+                sf::sleep(sf::milliseconds(500));
+                send_pin_message(&socket, players);
+                sf::sleep(sf::milliseconds(500));
+                send_plv_message(&socket, players);
+                sf::sleep(sf::milliseconds(500));
+                messageClock.restart();
+            }
+        }
 
         if (map->width > 0 && map->height > 0) {
             draw_map(&window, map, textures, players);
