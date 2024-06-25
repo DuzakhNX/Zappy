@@ -8,34 +8,6 @@
 #include "input.hpp"
 #include "tiles.hpp"
 
-// void checkBtn()
-// {
-//     if (!contenter.needResetAnim) {
-
-//         if (contenter.input.getButton().left == true) {
-//             heroAnim.y = Left;
-//             contenter.heroSprite.move(-WALK_SPEED, 0);
-//             contenter.heroIdle = false;
-
-//         } else if (contenter.input.getButton().right == true) {
-//             heroAnim.y = Right;
-//             contenter.heroSprite.move(WALK_SPEED, 0);
-//             contenter.heroIdle = false;
-
-//         } else if (contenter.input.getButton().up == true) {
-//             heroAnim.y = Up;
-//             contenter.heroSprite.move(0, -WALK_SPEED);
-//             contenter.heroIdle = false;
-
-//         } else if (contenter.input.getButton().down == true) {
-//             heroAnim.y = Down;
-//             contenter.heroSprite.move(0, WALK_SPEED);
-//             contenter.heroIdle = false;
-
-//         } else {
-//             contenter.heroIdle = true;
-//         }
-
 //         if (contenter.input.getButton().attack == true) {
 //             contenter.needResetAnim = true;
 //             heroAnim.x = 0;
