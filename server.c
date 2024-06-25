@@ -1,18 +1,4 @@
 
-    server_addr.sin_family = AF_INET;
-    server_addr.sin_addr.s_addr = INADDR_ANY;
-    server_addr.sin_port = htons(port);
-    if (bind(server_socket, (struct sockaddr *)&server_addr, sizeof(server_addr)) == -1) {
-        perror("Socket binding failed");
-        close(server_socket);
-        exit(EXIT_FAILURE);
-    }
-
-    if (listen(server_socket, MAX_CLIENTS) == -1) {
-        perror("Socket listening failed");
-        close(server_socket);
-        exit(EXIT_FAILURE);
-    }
 
     printf("Server is listening on port %d\n", port);
 
