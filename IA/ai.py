@@ -115,16 +115,16 @@ class ZappyAI:
             print(f"Checking cell {i}: {cell}")
             if resource in cell:
                 if i == 0:
-                    print(f"Resource {resource} in cell.")
+                    print(f"Resource {resource} in cell")
                     self.take_object(resource)
                     return
                 else:
-                    print(f"Resource {resource} found in cell {i}.")
+                    print(f"Resource {resource} found in cell {i}")
                     self.move_to_cell(i)
                     time.sleep(0.7)
                     self.take_object(resource)
                     return
-        print(f"Resource {resource} not found in vision, moving forward.")
+        print(f"Resource {resource} not found in vision")
         self.move_forward()
 
     def parse_inventory_response(self, response):
@@ -217,6 +217,10 @@ class ZappyAI:
     def main_loop(self):
         while True:
             look_response = self.look_around()
+            if "dead" in look_response:
+                print("Received 'dead' message")
+                self.close()
+                break
             print(f"Look response: {look_response}")
             vision = self.parse_look_response(look_response)
             inventory_response = self.check_inventory()

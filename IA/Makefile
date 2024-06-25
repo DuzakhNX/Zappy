@@ -5,10 +5,11 @@ BINARY = ../zappy_ai
 all: $(BINARY)
 
 $(BINARY): $(SOURCE)
-	cp $(SOURCE) $(BINARY)
-	chmod 777 $(BINARY)
+
+		cp $(SOURCE) $(BINARY)
+		chmod 777 $(BINARY)
 
 clean:
-	rm -f $(BINARY)
+		rm -f $(BINARY)
 
 fclean: all clean
