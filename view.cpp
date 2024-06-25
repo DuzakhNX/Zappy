@@ -1,12 +1,4 @@
 
-
-        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Up)) {
-            view.zoom(1.0f / zoomFactor);
-        }
-        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Down)) {
-            view.zoom(zoomFactor);
-        }
-
         window.setView(view);
 
         window.clear(sf::Color::Black);
