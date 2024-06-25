@@ -55,3 +55,8 @@ void playVideo(sf::RenderWindow& window)
 }
 
 ```
+This display_video has ot been use anymore in the final programme but still there cause it can be useful for future updated or bonus.
+
+#### <span style="font-family: 'Times New Roman', Times, serif;">*/images/*
+
+This is the folder that contains all the images, assets that has been used in the project
