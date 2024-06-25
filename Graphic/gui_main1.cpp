@@ -9,35 +9,6 @@
 #include <cstring>
 #include "tiles.hpp"
 
-int gui_server(const std::string& machine, unsigned short port, mapdata_t *map) {
-    sf::TcpSocket socket;
-    sf::Socket::Status status = socket.connect(machine, port);
-    if (status != sf::Socket::Done) {
-        std::cerr << "Connection failed" << std::endl;
-        return -1;
-    }
-
-    if (socket.send("GUI\n", 4) != sf::Socket::Done) {
-        std::cerr << "Failed to send GUI message" << std::endl;
-        return -1;
-    }
-    std::cout << "gui sent successfully" << std::endl;
-
-    sf::sleep(sf::milliseconds(500));
-
-    char initialBuffer[1024];
-    std::size_t initialReceived;
-    status = socket.receive(initialBuffer, sizeof(initialBuffer) - 1, initialReceived);
-    if (status == sf::Socket::Done) {
-        initialBuffer[initialReceived] = '\0';
-        std::cout << "Initial server response: " << initialBuffer << std::endl;
-    }
-
-
-    get_map_size(&socket, map);
-    //std::cout << "msz sent successfully yes" << std::endl;
-    //sf::sleep(sf::milliseconds(500));
-
     sendMessageAfterDelay(&socket);
     
     sf::RenderWindow window(sf::VideoMode(WIN_WIDTH, WIN_HEIGHT), "SFML Client");
