@@ -9,21 +9,6 @@
 #include <cstring>
 #include "tiles.hpp"
 
-    sendMessageAfterDelay(&socket);
-    
-    sf::RenderWindow window(sf::VideoMode(WIN_WIDTH, WIN_HEIGHT), "SFML Client");
-    sf::View view = window.getDefaultView();
-
-    const float moveSpeed = 350.0f;
-    const float zoomFactor = 1.1f;
-    sf::Clock clock;
-
-    auto textures = loadResourceTextures();
-
-    TeamData teamData;
-    std::vector<PlayerData> players;
-    Board board;
-
     while (window.isOpen()) {
         sf::Event event;
         while (window.pollEvent(event)) {
