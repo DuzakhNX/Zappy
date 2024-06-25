@@ -9,18 +9,6 @@
 #include <cstring>
 #include "tiles.hpp"
 
-
-void handle_server_messages(const std::vector<std::string>& messages, mapdata_t *mapData) {
-
-    //std::cout << "Received from server in handle_server_messages function 2 argv for loop all msg: " << messages << std::endl;
-    for (const std::string& message : messages) {
-        std::cout << "Received from server in handle_server_messages function 2 argv for loop: " << message << std::endl;
-        if (message.substr(0, 3) == "bct") {
-            parse_bct_message(message, mapData);
-        }
-    }
-}
-
 void handle_server_messages(const std::vector<std::string>& messages, mapdata_t* mapData,
     TeamData* teamData, std::vector<PlayerData>& players) {
     for (const std::string& message : messages) {
