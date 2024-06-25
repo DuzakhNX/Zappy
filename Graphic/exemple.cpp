@@ -167,36 +167,23 @@ void displayResources(sf::RenderWindow *window, const Resources& resources) {
 }
 
 void parse_ppo_message(const std::string& message, std::vector<PlayerData>& players) {
-    // std::istringstream stream(message);
-    // std::string command;
-    // int id, x, y, orientation;
-
-    // stream >> command >> id >> x >> y >> orientation;
-
-    // if (command == "ppo") {
-    //     for (auto& player : players) {
-    //         if (player.id == id) {
-    //             player.x = x;
-    //             player.y = y;
-    //             player.orientation = orientation;
-    //             player.sprite.setPosition(player.x * 50, player.y * 50);  // Adjust position as needed
-    //             break;
-    //         }
-    //     }
-    // }
-    
     std::istringstream stream(message);
     std::string command;
     int id, x, y, orientation;
+
     stream >> command >> id >> x >> y >> orientation;
-    auto it = std::find_if(players.begin(), players.end(), [id](const PlayerData& player) { return player.id == id; });
-    if (it != players.end()) {
-        it->x = x;
-        it->y = y;
-        update_player_orientation(*it, orientation, x, y);
-        it->sprite.setPosition(x * SPRITE_SIZE, y * SPRITE_SIZE);  // Update position
+
+    if (command == "ppo") {
+        std::cout <<id <<x <<y << orientation <<std::endl;
+        for (auto& player : players) {
+            if (player.id == id) {
+                update_player_orientation(player, orientation, x, y);
+                break;
+            }
+        }
     }
 }
+
 
 void parse_plv_message(const std::string& message, std::vector<PlayerData>& players) {
     std::istringstream stream(message);
@@ -206,6 +193,7 @@ void parse_plv_message(const std::string& message, std::vector<PlayerData>& play
     stream >> command >> id >> level;
 
     if (command == "plv") {
+        std::cout << id << level <<std::endl;
         for (auto& player : players) {
             if (player.id == id) {
                 player.level = level;

@@ -15,6 +15,8 @@ enum Orientation {
     Left = 3
 };
 
+bool start_ppo = false;
+
 std::unordered_map<std::string, sf::Texture> loadResourceTextures() {
     std::unordered_map<std::string, sf::Texture> textures;
 
@@ -110,6 +112,7 @@ void parse_pnw_message(const std::string& message, std::vector<PlayerData>& play
         }
         //newPlayer.sprite.setPosition(x * SPRITE_SIZE, y * SPRITE_SIZE);
         players.push_back(newPlayer);
+        start_ppo = true;
     }
 }
 
@@ -144,6 +147,24 @@ void draw_map(sf::RenderWindow* window, mapdata_t* mapData,
     const int tileSize = 20; // Size of the tile
     const int spacing = 500; // Spacing between tiles
     sf::Texture tileTexture;
+    sf::Font font;
+    sf::Text playerInfoText;
+
+    if (!font.loadFromFile("font/arial.ttf")) {
+        std::cerr << "Failed to load font" << std::endl;
+        return;
+    }
+
+    // playerInfoText.setFont(font);
+    // playerInfoText.setCharacterSize(20);
+    // playerInfoText.setFillColor(sf::Color::Black);
+
+    playerInfoText.setFont(font);
+    playerInfoText.setCharacterSize(20);
+    playerInfoText.setFillColor(sf::Color::Black);
+    playerInfoText.setString("Test Text");
+    playerInfoText.setPosition(10, 10);
+
     if (!tileTexture.loadFromFile("images/tiles4.png")) {
         std::cerr << "Failed to load tile texture" << std::endl;
         return;
@@ -162,15 +183,46 @@ void draw_map(sf::RenderWindow* window, mapdata_t* mapData,
             tile.draw(*window);
         }
     }
+    // for (const auto& player : players) {
+    //     float tileX = (player.x - player.y) * (tileSize + spacing) / 2 + offsetX + 175;
+    //     float tileY = (player.x + player.y) * (tileSize + spacing) / 4 + offsetY + 25;
+        
+    //     sf::Sprite spriteCopy = player.sprite;
+    //     spriteCopy.setScale(3.5f, 3.5f);
+    //     spriteCopy.setPosition(tileX, tileY);
+    //     window->draw(spriteCopy);
+    // }
+    sf::Vector2i mousePos = sf::Mouse::getPosition(*window);
+    sf::Vector2f worldPos = window->mapPixelToCoords(mousePos);
+    bool playerHovered = false;
+
+    sf::RectangleShape infoBackground(sf::Vector2f(200, 150));
+    infoBackground.setFillColor(sf::Color(200, 200, 200, 150));
+
     for (const auto& player : players) {
         float tileX = (player.x - player.y) * (tileSize + spacing) / 2 + offsetX + 175;
         float tileY = (player.x + player.y) * (tileSize + spacing) / 4 + offsetY + 25;
-        
+
         sf::Sprite spriteCopy = player.sprite;
         spriteCopy.setScale(3.5f, 3.5f);
         spriteCopy.setPosition(tileX, tileY);
         window->draw(spriteCopy);
-       // window->draw(player.sprite);
+
+        sf::FloatRect playerBounds = spriteCopy.getGlobalBounds();
+
+        if (playerBounds.contains(worldPos)) {
+            playerInfoText.setString("ID: " + std::to_string(player.id) + 
+                                     "\nTeam: " + player.teamName + 
+                                     "\nLevel: " + std::to_string(player.level));
+            playerInfoText.setPosition(worldPos.x + 20, worldPos.y + 20);
+            infoBackground.setPosition(worldPos.x + 10, worldPos.y + 10);
+            playerHovered = true;
+        }
+    }
+
+    if (playerHovered) {
+        window->draw(infoBackground);
+        window->draw(playerInfoText);
     }
 }
 
@@ -212,6 +264,27 @@ void get_map_size(sf::TcpSocket* socket, mapdata_t* map) {
         std::cerr << "Failed to receive data from server" << std::endl;
     }
 }
+
+void send_ppo_message(sf::TcpSocket* socket, const std::vector<PlayerData>& players) {
+    for (const auto& player : players) {
+        std::string message = "ppo " + std::to_string(player.id) + "\n";
+        if (socket->send(message.c_str(), message.size()) != sf::Socket::Done) {
+            std::cerr << "Failed to send message for player ID " << player.id << std::endl;
+            return;
+        }
+    }
+}
+
+void send_plv_message(sf::TcpSocket* socket, const std::vector<PlayerData>& players) {
+    for (const auto& player : players) {
+        std::string message = "plv " + std::to_string(player.id) + "\n";
+        if (socket->send(message.c_str(), message.size()) != sf::Socket::Done) {
+            std::cerr << "Failed to send message for $player ID " << player.id << std::endl;
+            return;
+        }
+    }
+}
+
 
 void parse_tna_message(const std::string& message, TeamData* teamData) {
     std::istringstream stream(message);
@@ -301,10 +374,10 @@ int gui_server(const std::string& machine, unsigned short port, mapdata_t* map) 
             view.move(0, moveSpeed * deltaTime);
         }
         if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left)) {
-            view.move(moveSpeed * deltaTime, 0);
+            view.move(-moveSpeed * deltaTime, 0);
         }
         if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right)) {
-            view.move(-moveSpeed * deltaTime, 0);
+            view.move(moveSpeed * deltaTime, 0);
         }
 
         if (sf::Keyboard::isKeyPressed(sf::Keyboard::Add)) {
@@ -339,14 +412,14 @@ int gui_server(const std::string& machine, unsigned short port, mapdata_t* map) 
                 } else if (receiveStatus != sf::Socket::NotReady) {
                     window.close();
                     return 0;
-                    //std::cerr << "Failed to receive data from server" << std::endl;
                 }
             }
         }
-
-        // if (messageClock.getElapsedTime() >= messageInterval) {
-        //     sendMessageAfterDelay(&socket);
-        //     messageClock.restart();
+        // if (start_ppo == true) {
+        //     if (messageClock.getElapsedTime() >= messageInterval) {
+        //         send_plv_message(&socket, players);
+        //         messageClock.restart();
+        //     }
         // }
 
         if (map->width > 0 && map->height > 0) {

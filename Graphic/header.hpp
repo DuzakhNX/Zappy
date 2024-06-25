@@ -21,8 +21,8 @@
 #include <cstring>
 
 
-const int WIN_WIDTH = 1248;
-const int WIN_HEIGHT = 1024;
+const int WIN_WIDTH = 1920;
+const int WIN_HEIGHT = 1080;
 const int SPRITE_SIZE = 64;
 const int WALK_SPEED = 2;
 
@@ -58,7 +58,6 @@ typedef struct {
 
 typedef struct {
     Resources resources;
-    // Other tile-related data
 } TileData;
 
 typedef struct {
@@ -67,8 +66,6 @@ typedef struct {
     std::vector<std::vector<TileData>> tiles;
 } mapdata_t;
 
-// void checkBtn();
-// void animPlayer();
 void fillScreenWithSprite(sf::RenderWindow *window);
 int gui_server(const std::string&, unsigned short ,  mapdata_t *map);
 void parse_tna_message(const std::string& message, TeamData* teamData);
