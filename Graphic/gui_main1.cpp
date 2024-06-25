@@ -9,31 +9,6 @@
 #include <cstring>
 #include "tiles.hpp"
 
-std::unordered_map<std::string, sf::Texture> loadResourceTextures() {
-    std::unordered_map<std::string, sf::Texture> textures;
-
-    const std::vector<std::pair<std::string, std::string>> resourceFiles = {
-        {"food", "images/food1.png"},
-        {"linemate", "images/linemate.png"},
-        {"deraumere", "images/deraumere.png"},
-        {"sibur", "images/sibur.png"},
-        {"mendiane", "images/mendiane.png"},
-        {"phiras", "images/phiras.png"},
-        {"thystame", "images/thystame.png"}
-    };
-
-    for (const auto& resource : resourceFiles) {
-        sf::Texture texture;
-        if (texture.loadFromFile(resource.second)) {
-            textures[resource.first] = texture;
-        } else {
-            std::cerr << "Failed to load texture for " << resource.first << std::endl;
-        }
-    }
-
-    return textures;
-}
-
 void log_tile_resources(int x, int y, const Resources& resources) {
     std::cout << "Tile (" << x << ", " << y << ") Resources:\n"
               << "  Food: " << resources.food << "\n"
