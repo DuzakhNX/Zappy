@@ -1,4 +1,4 @@
-rt socket
+import socket
 import time
 
 class ZappyAI:
