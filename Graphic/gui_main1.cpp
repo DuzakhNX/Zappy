@@ -9,39 +9,6 @@
 #include <cstring>
 #include "tiles.hpp"
 
-
-void get_map_size(sf::TcpSocket* socket, mapdata_t* map) {
-    std::string message = "msz\n";
-    if (socket->send(message.c_str(), message.size()) != sf::Socket::Done) {
-        std::cerr << "Failed to send msz message" << std::endl;
-        return;
-    }
-    std::cout << "Sent: " << message << std::endl;
-
-    char buffer[1000024];
-    std::size_t received;
-    sf::Socket::Status receiveStatus = socket->receive(buffer, sizeof(buffer) - 1, received);
-    if (receiveStatus == sf::Socket::Done) {
-        buffer[received] = '\0';
-        std::cout << "Received from server in msz function: " << buffer << std::endl;
-
-        std::istringstream iss(buffer);
-        std::string command;
-        iss >> command;
-        if (command == "msz") {
-            int x, y;
-            iss >> x >> y;
-            map->width = x;
-            map->height = y;
-            map->tiles.resize(map->height, std::vector<TileData>(map->width));
-            std::cout << "Map size set to " << x << " x " << y << std::endl;
-        }
-    } else {
-        std::cerr << "Failed to receive data from server" << std::endl;
-    }
-}
-
-
 int gui_server(const std::string& machine, unsigned short port, mapdata_t *map) {
     sf::TcpSocket socket;
     sf::Socket::Status status = socket.connect(machine, port);
