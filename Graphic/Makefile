@@ -9,7 +9,6 @@ SRC	=	exemple.cpp	\
 		input.cpp	\
 		gui_main.cpp	\
 		display_video.cpp	\
-		loading.cpp	\
 		tiles.cpp
 
 CPPFLAGS = -std=c++20 -Wall -Wextra -Werror
