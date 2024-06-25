@@ -23,7 +23,7 @@ class ZappyAI:
                 time.sleep(0.5)
                 self.handle_server_messages()
             else:
-                print("Failed to receive Welcome Player message from server.")
+                print("Failed to receive Welcome Player message from server")
         except Exception as e:
             print(f"An error occurred: {e}")
             self.close()
@@ -47,15 +47,15 @@ class ZappyAI:
                         print(f"World size: {self.world_size}")
 
                     if len(parts) > 2 and parts[2] == "dead":
-                        print("Received 'dead' message, disconnecting.")
+                        print("Received 'dead' message, disconnecting")
                         self.close()
                         return
                     
                     self.main_loop()
                 else:
-                    print("Failed to parse the server response correctly.")
+                    print("Failed to parse the server response correctly")
             else:
-                print("No response received, retrying...")
+                print("No response received, retrying")
                 time.sleep(0.5)
         except Exception as e:
             print(f"An error occurred while handling server messages: {e}")
@@ -115,16 +115,16 @@ class ZappyAI:
             print(f"Checking cell {i}: {cell}")
             if resource in cell:
                 if i == 0:
-                    print(f"Resource {resource} in cell.")
+                    print(f"Resource {resource} in cell")
                     self.take_object(resource)
                     return
                 else:
-                    print(f"Resource {resource} found in cell {i}.")
+                    print(f"Resource {resource} found in cell {i}")
                     self.move_to_cell(i)
                     time.sleep(0.7)
                     self.take_object(resource)
                     return
-        print(f"Resource {resource} not found in vision, moving forward.")
+        print(f"Resource {resource} not found in vision")
         self.move_forward()
 
     def parse_inventory_response(self, response):
@@ -217,6 +217,10 @@ class ZappyAI:
     def main_loop(self):
         while True:
             look_response = self.look_around()
+            if "dead" in look_response:
+                print("Received 'dead' message")
+                self.close()
+                break
             print(f"Look response: {look_response}")
             vision = self.parse_look_response(look_response)
             inventory_response = self.check_inventory()
