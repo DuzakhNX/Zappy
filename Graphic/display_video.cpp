@@ -1,22 +1,5 @@
 #include "input.hpp"
 
-void playVideo(sf::RenderWindow& window)
-{
-    window.clear(Color::Black);
-    sf::Clock clock;
-    std::vector<std::string> imagePaths = {
-        "splash_screen/OIP1.png",
-        "splash_screen/OIP2.png",
-        "splash_screen/OIP3.jpg",
-        "splash_screen/OIP5.png",
-        "splash_screen/OIP4.png",
-    };
-    float frameRate = 24.0f;
-    sf::Time frameDuration = sf::seconds(25.0f / frameRate);
-
-    size_t currentFrame = 0;
-    size_t totalFrames = imagePaths.size();
-
     while (window.isOpen()) {
         sf::Event event;
         while (window.pollEvent(event)) {
