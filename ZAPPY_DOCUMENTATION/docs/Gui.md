@@ -57,6 +57,13 @@ void playVideo(sf::RenderWindow& window)
 ```
 This display_video has ot been use anymore in the final programme but still there cause it can be useful for future updated or bonus.
 
-#### <span style="font-family: 'Times New Roman', Times, serif;">*/images/*
+#### <span style="font-family: 'Times New Roman', Times, serif; color:green">*/images/*
 
-This is the folder that contains all the images, assets that has been used in the project
+This is the folder that contains all the images, assets that has been used in the project.
+
+
+#### <span style="font-family: 'Times New Roman', Times, serif; color:green">*/fonter/ & /font/*
+
+These two folders contain the fonts used to display text in the game world.
+
+
