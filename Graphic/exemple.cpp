@@ -8,27 +8,6 @@
 #include "input.hpp"
 #include "tiles.hpp"
 
-// void animPlayer()
-// {
-//     contenter.heroSprite.setTextureRect(IntRect(heroAnim.x * SPRITE_SIZE, heroAnim.y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE));
-//     if (contenter.heroAnimClock.getElapsedTime().asSeconds() > 0.1f) {
-
-//         if (static_cast<unsigned int>(heroAnim.x * SPRITE_SIZE) >= contenter.heroTexture.getSize().x - SPRITE_SIZE) {
-//             heroAnim.x = 0;
-//             if (contenter.needResetAnim) {
-//                 contenter.needResetAnim = false;
-//                 heroAnim.y -= 4;
-//             }
-
-//         } else {
-//             if (!contenter.heroIdle || contenter.needResetAnim) {
-//                 heroAnim.x++;
-//             }
-//         }
-//         contenter.heroAnimClock.restart();
-//     }
-// }
-/*
 struct Contenter {
         Font font;
         Text txt;
