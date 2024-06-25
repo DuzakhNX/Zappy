@@ -8,16 +8,6 @@
 #include "input.hpp"
 #include "tiles.hpp"
 
-//     int mapHeight = WIN_HEIGHT;
-//     std::vector<std::vector<std::string>> map(rows, std::vector<std::string>(cols, ""));
-//     //contenter.heroSprite.setTextureRect(IntRect(heroAnim.x * SPRITE_SIZE, heroAnim.y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE));
-
-//     while (window.isOpen()) {
-//         Event event;
-//         while (window.pollEvent(event)) {
-
-//            contenter.input.inputHandler(event, window);
-//         }
 //         checkBtn();
 //         animPlayer();
 
