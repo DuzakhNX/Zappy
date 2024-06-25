@@ -1,29 +1,4 @@
 
-
-    while (1) {
-        read_fds = master_set;
-        tv.tv_sec = 1;
-        tv.tv_usec = 0;
-
-        int activity = select(fdmax + 1, &read_fds, NULL, NULL, &tv);
-        if (activity == -1) {
-            perror("select");
-            exit(EXIT_FAILURE);
-        }
-
-        if (FD_ISSET(server_socket, &read_fds)) {
-            client_socket = accept(server_socket, (struct sockaddr *)&client_addr, &client_addr_len);
-            if (client_socket == -1) {
-                perror("accept");
-            } else {
-                FD_SET(client_socket, &master_set);
-                if (client_socket > fdmax) {
-                    fdmax = client_socket;
-                }
-                printf("Client connected\n");
-            }
-        }
-
         for (int i = 0; i <= fdmax; i++) {
             if (FD_ISSET(i, &read_fds) && i != server_socket) {
                 char buffer[BUFFER_SIZE];
