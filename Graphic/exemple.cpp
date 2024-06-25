@@ -9,69 +9,84 @@
 #include "tiles.hpp"
 
 Contenter contenter;
-Vector2i heroAnim(0, Down);
+//Vector2i heroAnim(0, Down);
 
 
-void checkBtn()
-{
-    if (!contenter.needResetAnim) {
+// void checkBtn()
+// {
+//     if (!contenter.needResetAnim) {
 
-        if (contenter.input.getButton().left == true) {
-            heroAnim.y = Left;
-            contenter.heroSprite.move(-WALK_SPEED, 0);
-            contenter.heroIdle = false;
+//         if (contenter.input.getButton().left == true) {
+//             heroAnim.y = Left;
+//             contenter.heroSprite.move(-WALK_SPEED, 0);
+//             contenter.heroIdle = false;
 
-        } else if (contenter.input.getButton().right == true) {
-            heroAnim.y = Right;
-            contenter.heroSprite.move(WALK_SPEED, 0);
-            contenter.heroIdle = false;
+//         } else if (contenter.input.getButton().right == true) {
+//             heroAnim.y = Right;
+//             contenter.heroSprite.move(WALK_SPEED, 0);
+//             contenter.heroIdle = false;
 
-        } else if (contenter.input.getButton().up == true) {
-            heroAnim.y = Up;
-            contenter.heroSprite.move(0, -WALK_SPEED);
-            contenter.heroIdle = false;
+//         } else if (contenter.input.getButton().up == true) {
+//             heroAnim.y = Up;
+//             contenter.heroSprite.move(0, -WALK_SPEED);
+//             contenter.heroIdle = false;
 
-        } else if (contenter.input.getButton().down == true) {
-            heroAnim.y = Down;
-            contenter.heroSprite.move(0, WALK_SPEED);
-            contenter.heroIdle = false;
+//         } else if (contenter.input.getButton().down == true) {
+//             heroAnim.y = Down;
+//             contenter.heroSprite.move(0, WALK_SPEED);
+//             contenter.heroIdle = false;
 
-        } else {
-            contenter.heroIdle = true;
-        }
+//         } else {
+//             contenter.heroIdle = true;
+//         }
 
-        if (contenter.input.getButton().attack == true) {
-            contenter.needResetAnim = true;
-            heroAnim.x = 0;
-            heroAnim.y += 4;
-        }
-    }
+//         if (contenter.input.getButton().attack == true) {
+//             contenter.needResetAnim = true;
+//             heroAnim.x = 0;
+//             heroAnim.y += 4;
+//         }
+//     }
     
-    if (contenter.input.getButton().escape == true) {
-        contenter.window.close();
-    }
-}
+//     if (contenter.input.getButton().escape == true) {
+//         contenter.window.close();
+//     }
+// }
 
-void animPlayer()
-{
-    contenter.heroSprite.setTextureRect(IntRect(heroAnim.x * SPRITE_SIZE, heroAnim.y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE));
-    if (contenter.heroAnimClock.getElapsedTime().asSeconds() > 0.1f) {
+// void animPlayer()
+// {
+//     contenter.heroSprite.setTextureRect(IntRect(heroAnim.x * SPRITE_SIZE, heroAnim.y * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE));
+//     if (contenter.heroAnimClock.getElapsedTime().asSeconds() > 0.1f) {
 
-        if (static_cast<unsigned int>(heroAnim.x * SPRITE_SIZE) >= contenter.heroTexture.getSize().x - SPRITE_SIZE) {
-            heroAnim.x = 0;
-            if (contenter.needResetAnim) {
-                contenter.needResetAnim = false;
-                heroAnim.y -= 4;
-            }
+//         if (static_cast<unsigned int>(heroAnim.x * SPRITE_SIZE) >= contenter.heroTexture.getSize().x - SPRITE_SIZE) {
+//             heroAnim.x = 0;
+//             if (contenter.needResetAnim) {
+//                 contenter.needResetAnim = false;
+//                 heroAnim.y -= 4;
+//             }
 
-        } else {
-            if (!contenter.heroIdle || contenter.needResetAnim) {
-                heroAnim.x++;
-            }
-        }
-        contenter.heroAnimClock.restart();
-    }
-}
+//         } else {
+//             if (!contenter.heroIdle || contenter.needResetAnim) {
+//                 heroAnim.x++;
+//             }
+//         }
+//         contenter.heroAnimClock.restart();
+//     }
+// }
+/*
+struct Contenter {
+        Font font;
+        Text txt;
+        RenderWindow window;
+        Input input;
+        int posX = 1;
+        char temp[256];
+        Texture heroTexture;
+        Sprite heroSprite;
+        Clock heroAnimClock;
+        bool heroIdle = true;
+        bool needResetAnim = false;
+};
+*/
 
 // void draw_map(sf::RenderWindow& window)
 // {
@@ -151,34 +166,35 @@ void displayResources(sf::RenderWindow *window, const Resources& resources) {
     window->draw(text);
 }
 
-void parse_tna_message(const std::string& message, TeamData* teamData) {
-    std::istringstream stream(message);
-    std::string command, teamName;
-
-    stream >> command;
-    if (command == "tna") {
-        while (stream >> teamName) {
-            teamData->teamNames.push_back(teamName);
-        }
-    }
-}
-
 void parse_ppo_message(const std::string& message, std::vector<PlayerData>& players) {
+    // std::istringstream stream(message);
+    // std::string command;
+    // int id, x, y, orientation;
+
+    // stream >> command >> id >> x >> y >> orientation;
+
+    // if (command == "ppo") {
+    //     for (auto& player : players) {
+    //         if (player.id == id) {
+    //             player.x = x;
+    //             player.y = y;
+    //             player.orientation = orientation;
+    //             player.sprite.setPosition(player.x * 50, player.y * 50);  // Adjust position as needed
+    //             break;
+    //         }
+    //     }
+    // }
+    
     std::istringstream stream(message);
     std::string command;
     int id, x, y, orientation;
-
     stream >> command >> id >> x >> y >> orientation;
-
-    if (command == "ppo") {
-        for (auto& player : players) {
-            if (player.id == id) {
-                player.x = x;
-                player.y = y;
-                player.orientation = orientation;
-                break;
-            }
-        }
+    auto it = std::find_if(players.begin(), players.end(), [id](const PlayerData& player) { return player.id == id; });
+    if (it != players.end()) {
+        it->x = x;
+        it->y = y;
+        update_player_orientation(*it, orientation, x, y);
+        it->sprite.setPosition(x * SPRITE_SIZE, y * SPRITE_SIZE);  // Update position
     }
 }
 
