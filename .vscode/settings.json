@@ -1,5 +1,6 @@
 {
     "files.associations": {
-        "inventory_tools.C": "cpp"
+        "inventory_tools.C": "cpp",
+        "xiosbase": "cpp"
     }
 }
