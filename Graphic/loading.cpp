@@ -1,19 +1,5 @@
 #include "input.hpp"
 
-void displayLoading(sf::RenderWindow& window)
-{
-    window.clear(Color::Black);
-    sf::Font font;
-    if (!font.loadFromFile("font/font.ttf")) {
-        std::cerr << "Error loading font" << std::endl;
-        exit(0);
-    }
-
-    sf::Text loadingText;
-    loadingText.setFont(font);
-    loadingText.setCharacterSize(24);
-    loadingText.setFillColor(sf::Color::Black);
-
     sf::Clock clock;
     sf::Time dotInterval = sf::seconds(0.5f);
     int dotCount = 0;

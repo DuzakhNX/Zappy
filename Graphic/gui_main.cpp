@@ -110,7 +110,6 @@ void parse_pnw_message(const std::string& message, std::vector<PlayerData>& play
             case 3: newPlayer.sprite.setTextureRect(sf::IntRect(0, Up * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE)); break;
             case 4: newPlayer.sprite.setTextureRect(sf::IntRect(0, Left * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE)); break;
         }
-        //newPlayer.sprite.setPosition(x * SPRITE_SIZE, y * SPRITE_SIZE);
         players.push_back(newPlayer);
         start_ppo = true;
     }
