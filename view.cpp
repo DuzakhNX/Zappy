@@ -1,18 +1,4 @@
 
-        float deltaTime = clock.restart().asSeconds();
-
-        if (sf::Keyboard::isKeyPressed(sf::Keyboard::W)) {
-            view.move(0, -moveSpeed * deltaTime);
-        }
-        if (sf::Keyboard::isKeyPressed(sf::Keyboard::S)) {
-            view.move(0, moveSpeed * deltaTime);
-        }
-        if (sf::Keyboard::isKeyPressed(sf::Keyboard::A)) {
-            view.move(-moveSpeed * deltaTime, 0);
-        }
-        if (sf::Keyboard::isKeyPressed(sf::Keyboard::D)) {
-            view.move(moveSpeed * deltaTime, 0);
-        }
 
         if (sf::Keyboard::isKeyPressed(sf::Keyboard::Up)) {
             view.zoom(1.0f / zoomFactor);
