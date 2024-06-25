@@ -8,10 +8,6 @@
 #include "input.hpp"
 #include "tiles.hpp"
 
-Contenter contenter;
-//Vector2i heroAnim(0, Down);
-
-
 // void checkBtn()
 // {
 //     if (!contenter.needResetAnim) {
