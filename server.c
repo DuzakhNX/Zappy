@@ -1,13 +1,5 @@
 
 
-    printf("Server is listening on port %d\n", port);
-
-    FD_ZERO(&master_set);
-    FD_SET(server_socket, &master_set);
-    fdmax = server_socket;
-
-    gettimeofday(&last_draw_time, NULL);
-
     while (1) {
         read_fds = master_set;
         tv.tv_sec = 1;
