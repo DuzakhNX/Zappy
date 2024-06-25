@@ -1,25 +1,4 @@
 
-int main(int argc, char* argv[]) {
-    if (argc != 7) {
-        std::cerr << "Usage: " << argv[0] << " -p <port> -x <width> -y <height>" << std::endl;
-        return 1;
-    }
-
-    int port = 0, width = 0, height = 0;
-
-    for (int i = 1; i < argc; ++i) {
-        if (std::string(argv[i]) == "-p" && i + 1 < argc) {
-            port = std::stoi(argv[i + 1]);
-            ++i;
-        } else if (std::string(argv[i]) == "-x" && i + 1 < argc) {
-            width = std::stoi(argv[i + 1]);
-            ++i;
-        } else if (std::string(argv[i]) == "-y" && i + 1 < argc) {
-            height = std::stoi(argv[i + 1]);
-            ++i;
-        }
-    }
-
     if (port == 0 || width == 0 || height == 0) {
         std::cerr << "Invalid port, width, or height" << std::endl;
         return 1;
