@@ -1,17 +1,3 @@
-#include <iostream>
-#include <cstring>
-#include <sys/types.h>
-#include <sys/socket.h>
-#include <netinet/in.h>
-#include <unistd.h>
-#include <arpa/inet.h>
-#include <cstdlib>
-#include <cstdio>
-#include <sys/time.h>
-#include <errno.h>
-
-#define MAX_CLIENTS 30
-#define BUFFER_SIZE 1024
 
 int main(int argc, char* argv[]) {
     if (argc != 7) {
