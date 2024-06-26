@@ -145,6 +145,28 @@ class ZappyAI:
         response = response.strip().lstrip('{').rstrip('}')
         return [cell.split() for cell in response.split(', ')]
 
+    # def decide_next_action(self, vision, inventory):
+    #     required_resources = {
+    #         1: {},
+    #         2: {'linemate': 1},
+    #         3: {'linemate': 1, 'deraumere': 1, 'sibur': 1},
+    #         4: {'linemate': 2, 'sibur': 1, 'phiras': 2},
+    #         5: {'linemate': 1, 'deraumere': 1, 'sibur': 2, 'phiras': 1},
+    #         6: {'linemate': 1, 'deraumere': 2, 'sibur': 1, 'mendiane': 3},
+    #         7: {'linemate': 1, 'deraumere': 2, 'sibur': 3, 'phiras': 1},
+    #         8: {'linemate': 2, 'deraumere': 2, 'sibur': 2, 'mendiane': 2, 'phiras': 2, 'thystame': 1},
+    #     }
+
+    #     needed_resources = required_resources.get(self.current_level, {})
+    #     for resource, amount in needed_resources.items():
+    #         if inventory.get('food', 0) < 5:
+    #             self.collect_resource('food', vision)
+    #         elif inventory.get(resource, 0) < amount:
+    #             self.collect_resource(resource, vision)
+    #             return
+            
+    #     self.check_incantation()
+
     def decide_next_action(self, vision, inventory):
         required_resources = {
             1: {},
@@ -157,25 +179,48 @@ class ZappyAI:
             8: {'linemate': 2, 'deraumere': 2, 'sibur': 2, 'mendiane': 2, 'phiras': 2, 'thystame': 1},
         }
 
-        if any('player' in cell for cell in vision):
-            print("Other players found, eject")
-            self.eject_players()
+        for i, cell in enumerate(vision):
+            if 'food' in cell:
+                print(f"Food found in cell {i}, collecting food.")
+                self.collect_resource('food', vision)
 
-        connect_nbr_response = self.connect_nbr().strip()
-        print(f"Connect_nbr response: {connect_nbr_response}")
-        if connect_nbr_response.isdigit() and int(connect_nbr_response) > 0:
-            print("Creating a new player using fork")
-            self.fork_player()
+        if inventory.get('food', 0) < 5:
+            print("Low on food, prioritizing food collection.")
+            self.collect_resource('food', vision)
 
         needed_resources = required_resources.get(self.current_level, {})
         for resource, amount in needed_resources.items():
             if inventory.get(resource, 0) < amount:
+                print(f"Not enough {resource}, collecting more.")
                 self.collect_resource(resource, vision)
                 return
 
+        print("All resources available for incantation, attempting incantation.")
         self.check_incantation()
 
+
+    # def check_incantation(self):
+    #     required_resources = {
+    #         1: {},
+    #         2: {'linemate': 1},
+    #         3: {'linemate': 1, 'deraumere': 1, 'sibur': 1},
+    #         4: {'linemate': 2, 'sibur': 1, 'phiras': 2},
+    #         5: {'linemate': 1, 'deraumere': 1, 'sibur': 2, 'phiras': 1},
+    #         6: {'linemate': 1, 'deraumere': 2, 'sibur': 1, 'mendiane': 3},
+    #         7: {'linemate': 1, 'deraumere': 2, 'sibur': 3, 'phiras': 1},
+    #         8: {'linemate': 2, 'deraumere': 2, 'sibur': 2, 'mendiane': 2, 'phiras': 2, 'thystame': 1},
+    #     }
+
+    #     needed_resources = required_resources.get(self.current_level, {})
+    #     if all(self.inventory.get(resource, 0) >= amount for resource, amount in required_resources[self.current_level].items()):
+    #         self.broadcast_message('Incantation')
+    #         response = self.start_incantation()
+    #         print(response)
+    #         if "Elevation underway" in response:
+    #             self.handle_elevation()
+
     def check_incantation(self):
+        print("Check incantation")
         required_resources = {
             1: {},
             2: {'linemate': 1},
@@ -188,11 +233,27 @@ class ZappyAI:
         }
 
         needed_resources = required_resources.get(self.current_level, {})
-        if all(self.inventory.get(resource, 0) >= amount for resource, amount in required_resources[self.current_level].items()):
+        if all(self.inventory.get(resource, 0) >= amount for resource, amount in needed_resources.items()):
             self.broadcast_message('Incantation')
             response = self.start_incantation()
             print(response)
-            self.current_level += 1
+            if "Elevation underway" in response:
+                self.handle_elevation()
+        else:
+            print("Not enough resources for incantation")
+
+    def handle_elevation(self):
+        while True:
+            response = self.sock.recv(1024).decode().strip()
+            print(f"Elevation response: {response}")
+            if "Current level" in response:
+                self.current_level += 1
+                print(f"New level: {self.current_level}")
+                break
+            elif "dead" in response:
+                print("Received 'dead' message during elevation.")
+                self.close()
+                break
 
     def move_to_cell(self, cell_index):
         print(f"Moving to cell: {cell_index}")
