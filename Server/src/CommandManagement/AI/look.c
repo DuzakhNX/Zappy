@@ -25,7 +25,7 @@ int player_on_tile(zappy_t *zappy, position_t xy)
     int total = 0;
 
     SLIST_FOREACH(tmp, &zappy->head, next) {
-        if (tmp->position.x == xy.x && tmp->position.y == xy.y)
+        if (tmp->position.x == xy.x && tmp->position.y == xy.y && tmp->statut == VIVANT)
             total++;
     }
     return total;
@@ -190,98 +190,7 @@ void look_left(zappy_t *zappy, player_t *player)
     add_message(player->message, " ]\n");
 }
 
-void find_players(zappy_t *zappy, position_t tile, char *buffer)
-{
-    player_t *player;
-
-    SLIST_FOREACH(player, &zappy->head, next) {
-        if (player->position.x == tile.x && player->position.y == tile.y) {
-            strcat(buffer, "player ");
-        }
-    }
-}
-
-void get_visible_positions(position_t *positions, player_t *player, map_t map)
-{
-    int index = 0;
-    int dx = 0, dy = 0;
-    int level = player->level;
-    int map_width = map.width;
-    int map_height = map.height;
-    position_t start = player->position;
-
-    switch (player->mouv) {
-        case UP:
-            dy = -1;
-            break;
-        case RIGHT:
-            dx = 1;
-            break;
-        case DOWN:
-            dy = 1;
-            break;
-        case LEFT:
-            dx = -1;
-            break;
-    }
-    for (int dist = 0; dist <= level; dist++) {
-        for (int i = -dist; i <= dist; i++) {
-            int x = (start.x + dx * dist + i * dy + map_width) % map_width;
-            int y = (start.y + dy * dist + i * dx + map_height) % map_height;
-            positions[index++] = (position_t){x, y};
-        }
-    }
-}
-
-void append_tile_resources(char *buffer, zappy_t *zappy, inventory_t *tile, position_t pos)
-{
-    char tile_info[256] = "";
-
-    find_players(zappy, pos, buffer);
-    for (int i = 0; i < tile->food; i++)
-        strcat(tile_info, "food ");
-    for (int i = 0; i < tile->linemate; i++)
-        strcat(tile_info, "linemate ");
-    for (int i = 0; i < tile->deraumere; i++)
-        strcat(tile_info, "deraumere ");
-    for (int i = 0; i < tile->sibur; i++)
-        strcat(tile_info, "sibur ");
-    for (int i = 0; i < tile->mendiane; i++)
-        strcat(tile_info, "mendiane ");
-    for (int i = 0; i < tile->phiras; i++)
-        strcat(tile_info, "phiras ");
-    for (int i = 0; i < tile->thystame; i++)
-        strcat(tile_info, "thystame ");
-    if (strlen(tile_info) > 0) {
-        tile_info[strlen(tile_info) - 1] = '\0';
-        strcat(buffer, tile_info);
-        strcat(buffer, ", ");
-    }
-}
-
 void look(zappy_t *zappy, player_t *player, char **args)
-{
-    (void)args;
-    char buffer[4096] = "[";
-    position_t positions[100];
-    int level = player->level;
-    int map_width = zappy->map.width;
-    int map_height = zappy->map.height;
-    position_t pos;
-
-    get_visible_positions(positions, player, zappy->map);
-    for (int i = 0; i < (level + 1) * (level + 1); i++) {
-        pos = positions[i];
-        append_tile_resources(buffer, zappy, &zappy->map.tiles[pos.x][pos.y], pos);
-    }
-    if (strlen(buffer) > 1)
-        buffer[strlen(buffer) - 2] = '\0';
-    strcat(buffer, "]\n");
-    add_message(player->message, buffer);
-    return;
-}
-
-/*void look(zappy_t *zappy, player_t *player, char **args)
 {
     if (player->mouv == UP)
         look_up(zappy, player);
@@ -291,4 +200,4 @@ void look(zappy_t *zappy, player_t *player, char **args)
         look_down(zappy, player);
     if (player->mouv == LEFT)
         look_left(zappy, player);
-	}*/
+}
