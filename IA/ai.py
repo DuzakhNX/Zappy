@@ -157,12 +157,23 @@ class ZappyAI:
             8: {'linemate': 2, 'deraumere': 2, 'sibur': 2, 'mendiane': 2, 'phiras': 2, 'thystame': 1},
         }
 
+        if any('player' in cell for cell in vision):
+            print("Other players found, eject.")
+            self.eject_players()
+
+        connect_nbr_response = self.connect_nbr().strip()
+        print(f"Connect_nbr response: {connect_nbr_response}")
+        if connect_nbr_response.isdigit() and int(connect_nbr_response) > 0:
+            print("Creating a new player using fork.")
+            self.fork_player()
+
         needed_resources = required_resources.get(self.current_level, {})
         for resource, amount in needed_resources.items():
             if inventory.get(resource, 0) < amount:
                 self.collect_resource(resource, vision)
                 return
-            self.check_incantation()
+
+        self.check_incantation()
 
     def check_incantation(self):
         required_resources = {
