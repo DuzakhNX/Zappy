@@ -162,10 +162,6 @@ class ZappyAI:
             if inventory.get(resource, 0) < amount:
                 self.collect_resource(resource, vision)
                 return
-
-        if inventory.get('food', 0) < 5:
-            self.collect_resource('food', vision)
-        else:
             self.check_incantation()
 
     def check_incantation(self):
@@ -191,24 +187,43 @@ class ZappyAI:
         print(f"Moving to cell: {cell_index}")
         if cell_index == 0:
             return
-
         moves = []
-        if cell_index == 1:
+        if cell_index == 2:
             moves = ['Forward']
-        elif cell_index in [2, 3]:
+        elif cell_index == 6:
             moves = ['Forward'] * 2
-        elif cell_index in [4, 5, 6, 7, 8]:
+        elif cell_index == 12:
             moves = ['Forward'] * 3
+        elif cell_index in [1, 3]:
+            moves = ['Forward']
+            if cell_index == 1:
+                moves.extend(['Left', 'Forward'])
+            elif cell_index == 3:
+                moves.extend(['Right', 'Forward'])
+        elif cell_index in [4, 5, 7, 8]:
+            moves = ['Forward'] * 2
             if cell_index == 4:
-                moves.append('Left')
+                moves.extend(['Left', 'Forward', 'Forward'])
             elif cell_index == 5:
-                moves.append('Forward')
-            elif cell_index == 6:
-                moves.append('Right')
+                moves.extend(['Left', 'Forward'])
             elif cell_index == 7:
                 moves.extend(['Right', 'Forward'])
             elif cell_index == 8:
-                moves.extend(['Right', 'Right'])
+                moves.extend(['Right', 'Forward', 'Forward'])
+        elif cell_index in [9, 10, 11, 13, 14, 15]:
+            moves = ['Forward'] * 3
+            if cell_index == 9:
+                moves.extend(['Left', 'Forward', 'Forward', 'Forward'])
+            elif cell_index == 10:
+                moves.extend(['Left', 'Forward', 'Forward'])
+            elif cell_index == 11:
+                moves.append(['Left', 'Forward'])
+            elif cell_index == 13:
+                moves.append(['Right', 'Forward'])
+            elif cell_index == 14:
+                moves.extend(['Right', 'Forward', 'Forward'])
+            elif cell_index == 15:
+                moves.extend(['Right', 'Forward', 'Forward', 'Forward'])
 
         for move in moves:
             self.send_command(move)
