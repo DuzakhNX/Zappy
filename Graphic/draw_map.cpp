@@ -1,13 +1,16 @@
 #include "header.hpp"
 #include "tiles.hpp"
 
-void draw_map(sf::RenderWindow* window, mapdata_t* mapData,
-    const std::unordered_map<std::string, sf::Texture>& textures, const std::vector<PlayerData>& players) {
-    const int tileSize = 20; // Size of the tile
-    const int spacing = 500; // Spacing between tiles
-    sf::Texture tileTexture;
+const int tileSize = 20; // Size of the tile
+const int spacing = 500; // Spacing between tiles
+
+void draw_player(sf::RenderWindow* window, const std::vector<PlayerData>& players, mapdata_t* mapData) {
+
     sf::Font font;
     sf::Text playerInfoText;
+
+    float offsetX = WIN_WIDTH / 2 - (mapData->width * (tileSize + spacing)) / 4;
+    float offsetY = WIN_HEIGHT / 2 - (mapData->height * (tileSize + spacing)) / 4;
 
     if (!font.loadFromFile("font/arial.ttf")) {
         std::cerr << "Failed to load font" << std::endl;
@@ -20,25 +23,6 @@ void draw_map(sf::RenderWindow* window, mapdata_t* mapData,
     playerInfoText.setString("Test Text");
     playerInfoText.setPosition(10, 10);
 
-    if (!tileTexture.loadFromFile("images/tiles4.png")) {
-        std::cerr << "Failed to load tile texture" << std::endl;
-        return;
-    }
-
-    float offsetX = WIN_WIDTH / 2 - (mapData->width * (tileSize + spacing)) / 4;
-    float offsetY = WIN_HEIGHT / 2 - (mapData->height * (tileSize + spacing)) / 4;
-
-    for (int y = 0; y < mapData->height; ++y) {
-        for (int x = 0; x < mapData->width; ++x) {
-            Tile tile(tileTexture,
-                (x - y) * (tileSize + spacing) / 2 + offsetX,
-                (x + y) * (tileSize + spacing) / 4 + offsetY);
-            tile.setResources(mapData->tiles[y][x].resources, textures);
-
-            tile.draw(*window);
-        }
-    }
-    
     sf::Vector2i mousePos = sf::Mouse::getPosition(*window);
     sf::Vector2f worldPos = window->mapPixelToCoords(mousePos);
     bool playerHovered = false;
@@ -55,9 +39,9 @@ void draw_map(sf::RenderWindow* window, mapdata_t* mapData,
         spriteCopy.setPosition(tileX, tileY);
         window->draw(spriteCopy);
 
-        sf::FloatRect playerBounds = spriteCopy.getGlobalBounds();
+        sf::FloatRect eggBounds = spriteCopy.getGlobalBounds();
 
-        if (playerBounds.contains(worldPos)) {
+        if (eggBounds.contains(worldPos)) {
             playerInfoText.setString("ID: " + std::to_string(player.id) + 
                                      "\nTeam: " + player.teamName + 
                                      "\nLevel: " + std::to_string(player.level) +
@@ -79,4 +63,84 @@ void draw_map(sf::RenderWindow* window, mapdata_t* mapData,
         window->draw(infoBackground);
         window->draw(playerInfoText);
     }
+}
+
+void draw_egg(sf::RenderWindow* window, mapdata_t* mapData, const std::vector<Egg>& eggs) {
+
+        float offsetX = WIN_WIDTH / 2 - (mapData->width * (tileSize + spacing)) / 4;
+        float offsetY = WIN_HEIGHT / 2 - (mapData->height * (tileSize + spacing)) / 4;
+
+        sf::Font font;
+        sf::Text eggInfoText;
+         if (!font.loadFromFile("font/arial.ttf")) {
+            std::cerr << "Failed to load font" << std::endl;
+            return;
+        }
+
+        eggInfoText.setFont(font);
+        eggInfoText.setCharacterSize(20);
+        eggInfoText.setFillColor(sf::Color::Black);
+        eggInfoText.setString("Test Text");
+        eggInfoText.setPosition(10, 10);
+
+        sf::Vector2i mousePos = sf::Mouse::getPosition(*window);
+        sf::Vector2f worldPos = window->mapPixelToCoords(mousePos);
+        bool eggHovered = false;
+
+        sf::RectangleShape infoBackground(sf::Vector2f(200, 300));
+        infoBackground.setFillColor(sf::Color(200, 200, 200, 150));
+
+        for (const auto& egg : eggs) {
+        float tileX = (egg.x - egg.y) * (tileSize + spacing) / 2 + offsetX + 175;
+        float tileY = (egg.x + egg.y) * (tileSize + spacing) / 4 + offsetY + 25;
+
+        sf::Sprite eggSprite = egg.sprite;
+        eggSprite.setScale(0.2f, 0.2f);
+        eggSprite.setPosition(tileX, tileY);
+        window->draw(eggSprite);
+
+        sf::FloatRect eggBounds = eggSprite.getGlobalBounds();
+
+        if (eggBounds.contains(worldPos)) {
+            eggInfoText.setString("Egg ID: " + std::to_string(egg.eggId) +
+                                     "\nPlayer ID: " + std::to_string(egg.playerId) +
+                                     "\nPoitions: " +
+                                     "\nX: " + std::to_string(egg.x) +
+                                     "\nY: " + std::to_string(egg.y));
+            eggInfoText.setPosition(worldPos.x + 20, worldPos.y + 20);
+            infoBackground.setPosition(worldPos.x + 10, worldPos.y + 10);
+            eggHovered = true;
+        }
+    }
+    if (eggHovered) {
+        window->draw(infoBackground);
+        window->draw(eggInfoText);
+    }
+}
+
+void draw_map(sf::RenderWindow* window, mapdata_t* mapData,
+    const std::unordered_map<std::string, sf::Texture>& textures, const std::vector<PlayerData>& players, const std::vector<Egg>& eggs) {
+    sf::Texture tileTexture;
+   
+    if (!tileTexture.loadFromFile("images/tiles4.png")) {
+        std::cerr << "Failed to load tile texture" << std::endl;
+        return;
+    }
+
+    float offsetX = WIN_WIDTH / 2 - (mapData->width * (tileSize + spacing)) / 4;
+    float offsetY = WIN_HEIGHT / 2 - (mapData->height * (tileSize + spacing)) / 4;
+
+    for (int y = 0; y < mapData->height; ++y) {
+        for (int x = 0; x < mapData->width; ++x) {
+            Tile tile(tileTexture,
+                (x - y) * (tileSize + spacing) / 2 + offsetX,
+                (x + y) * (tileSize + spacing) / 4 + offsetY);
+            tile.setResources(mapData->tiles[y][x].resources, textures);
+
+            tile.draw(*window);
+        }
+    }
+
+    draw_player(window, players, mapData);
+    draw_egg(window, mapData, eggs);
 }

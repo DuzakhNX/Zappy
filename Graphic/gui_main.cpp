@@ -12,7 +12,8 @@ std::unordered_map<std::string, sf::Texture> loadResourceTextures() {
         {"mendiane", "images/mendiane.png"},
         {"phiras", "images/phiras.png"},
         {"thystame", "images/thystame.png"},
-        {"player", "images/hero_sheet1.png"}
+        {"player", "images/hero_sheet1.png"},
+        {"egg", "images/egg.png"}
     };
 
     for (const auto& resource : resourceFiles) {
@@ -43,7 +44,7 @@ void update_player_orientation(PlayerData& player, int newOrientation, int x, in
 
 void handle_server_messages(const std::vector<std::string>& messages, mapdata_t* mapData,
     const std::unordered_map<std::string, sf::Texture>& textures,
-    TeamData* teamData, std::vector<PlayerData>& players) {
+    TeamData* teamData, std::vector<PlayerData>& players, std::vector<Egg>& eggs) {
     for (const std::string& message : messages) {
         if (message.substr(0, 3) == "bct") {
             parse_bct_message(message, mapData);
@@ -57,6 +58,10 @@ void handle_server_messages(const std::vector<std::string>& messages, mapdata_t*
             parse_pnw_message(message, players, textures, mapData);
         } else if (message.substr(0, 3) == "pin") {
             parse_pin_message(message, players);
+        } else if (message.substr(0, 3) == "pdi") {
+            parse_pdi_command(message, players, mapData);
+        } else if (message.substr(0, 3) == "enw") {
+            parse_enw_command(message, eggs, textures);
         }
     }
 }
@@ -142,6 +147,7 @@ int gui_server(const std::string& machine, unsigned short port, mapdata_t* map) 
     sf::Socket::Status status = socket.connect(machine, port);
     TeamData teamData;
     std::vector<PlayerData> players;
+    std::vector<Egg> eggs;
     if (status != sf::Socket::Done) {
         std::cerr << "Connection failed" << std::endl;
         return -1;
@@ -215,7 +221,7 @@ int gui_server(const std::string& machine, unsigned short port, mapdata_t* map) 
                             messages.push_back(msg);
                         }
                     }
-                    handle_server_messages(messages, map, textures, &teamData, players);
+                    handle_server_messages(messages, map, textures, &teamData, players, eggs);
                 } else if (receiveStatus != sf::Socket::NotReady) {
                     window.close();
                     return 0;
@@ -235,7 +241,7 @@ int gui_server(const std::string& machine, unsigned short port, mapdata_t* map) 
         }
 
         if (map->width > 0 && map->height > 0) {
-            draw_map(&window, map, textures, players);
+            draw_map(&window, map, textures, players, eggs);
         }
         window.display();
     }

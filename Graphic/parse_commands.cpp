@@ -131,3 +131,70 @@ void parse_pin_message(const std::string& command, std::vector<PlayerData>& play
         std::cout << "  Thystame: " << player.inventory.thystame << std::endl;
     }
 }
+
+void parse_pdi_command(const std::string& command, std::vector<PlayerData>& players, mapdata_t *map) {
+    std::istringstream iss(command);
+    std::string token;
+    std::vector<std::string> tokens;
+
+    while (iss >> token) {
+        tokens.push_back(token);
+    }
+
+    if (tokens.size() != 2) {
+        std::cerr << "Invalid pdi command format: " << command << std::endl;
+        return;
+    }
+
+    int id = std::stoi(tokens[1]);
+
+    auto it = findPlayerById(players, id);
+
+    if (it != players.end()) {
+        players.erase(it);
+    }
+
+    // Update playersLeft based on the remaining number of players
+    map->start_ppo = !players.empty();
+    std::cout << "Players left: " << (map->start_ppo ? "Yes" : "No") << std::endl;
+}
+
+void parse_enw_command(const std::string& command, std::vector<Egg>& eggs, const std::unordered_map<std::string, sf::Texture>& textures) {
+    std::istringstream iss(command);
+    std::string token;
+    std::vector<std::string> tokens;
+
+    while (iss >> token) {
+        tokens.push_back(token);
+    }
+
+    if (tokens.size() != 5) {
+        std::cerr << "Invalid enw command format: " << command << std::endl;
+        return;
+    }
+
+    int eggId = std::stoi(tokens[1]);
+    int playerId = std::stoi(tokens[2]);
+    int x = std::stoi(tokens[3]);
+    int y = std::stoi(tokens[4]);
+
+    Egg newEgg;
+    newEgg.eggId = eggId;
+    newEgg.playerId = playerId;
+    newEgg.x = x;
+    newEgg.y = y;
+
+    auto it = textures.find("egg");
+    if (it != textures.end()) {
+        newEgg.sprite.setTexture(it->second);
+    } else {
+        std::cerr << "Failed to find egg texture in the texture map" << std::endl;
+    }
+    newEgg.sprite.setPosition(static_cast<float>(x), static_cast<float>(y));
+
+    eggs.push_back(newEgg);
+    for (const auto& egg : eggs) {
+        std::cout << "Position: (" << egg.x << ", " << egg.y << ")" << std::endl;
+    }
+}
+

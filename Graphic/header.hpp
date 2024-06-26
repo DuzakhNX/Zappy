@@ -53,6 +53,14 @@
     } PlayerData;
 
     typedef struct {
+        int eggId;
+        int playerId;
+        int x;
+        int y;
+        sf::Sprite sprite;
+    } Egg;
+
+    typedef struct {
         std::vector<std::string> teamNames;
     } TeamData;
 
@@ -93,6 +101,9 @@ const std::unordered_map<std::string, sf::Texture>& textures, mapdata_t *map);
 void parse_bct_message(const std::string& message, mapdata_t* mapData);
 void handle_view(sf::View *, float, const float, const float);
 void draw_map(sf::RenderWindow* window, mapdata_t* mapData,
-const std::unordered_map<std::string, sf::Texture>& textures, const std::vector<PlayerData>& players);
+const std::unordered_map<std::string, sf::Texture>& textures, const std::vector<PlayerData>& players, const std::vector<Egg>& eggs);
 std::vector<PlayerData>::iterator findPlayerById(std::vector<PlayerData>& players, int id);
+void parse_pdi_command(const std::string& command, std::vector<PlayerData>& players, mapdata_t *map);
+void parse_enw_command(const std::string& command, std::vector<Egg>& eggs,
+const std::unordered_map<std::string, sf::Texture>& textures);
 #endif
