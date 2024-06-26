@@ -181,21 +181,21 @@ class ZappyAI:
 
         for i, cell in enumerate(vision):
             if 'food' in cell:
-                print(f"Food found in cell {i}, collecting food.")
+                print(f"Food found in cell {i}")
                 self.collect_resource('food', vision)
 
         if inventory.get('food', 0) < 5:
-            print("Low on food, prioritizing food collection.")
+            print("Low on food")
             self.collect_resource('food', vision)
 
         needed_resources = required_resources.get(self.current_level, {})
         for resource, amount in needed_resources.items():
             if inventory.get(resource, 0) < amount:
-                print(f"Not enough {resource}, collecting more.")
+                print(f"Not enough {resource}")
                 self.collect_resource(resource, vision)
                 return
 
-        print("All resources available for incantation, attempting incantation.")
+        print("All resources available for incantation, attempting incantation")
         self.check_incantation()
 
 
@@ -251,7 +251,7 @@ class ZappyAI:
                 print(f"New level: {self.current_level}")
                 break
             elif "dead" in response:
-                print("Received 'dead' message during elevation.")
+                print("Received 'dead' message during elevation")
                 self.close()
                 break
 
