@@ -23,7 +23,7 @@ class ZappyAI:
                 time.sleep(0.5)
                 self.handle_server_messages()
             else:
-                print("Failed to receive Welcome Player message from server.")
+                print("Failed to receive Welcome Player message from server")
         except Exception as e:
             print(f"An error occurred: {e}")
             self.close()
@@ -47,15 +47,15 @@ class ZappyAI:
                         print(f"World size: {self.world_size}")
 
                     if len(parts) > 2 and parts[2] == "dead":
-                        print("Received 'dead' message, disconnecting.")
+                        print("Received 'dead' message, disconnecting")
                         self.close()
                         return
                     
                     self.main_loop()
                 else:
-                    print("Failed to parse the server response correctly.")
+                    print("Failed to parse the server response correctly")
             else:
-                print("No response received, retrying...")
+                print("No response received")
                 time.sleep(0.5)
         except Exception as e:
             print(f"An error occurred while handling server messages: {e}")
@@ -158,13 +158,13 @@ class ZappyAI:
         }
 
         if any('player' in cell for cell in vision):
-            print("Other players found, eject.")
+            print("Other players found, eject")
             self.eject_players()
 
         connect_nbr_response = self.connect_nbr().strip()
         print(f"Connect_nbr response: {connect_nbr_response}")
         if connect_nbr_response.isdigit() and int(connect_nbr_response) > 0:
-            print("Creating a new player using fork.")
+            print("Creating a new player using fork")
             self.fork_player()
 
         needed_resources = required_resources.get(self.current_level, {})
