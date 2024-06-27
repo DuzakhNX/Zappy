@@ -49,7 +49,7 @@ static command_t PLAYER_COMMANDS[] = {
     {"Eject", first_eject, eject, NULL, 7},
     {"Take", first_take, take, NULL, 7},
     {"Set", first_set, set, NULL, 7},
-    {"Incantation", first_incantation, incantation, NULL, 300},
+    {"Incantation", first_incantation, incantation, NULL, 10},
     {"Freeze", NULL, freeze_incantation, NULL, 300},
     {NULL, NULL, NULL, NULL, 0}
 };
