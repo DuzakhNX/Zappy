@@ -11,7 +11,7 @@ class ZappyAI:
         self.client_num = None
         self.world_size = (None, None)
         self.current_level = 1
-        self.required_players = {2: 2, 3: 2, 4: 4, 5: 4, 6: 6, 7: 6}
+        self.required_players = {2: 1, 3: 2, 4: 4, 5: 4, 6: 6, 7: 6}
 
     def connect(self):
         try:
@@ -319,4 +319,3 @@ class ZappyAI:
             self.sock.close()
         except Exception as e:
             print(f"An error occurred while closing the socket: {e}")
-
