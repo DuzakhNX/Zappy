@@ -1,8 +1,25 @@
 #include "header.hpp"
 #include "tiles.hpp"
+#include "broadcast.hpp"
 
 const int tileSize = 20; // Size of the tile
 const int spacing = 500; // Spacing between tiles
+
+BroadcastAnimation broadcastAnimation;
+
+void render_broadcast(sf::RenderWindow* window, Broadcast& broadcast, const sf::Font& font) {
+    if (broadcast.timer.getElapsedTime().asSeconds() < 3.0f) {
+        sf::Text broadcastText;
+        broadcastText.setFont(font);
+        broadcastText.setString(broadcast.message);
+        broadcastText.setCharacterSize(200);
+        broadcastText.setFillColor(sf::Color::White);
+        broadcastText.setPosition(0, 0); // Top of the screen
+
+        window->draw(broadcastText);
+    }
+}
+
 
 void draw_player(sf::RenderWindow* window, const std::vector<PlayerData>& players, mapdata_t* mapData) {
 
@@ -18,7 +35,7 @@ void draw_player(sf::RenderWindow* window, const std::vector<PlayerData>& player
     }
 
     playerInfoText.setFont(font);
-    playerInfoText.setCharacterSize(20);
+    playerInfoText.setCharacterSize(30);
     playerInfoText.setFillColor(sf::Color::Black);
     playerInfoText.setString("Test Text");
     playerInfoText.setPosition(10, 10);
@@ -27,7 +44,7 @@ void draw_player(sf::RenderWindow* window, const std::vector<PlayerData>& player
     sf::Vector2f worldPos = window->mapPixelToCoords(mousePos);
     bool playerHovered = false;
 
-    sf::RectangleShape infoBackground(sf::Vector2f(200, 300));
+    sf::RectangleShape infoBackground(sf::Vector2f(250, 400));
     infoBackground.setFillColor(sf::Color(200, 200, 200, 150));
 
     for (const auto& player : players) {
@@ -78,7 +95,7 @@ void draw_egg(sf::RenderWindow* window, mapdata_t* mapData, const std::vector<Eg
         }
 
         eggInfoText.setFont(font);
-        eggInfoText.setCharacterSize(20);
+        eggInfoText.setCharacterSize(30);
         eggInfoText.setFillColor(sf::Color::Black);
         eggInfoText.setString("Test Text");
         eggInfoText.setPosition(10, 10);
@@ -119,9 +136,14 @@ void draw_egg(sf::RenderWindow* window, mapdata_t* mapData, const std::vector<Eg
 }
 
 void draw_map(sf::RenderWindow* window, mapdata_t* mapData,
-    const std::unordered_map<std::string, sf::Texture>& textures, const std::vector<PlayerData>& players, const std::vector<Egg>& eggs) {
+    const std::unordered_map<std::string, sf::Texture>& textures, const std::vector<PlayerData>& players, const std::vector<Egg>& eggs, Broadcast& broadcast) {
+    
     sf::Texture tileTexture;
-   
+    sf::Font font;
+        if (!font.loadFromFile("font/arial.ttf")) {
+        std::cerr << "Failed to load font" << std::endl;
+        return;
+    }
     if (!tileTexture.loadFromFile("images/tiles4.png")) {
         std::cerr << "Failed to load tile texture" << std::endl;
         return;
@@ -143,4 +165,8 @@ void draw_map(sf::RenderWindow* window, mapdata_t* mapData,
 
     draw_player(window, players, mapData);
     draw_egg(window, mapData, eggs);
+    render_broadcast(window, broadcast, font);
+    broadcastAnimation.update();
+    //window->clear();
+    broadcastAnimation.draw(window);
 }

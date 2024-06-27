@@ -1,8 +1,12 @@
-#include "header.hpp"
+#include "send_commands.hpp"
 
-void send_ppo_message(sf::TcpSocket* socket, const std::vector<PlayerData>& players) {
+PlayerMessageSender::PlayerMessageSender() {}
+
+PlayerMessageSender::~PlayerMessageSender() {}
+
+void PlayerMessageSender::sendMessage(sf::TcpSocket* socket, const std::string& prefix, const std::vector<PlayerData>& players) {
     for (const auto& player : players) {
-        std::string message = "ppo " + std::to_string(player.id) + "\n";
+        std::string message = prefix + " " + std::to_string(player.id) + "\n";
         if (socket->send(message.c_str(), message.size()) != sf::Socket::Done) {
             std::cerr << "Failed to send message for player ID " << player.id << std::endl;
             return;
@@ -10,22 +14,38 @@ void send_ppo_message(sf::TcpSocket* socket, const std::vector<PlayerData>& play
     }
 }
 
-void send_plv_message(sf::TcpSocket* socket, const std::vector<PlayerData>& players) {
-    for (const auto& player : players) {
-        std::string message = "plv " + std::to_string(player.id) + "\n";
+void PlayerMessageSender::sendMessage(sf::TcpSocket* socket, const std::string& prefix) {
+        std::string message = prefix + "\n";
         if (socket->send(message.c_str(), message.size()) != sf::Socket::Done) {
-            std::cerr << "Failed to send message for $player ID " << player.id << std::endl;
+            std::cerr << "Failed to send message: " << prefix << std::endl;
             return;
         }
-    }
 }
 
-void send_pin_message(sf::TcpSocket* socket, const std::vector<PlayerData>& players) {
-    for (const auto& player : players) {
-        std::string message = "pin " + std::to_string(player.id) + "\n";
-        if (socket->send(message.c_str(), message.size()) != sf::Socket::Done) {
-            std::cerr << "Failed to send message for $player ID " << player.id << std::endl;
-            return;
-        }
-    }
-}
+// void PlayerMessageSender::sendPpoMessage(sf::TcpSocket* socket, const std::vector<PlayerData>& players) {
+//     sendMessage(socket, "ppo", players);
+// }
+
+// void PlayerMessageSender::sendPlvMessage(sf::TcpSocket* socket, const std::vector<PlayerData>& players) {
+//     sendMessage(socket, "plv", players);
+// }
+
+// void PlayerMessageSender::sendPinMessage(sf::TcpSocket* socket, const std::vector<PlayerData>& players) {
+//     sendMessage(socket, "pin", players);
+// }
+
+// void get_tiles_data(sf::TcpSocket* socket) {
+//     std::string message = "mct\n";
+//     if (socket->send(message.c_str(), message.size()) != sf::Socket::Done) {
+//         std::cerr << "Failed to send message" << std::endl;
+//         return;
+//     }
+// }
+
+// void PlayerMessageSender::send_tna(sf::TcpSocket* socket) {
+//     std::string message = "tna\n";
+//     if (socket->send(message.c_str(), message.size()) != sf::Socket::Done) {
+//         std::cerr << "Failed to send team name request" << std::endl;
+//         return;
+//     }
+// }

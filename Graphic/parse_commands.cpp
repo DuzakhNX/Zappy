@@ -1,4 +1,7 @@
 #include "header.hpp"
+#include "broadcast.hpp"
+
+static BroadcastAnimation broadcastAnimation;
 
 void log_tile_resources(int x, int y, const Resources& resources) {
     std::cout << "Tile (" << x << ", " << y << ") Resources:\n"
@@ -198,3 +201,143 @@ void parse_enw_command(const std::string& command, std::vector<Egg>& eggs, const
     }
 }
 
+void parse_pbc_command(const std::string& command, std::vector<PlayerData>& players, Broadcast& broadcast) {
+    std::istringstream iss(command);
+    std::string token;
+    std::vector<std::string> tokens;
+
+    while (iss >> token) {
+        tokens.push_back(token);
+    }
+
+    if (tokens.size() < 3) {
+        std::cerr << "Invalid pbc command format: " << command << std::endl;
+        return;
+    }
+
+    int playerId = std::stoi(tokens[1]);
+    std::string message = tokens[2];
+
+    for (size_t i = 3; i < tokens.size(); ++i) {
+        message += " " + tokens[i];
+    }
+
+    for (auto& player : players) {
+        if (player.id == playerId) {
+            std::cout << "Broadcasting from player ID: " << player.id << std::endl;
+
+            // Trigger broadcast animation for the player
+            broadcastAnimation.startAnimation(message, sf::Vector2f(player.x, player.y));
+
+            // Set broadcast message and reset timer
+            broadcast.message = "Broadcast: " + message;
+            broadcast.timer.restart();
+            break;
+        }
+    }
+}
+
+// void parse_pbc_command(const std::string& command, std::vector<PlayerData>& players, Broadcast& broadcast) {
+//     std::istringstream iss(command);
+//     std::string token;
+//     std::vector<std::string> tokens;
+
+//     while (iss >> token) {
+//         tokens.push_back(token);
+//     }
+
+//     if (tokens.size() < 3) {
+//         std::cerr << "Invalid pbc command format: " << command << std::endl;
+//         return;
+//     }
+
+//     int playerId = std::stoi(tokens[1]);
+//     std::string message = tokens[2];
+
+//     for (size_t i = 3; i < tokens.size(); ++i) {
+//         message += " " + tokens[i];
+//     }
+
+//     for (auto& player : players) {
+//         if (player.id == playerId) {
+//             // Trigger broadcast animation for the player (you can implement specific animation here)
+//             // For now, we will just print a message
+//             std::cout << "Broadcasting from player ID: " << player.id << std::endl;
+
+//             // Set broadcast message and reset timer
+//             broadcast.message = "Broadcast: " + message;
+//             broadcast.timer.restart();
+//             break;
+//         }
+//     }
+// }
+
+
+void parse_pic_command(const std::string& command, std::vector<PlayerData>& players) {
+    std::istringstream iss(command);
+    std::string token;
+    std::vector<std::string> tokens;
+
+    while (iss >> token) {
+        tokens.push_back(token);
+    }
+
+    if (tokens.size() < 5) {
+        std::cerr << "Invalid pic command format: " << command << std::endl;
+        return;
+    }
+
+    int x = std::stoi(tokens[1]);
+    int y = std::stoi(tokens[2]);
+    int level = std::stoi(tokens[3]);
+
+    std::vector<int> playerIds;
+    for (size_t i = 4; i < tokens.size(); ++i) {
+        playerIds.push_back(std::stoi(tokens[i]));
+    }
+
+    for (auto& player : players) {
+        if (std::find(playerIds.begin(), playerIds.end(), player.id) != playerIds.end()) {
+            // Move the player to the specified position
+            player.x = x;
+            player.y = y;
+            player.sprite.setPosition(static_cast<float>(x), static_cast<float>(y));
+        }
+    }
+
+    // Trigger incantation effect (implement specific animation here)
+    std::cout << "Incantation started at (" << x << ", " << y << ") for level " << level << " with players: ";
+    for (const auto& id : playerIds) {
+        std::cout << id << " ";
+    }
+    std::cout << std::endl;
+}
+
+void parse_edi_command(const std::string& command, std::vector<Egg>& eggs) {
+    std::istringstream iss(command);
+    std::string token;
+    std::vector<std::string> tokens;
+
+    while (iss >> token) {
+        tokens.push_back(token);
+    }
+
+    if (tokens.size() != 2) {
+        std::cerr << "Invalid edi command format: " << command << std::endl;
+        return;
+    }
+
+    int eggId = std::stoi(tokens[1]);
+
+    // Find the egg with the given ID and remove it from the vector
+    auto it = std::remove_if(eggs.begin(), eggs.end(), [eggId](const Egg& egg) {
+        return egg.eggId == eggId;
+    });
+
+    if (it != eggs.end()) {
+        eggs.erase(it, eggs.end());
+        std::cout << "Egg with ID " << eggId << " removed." << std::endl;
+    } else {
+        std::cerr << "Egg with ID " << eggId << " not found." << std::endl;
+    }
+}

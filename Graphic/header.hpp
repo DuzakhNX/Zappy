@@ -20,7 +20,7 @@
     #include <ctime>
     #include <unordered_map>
     #include <cstring>
-
+    #include "broadcast.hpp"
 
     const int WIN_WIDTH = 1920;
     const int WIN_HEIGHT = 1080;
@@ -76,6 +76,11 @@
         bool start_ppo = false;
     } mapdata_t;
 
+    typedef struct {
+        std::string message;
+        sf::Clock timer;
+    } Broadcast;
+
     enum Orientation {
         Up = 0,
         Right = 1,
@@ -88,10 +93,6 @@ void parse_pic_message(const std::string& message);
 void parse_pbc_message(const std::string& message);
 int gui_server(const std::string&, unsigned short ,  mapdata_t *map);
 void parse_tna_message(const std::string& message, TeamData* teamData);
-void displayResources(sf::RenderWindow *window, const Resources& resources);
-void send_ppo_message(sf::TcpSocket* socket, const std::vector<PlayerData>& players);
-void send_plv_message(sf::TcpSocket* socket, const std::vector<PlayerData>& players);
-void send_pin_message(sf::TcpSocket* socket, const std::vector<PlayerData>& players);
 void parse_plv_message(const std::string& message, std::vector<PlayerData>& players);
 void parse_ppo_message(const std::string& message, std::vector<PlayerData>& players);
 void update_player_orientation(PlayerData& player, int newOrientation, int x, int y);
@@ -101,9 +102,12 @@ const std::unordered_map<std::string, sf::Texture>& textures, mapdata_t *map);
 void parse_bct_message(const std::string& message, mapdata_t* mapData);
 void handle_view(sf::View *, float, const float, const float);
 void draw_map(sf::RenderWindow* window, mapdata_t* mapData,
-const std::unordered_map<std::string, sf::Texture>& textures, const std::vector<PlayerData>& players, const std::vector<Egg>& eggs);
+const std::unordered_map<std::string, sf::Texture>& textures, const std::vector<PlayerData>& players, const std::vector<Egg>& eggs, Broadcast& broadcast);
 std::vector<PlayerData>::iterator findPlayerById(std::vector<PlayerData>& players, int id);
 void parse_pdi_command(const std::string& command, std::vector<PlayerData>& players, mapdata_t *map);
 void parse_enw_command(const std::string& command, std::vector<Egg>& eggs,
 const std::unordered_map<std::string, sf::Texture>& textures);
+void parse_pbc_command(const std::string& command, std::vector<PlayerData>& players, Broadcast& broadcast);
+void parse_pic_command(const std::string& command, std::vector<PlayerData>& players);
+void parse_edi_command(const std::string& command, std::vector<Egg>& eggs);
 #endif

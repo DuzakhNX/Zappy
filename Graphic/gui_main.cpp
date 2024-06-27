@@ -1,5 +1,6 @@
 #include "header.hpp"
 #include "tiles.hpp"
+#include "send_commands.hpp"
 
 std::unordered_map<std::string, sf::Texture> loadResourceTextures() {
     std::unordered_map<std::string, sf::Texture> textures;
@@ -44,7 +45,7 @@ void update_player_orientation(PlayerData& player, int newOrientation, int x, in
 
 void handle_server_messages(const std::vector<std::string>& messages, mapdata_t* mapData,
     const std::unordered_map<std::string, sf::Texture>& textures,
-    TeamData* teamData, std::vector<PlayerData>& players, std::vector<Egg>& eggs) {
+    TeamData* teamData, std::vector<PlayerData>& players, std::vector<Egg>& eggs, Broadcast& broadcast) {
     for (const std::string& message : messages) {
         if (message.substr(0, 3) == "bct") {
             parse_bct_message(message, mapData);
@@ -62,15 +63,13 @@ void handle_server_messages(const std::vector<std::string>& messages, mapdata_t*
             parse_pdi_command(message, players, mapData);
         } else if (message.substr(0, 3) == "enw") {
             parse_enw_command(message, eggs, textures);
+        } else if (message.substr(0, 3) == "pbc") {
+            parse_pbc_command(message, players, broadcast);
+        } else if (message.substr(0, 3) == "pic") {
+            parse_pic_command(message, players);
+        } else if (message.substr(0, 3) == "edi") {
+            parse_edi_command(message, eggs);
         }
-    }
-}
-
-void get_tiles_data(sf::TcpSocket* socket) {
-    std::string message = "mct\n";
-    if (socket->send(message.c_str(), message.size()) != sf::Socket::Done) {
-        std::cerr << "Failed to send message" << std::endl;
-        return;
     }
 }
 
@@ -111,14 +110,6 @@ std::vector<PlayerData>::iterator findPlayerById(std::vector<PlayerData>& player
     });
 }
 
-void send_tna(sf::TcpSocket* socket) {
-    std::string message = "tna\n";
-    if (socket->send(message.c_str(), message.size()) != sf::Socket::Done) {
-        std::cerr << "Failed to send team name request" << std::endl;
-        return;
-    }
-}
-
 void handle_view(sf::View *view, float deltaTime, const float moveSpeed, const float zoomFactor)
 {  
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Down)) {
@@ -146,6 +137,8 @@ int gui_server(const std::string& machine, unsigned short port, mapdata_t* map) 
     sf::TcpSocket socket;
     sf::Socket::Status status = socket.connect(machine, port);
     TeamData teamData;
+    Broadcast broadcast;
+    PlayerMessageSender msg;
     std::vector<PlayerData> players;
     std::vector<Egg> eggs;
     if (status != sf::Socket::Done) {
@@ -170,9 +163,9 @@ int gui_server(const std::string& machine, unsigned short port, mapdata_t* map) 
     }
 
     get_map_size(&socket, map);
-    send_tna(&socket);
+    msg.sendMessage(&socket, "tna");
     sf::sleep(sf::milliseconds(500));
-    get_tiles_data(&socket);
+    msg.sendMessage(&socket, "mct");
 
     sf::RenderWindow window(sf::VideoMode(WIN_WIDTH, WIN_HEIGHT), "SFML Client");
     sf::View view = window.getDefaultView();
@@ -221,7 +214,7 @@ int gui_server(const std::string& machine, unsigned short port, mapdata_t* map) 
                             messages.push_back(msg);
                         }
                     }
-                    handle_server_messages(messages, map, textures, &teamData, players, eggs);
+                    handle_server_messages(messages, map, textures, &teamData, players, eggs, broadcast);
                 } else if (receiveStatus != sf::Socket::NotReady) {
                     window.close();
                     return 0;
@@ -230,18 +223,18 @@ int gui_server(const std::string& machine, unsigned short port, mapdata_t* map) 
         }
         if (map->start_ppo == true) {
             if (messageClock.getElapsedTime() >= messageInterval) {
-                send_ppo_message(&socket, players);
+                msg.sendMessage(&socket, "ppo", players);
                 sf::sleep(sf::milliseconds(500));
-                send_pin_message(&socket, players);
+                msg.sendMessage(&socket, "pin", players);
                 sf::sleep(sf::milliseconds(500));
-                send_plv_message(&socket, players);
+                msg.sendMessage(&socket, "plv", players);
                 sf::sleep(sf::milliseconds(500));
                 messageClock.restart();
             }
         }
 
         if (map->width > 0 && map->height > 0) {
-            draw_map(&window, map, textures, players, eggs);
+            draw_map(&window, map, textures, players, eggs, broadcast);
         }
         window.display();
     }

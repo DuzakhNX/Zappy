@@ -11,7 +11,8 @@ SRC	=	exemple.cpp	\
 		tiles.cpp	\
 		send_commands.cpp	\
 		parse_commands.cpp	\
-		draw_map.cpp
+		draw_map.cpp	\
+		broadcast.cpp
 
 CPPFLAGS = -std=c++20 -Wall -Wextra -Werror
 
