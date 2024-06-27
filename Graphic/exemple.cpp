@@ -55,42 +55,42 @@ void displayResources(sf::RenderWindow *window, const Resources& resources) {
     window->draw(text);
 }
 
-void parse_ppo_message(const std::string& message, std::vector<PlayerData>& players) {
-    std::istringstream stream(message);
-    std::string command;
-    int id, x, y, orientation;
+// void parse_ppo_message(const std::string& message, std::vector<PlayerData>& players) {
+//     std::istringstream stream(message);
+//     std::string command;
+//     int id, x, y, orientation;
 
-    stream >> command >> id >> x >> y >> orientation;
+//     stream >> command >> id >> x >> y >> orientation;
 
-    if (command == "ppo") {
-        std::cout <<id <<x <<y << orientation <<std::endl;
-        for (auto& player : players) {
-            if (player.id == id) {
-                update_player_orientation(player, orientation, x, y);
-                break;
-            }
-        }
-    }
-}
+//     if (command == "ppo") {
+//         std::cout <<id <<x <<y << orientation <<std::endl;
+//         for (auto& player : players) {
+//             if (player.id == id) {
+//                 update_player_orientation(player, orientation, x, y);
+//                 break;
+//             }
+//         }
+//     }
+// }
 
 
-void parse_plv_message(const std::string& message, std::vector<PlayerData>& players) {
-    std::istringstream stream(message);
-    std::string command;
-    int id, level;
+// void parse_plv_message(const std::string& message, std::vector<PlayerData>& players) {
+//     std::istringstream stream(message);
+//     std::string command;
+//     int id, level;
 
-    stream >> command >> id >> level;
+//     stream >> command >> id >> level;
 
-    if (command == "plv") {
-        std::cout << id << level <<std::endl;
-        for (auto& player : players) {
-            if (player.id == id) {
-                player.level = level;
-                break;
-            }
-        }
-    }
-}
+//     if (command == "plv") {
+//         std::cout << id << level <<std::endl;
+//         for (auto& player : players) {
+//             if (player.id == id) {
+//                 player.level = level;
+//                 break;
+//             }
+//         }
+//     }
+// }
 
 
 int main(int argc, char* argv[])

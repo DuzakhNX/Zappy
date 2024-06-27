@@ -1,7 +1,11 @@
 #include "header.hpp"
 #include "tiles.hpp"
 #include "send_commands.hpp"
+#include "parse_commands.hpp"
+#include "gui.hpp"
 
+CommandParser parser;
+GUI gui;
 std::unordered_map<std::string, sf::Texture> loadResourceTextures() {
     std::unordered_map<std::string, sf::Texture> textures;
 
@@ -29,46 +33,46 @@ std::unordered_map<std::string, sf::Texture> loadResourceTextures() {
     return textures;
 }
 
-void update_player_orientation(PlayerData& player, int newOrientation, int x, int y) {
-    player.orientation = newOrientation;
-    player.x = x;
-    player.y = y;
-    player.sprite.setPosition(static_cast<float>(x * SPRITE_SIZE), static_cast<float>(y * SPRITE_SIZE)); // Update position
+// void update_player_orientation(PlayerData& player, int newOrientation, int x, int y) {
+//     player.orientation = newOrientation;
+//     player.x = x;
+//     player.y = y;
+//     player.sprite.setPosition(static_cast<float>(x * SPRITE_SIZE), static_cast<float>(y * SPRITE_SIZE)); // Update position
 
-    switch (newOrientation) {
-        case 1: player.sprite.setTextureRect(sf::IntRect(0, Down * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE)); break;
-        case 2: player.sprite.setTextureRect(sf::IntRect(0, Right * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE)); break;
-        case 3: player.sprite.setTextureRect(sf::IntRect(0, Up * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE)); break;
-        case 4: player.sprite.setTextureRect(sf::IntRect(0, Left * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE)); break;
-    }
-}
+//     switch (newOrientation) {
+//         case 1: player.sprite.setTextureRect(sf::IntRect(0, Down * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE)); break;
+//         case 2: player.sprite.setTextureRect(sf::IntRect(0, Right * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE)); break;
+//         case 3: player.sprite.setTextureRect(sf::IntRect(0, Up * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE)); break;
+//         case 4: player.sprite.setTextureRect(sf::IntRect(0, Left * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE)); break;
+//     }
+// }
 
 void handle_server_messages(const std::vector<std::string>& messages, mapdata_t* mapData,
     const std::unordered_map<std::string, sf::Texture>& textures,
     TeamData* teamData, std::vector<PlayerData>& players, std::vector<Egg>& eggs, Broadcast& broadcast) {
     for (const std::string& message : messages) {
         if (message.substr(0, 3) == "bct") {
-            parse_bct_message(message, mapData);
+            parser.parse_bct_message(message, mapData);
         } else if (message.substr(0, 3) == "tna") {
-            parse_tna_message(message, teamData);
+            parser.parse_tna_message(message, teamData);
         } else if (message.substr(0, 3) == "ppo") {
-            parse_ppo_message(message, players);
+            parser.parse_ppo_message(message, players);
         } else if (message.substr(0, 3) == "plv") {
-            parse_plv_message(message, players);
+            parser.parse_plv_message(message, players);
         } else if (message.substr(0, 3) == "pnw") {
-            parse_pnw_message(message, players, textures, mapData);
+            parser.parse_pnw_message(message, players, textures, mapData);
         } else if (message.substr(0, 3) == "pin") {
-            parse_pin_message(message, players);
+            parser.parse_pin_message(message, players);
         } else if (message.substr(0, 3) == "pdi") {
-            parse_pdi_command(message, players, mapData);
+            parser.parse_pdi_command(message, players, mapData);
         } else if (message.substr(0, 3) == "enw") {
-            parse_enw_command(message, eggs, textures);
+            parser.parse_enw_command(message, eggs, textures);
         } else if (message.substr(0, 3) == "pbc") {
-            parse_pbc_command(message, players, broadcast);
+            parser.parse_pbc_command(message, players, broadcast);
         } else if (message.substr(0, 3) == "pic") {
-            parse_pic_command(message, players);
+            parser.parse_pic_command(message, players);
         } else if (message.substr(0, 3) == "edi") {
-            parse_edi_command(message, eggs);
+            parser.parse_edi_command(message, eggs);
         }
     }
 }
@@ -104,34 +108,34 @@ void get_map_size(sf::TcpSocket* socket, mapdata_t* map) {
     }
 }
 
-std::vector<PlayerData>::iterator findPlayerById(std::vector<PlayerData>& players, int id) {
-    return std::find_if(players.begin(), players.end(), [id](const PlayerData& player) {
-        return player.id == id;
-    });
-}
+// std::vector<PlayerData>::iterator findPlayerById(std::vector<PlayerData>& players, int id) {
+//     return std::find_if(players.begin(), players.end(), [id](const PlayerData& player) {
+//         return player.id == id;
+//     });
+// }
 
-void handle_view(sf::View *view, float deltaTime, const float moveSpeed, const float zoomFactor)
-{  
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Down)) {
-        view->move(0, -moveSpeed * deltaTime);
-    }
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Up)) {
-        view->move(0, moveSpeed * deltaTime);
-    }
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left)) {
-        view->move(-moveSpeed * deltaTime, 0);
-    }
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right)) {
-        view->move(moveSpeed * deltaTime, 0);
-    }
+// void handle_view(sf::View *view, float deltaTime, const float moveSpeed, const float zoomFactor)
+// {  
+//     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Down)) {
+//         view->move(0, -moveSpeed * deltaTime);
+//     }
+//     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Up)) {
+//         view->move(0, moveSpeed * deltaTime);
+//     }
+//     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left)) {
+//         view->move(-moveSpeed * deltaTime, 0);
+//     }
+//     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right)) {
+//         view->move(moveSpeed * deltaTime, 0);
+//     }
 
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Add)) {
-        view->zoom(1.0f / zoomFactor);
-    }
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Subtract)) {
-        view->zoom(zoomFactor);
-    }
-}
+//     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Add)) {
+//         view->zoom(1.0f / zoomFactor);
+//     }
+//     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Subtract)) {
+//         view->zoom(zoomFactor);
+//     }
+// }
 
 int gui_server(const std::string& machine, unsigned short port, mapdata_t* map) {
     sf::TcpSocket socket;
@@ -175,6 +179,7 @@ int gui_server(const std::string& machine, unsigned short port, mapdata_t* map) 
     sf::Clock clock;
 
     auto textures = loadResourceTextures();
+    //gui.loadTextures();
 
     sf::SocketSelector selector;
     selector.add(socket);
@@ -192,7 +197,7 @@ int gui_server(const std::string& machine, unsigned short port, mapdata_t* map) 
         }
 
         float deltaTime = clock.restart().asSeconds();
-        handle_view(&view, deltaTime, moveSpeed, zoomFactor);
+        gui.handle_view(&view, deltaTime, moveSpeed, zoomFactor);
         window.clear(sf::Color::White);
         window.setView(window.getDefaultView());
         fillScreenWithSprite(&window);
@@ -234,7 +239,7 @@ int gui_server(const std::string& machine, unsigned short port, mapdata_t* map) 
         }
 
         if (map->width > 0 && map->height > 0) {
-            draw_map(&window, map, textures, players, eggs, broadcast);
+            gui.draw_map(&window, map, textures, players, eggs, broadcast);
         }
         window.display();
     }
