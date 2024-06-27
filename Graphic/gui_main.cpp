@@ -33,20 +33,6 @@ std::unordered_map<std::string, sf::Texture> loadResourceTextures() {
     return textures;
 }
 
-// void update_player_orientation(PlayerData& player, int newOrientation, int x, int y) {
-//     player.orientation = newOrientation;
-//     player.x = x;
-//     player.y = y;
-//     player.sprite.setPosition(static_cast<float>(x * SPRITE_SIZE), static_cast<float>(y * SPRITE_SIZE)); // Update position
-
-//     switch (newOrientation) {
-//         case 1: player.sprite.setTextureRect(sf::IntRect(0, Down * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE)); break;
-//         case 2: player.sprite.setTextureRect(sf::IntRect(0, Right * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE)); break;
-//         case 3: player.sprite.setTextureRect(sf::IntRect(0, Up * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE)); break;
-//         case 4: player.sprite.setTextureRect(sf::IntRect(0, Left * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE)); break;
-//     }
-// }
-
 void handle_server_messages(const std::vector<std::string>& messages, mapdata_t* mapData,
     const std::unordered_map<std::string, sf::Texture>& textures,
     TeamData* teamData, std::vector<PlayerData>& players, std::vector<Egg>& eggs, Broadcast& broadcast) {
@@ -107,35 +93,6 @@ void get_map_size(sf::TcpSocket* socket, mapdata_t* map) {
         std::cerr << "Failed to receive data from server" << std::endl;
     }
 }
-
-// std::vector<PlayerData>::iterator findPlayerById(std::vector<PlayerData>& players, int id) {
-//     return std::find_if(players.begin(), players.end(), [id](const PlayerData& player) {
-//         return player.id == id;
-//     });
-// }
-
-// void handle_view(sf::View *view, float deltaTime, const float moveSpeed, const float zoomFactor)
-// {  
-//     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Down)) {
-//         view->move(0, -moveSpeed * deltaTime);
-//     }
-//     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Up)) {
-//         view->move(0, moveSpeed * deltaTime);
-//     }
-//     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left)) {
-//         view->move(-moveSpeed * deltaTime, 0);
-//     }
-//     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right)) {
-//         view->move(moveSpeed * deltaTime, 0);
-//     }
-
-//     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Add)) {
-//         view->zoom(1.0f / zoomFactor);
-//     }
-//     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Subtract)) {
-//         view->zoom(zoomFactor);
-//     }
-// }
 
 int gui_server(const std::string& machine, unsigned short port, mapdata_t* map) {
     sf::TcpSocket socket;

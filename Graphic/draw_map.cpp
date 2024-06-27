@@ -174,32 +174,7 @@
 #include "gui.hpp"
 #include <iostream>
 
-GUI::GUI() {
-    //loadTextures();
-}
-
-// void GUI::loadTextures() {
-//     const std::vector<std::pair<std::string, std::string>> resourceFiles = {
-//         {"food", "images/food1.png"},
-//         {"linemate", "images/linemate.png"},
-//         {"deraumere", "images/deraumere.png"},
-//         {"sibur", "images/sibur.png"},
-//         {"mendiane", "images/mendiane.png"},
-//         {"phiras", "images/phiras.png"},
-//         {"thystame", "images/thystame.png"},
-//         {"player", "images/hero_sheet1.png"},
-//         {"egg", "images/egg.png"}
-//     };
-
-//     for (const auto& resource : resourceFiles) {
-//         sf::Texture texture;
-//         if (texture.loadFromFile(resource.second)) {
-//             textures[resource.first] = texture;
-//         } else {
-//             std::cerr << "Failed to load texture for " << resource.first << std::endl;
-//         }
-//     }
-// }
+GUI::GUI() {}
 
 void GUI::handle_view(sf::View* view, float deltaTime, float moveSpeed, float zoomFactor) {
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Down)) {
