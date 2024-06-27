@@ -11,6 +11,7 @@ class ZappyAI:
         self.client_num = None
         self.world_size = (None, None)
         self.current_level = 1
+        self.required_players = {2: 2, 3: 2, 4: 4, 5: 4, 6: 6, 7: 6}
 
     def connect(self):
         try:
@@ -110,22 +111,45 @@ class ZappyAI:
         return self.send_command('Incantation')
 
     def collect_resource(self, resource, vision):
+        food_collected = False
+
+        for i, cell in enumerate(vision):
+            print(f"Checking cell {i}: {cell}")
+            if 'food' in cell:
+                if i == 0:
+                    print(f"Food found in cell {i}")
+                    self.take_object('food')
+                    food_collected = True
+                else:
+                    print(f"Food found in cell {i}, move to cell")
+                    self.move_to_cell(i)
+                    time.sleep(0.7)
+                    self.take_object('food')
+                    food_collected = True
+                break
+
+        if food_collected:
+            inventory_response = self.check_inventory()
+            self.inventory = self.parse_inventory_response(inventory_response)
+
         print(f"Want to collect resource: {resource}")
         for i, cell in enumerate(vision):
             print(f"Checking cell {i}: {cell}")
             if resource in cell:
                 if i == 0:
-                    print(f"Resource {resource} in cell")
+                    print(f"Resource {resource} found in cell {i}")
                     self.take_object(resource)
                     return
                 else:
-                    print(f"Resource {resource} found in cell {i}")
+                    print(f"Resource {resource} found in cell {i}, move to cell")
                     self.move_to_cell(i)
                     time.sleep(0.7)
                     self.take_object(resource)
                     return
-        print(f"Resource {resource} not found in vision")
+    
+        print(f"Resource {resource} not found in vision, moving forward")
         self.move_forward()
+
 
     def parse_inventory_response(self, response):
         print(f"Parsing inventory response: {response}")
@@ -142,30 +166,9 @@ class ZappyAI:
         return inventory
 
     def parse_look_response(self, response):
+        print(f"Parsing look response: {response}")
         response = response.strip().lstrip('{').rstrip('}')
         return [cell.split() for cell in response.split(', ')]
-
-    # def decide_next_action(self, vision, inventory):
-    #     required_resources = {
-    #         1: {},
-    #         2: {'linemate': 1},
-    #         3: {'linemate': 1, 'deraumere': 1, 'sibur': 1},
-    #         4: {'linemate': 2, 'sibur': 1, 'phiras': 2},
-    #         5: {'linemate': 1, 'deraumere': 1, 'sibur': 2, 'phiras': 1},
-    #         6: {'linemate': 1, 'deraumere': 2, 'sibur': 1, 'mendiane': 3},
-    #         7: {'linemate': 1, 'deraumere': 2, 'sibur': 3, 'phiras': 1},
-    #         8: {'linemate': 2, 'deraumere': 2, 'sibur': 2, 'mendiane': 2, 'phiras': 2, 'thystame': 1},
-    #     }
-
-    #     needed_resources = required_resources.get(self.current_level, {})
-    #     for resource, amount in needed_resources.items():
-    #         if inventory.get('food', 0) < 5:
-    #             self.collect_resource('food', vision)
-    #         elif inventory.get(resource, 0) < amount:
-    #             self.collect_resource(resource, vision)
-    #             return
-            
-    #     self.check_incantation()
 
     def decide_next_action(self, vision, inventory):
         required_resources = {
@@ -179,47 +182,32 @@ class ZappyAI:
             8: {'linemate': 2, 'deraumere': 2, 'sibur': 2, 'mendiane': 2, 'phiras': 2, 'thystame': 1},
         }
 
-        for i, cell in enumerate(vision):
-            if 'food' in cell:
-                print(f"Food found in cell {i}")
-                self.collect_resource('food', vision)
-
-        if inventory.get('food', 0) < 5:
-            print("Low on food")
-            self.collect_resource('food', vision)
-
-        needed_resources = required_resources.get(self.current_level, {})
+        needed_resources = required_resources.get(self.current_level+1, {})
         for resource, amount in needed_resources.items():
             if inventory.get(resource, 0) < amount:
                 print(f"Not enough {resource}")
                 self.collect_resource(resource, vision)
                 return
 
-        print("All resources available for incantation, attempting incantation")
-        self.check_incantation()
+        if self.should_fork(vision):
+            self.fork_player()
 
+        print("All resources available for incantation")
+        self.deposit_resources(needed_resources)
+        self.check_incantation(vision)
 
-    # def check_incantation(self):
-    #     required_resources = {
-    #         1: {},
-    #         2: {'linemate': 1},
-    #         3: {'linemate': 1, 'deraumere': 1, 'sibur': 1},
-    #         4: {'linemate': 2, 'sibur': 1, 'phiras': 2},
-    #         5: {'linemate': 1, 'deraumere': 1, 'sibur': 2, 'phiras': 1},
-    #         6: {'linemate': 1, 'deraumere': 2, 'sibur': 1, 'mendiane': 3},
-    #         7: {'linemate': 1, 'deraumere': 2, 'sibur': 3, 'phiras': 1},
-    #         8: {'linemate': 2, 'deraumere': 2, 'sibur': 2, 'mendiane': 2, 'phiras': 2, 'thystame': 1},
-    #     }
+    def should_fork(self, vision):
+        required_players = self.required_players.get(self.current_level+1, 1)
+        num_players = sum(1 for cell in vision for item in cell if item == 'player')
+        return num_players < required_players and self.inventory.get('food', 0) > 5
 
-    #     needed_resources = required_resources.get(self.current_level, {})
-    #     if all(self.inventory.get(resource, 0) >= amount for resource, amount in required_resources[self.current_level].items()):
-    #         self.broadcast_message('Incantation')
-    #         response = self.start_incantation()
-    #         print(response)
-    #         if "Elevation underway" in response:
-    #             self.handle_elevation()
+    def deposit_resources(self, needed_resources):
+        for resource, amount in needed_resources.items():
+            for _ in range(amount):
+                response = self.set_object_down(resource)
+                print(f"Setting down {resource}: {response}")
 
-    def check_incantation(self):
+    def check_incantation(self, vision):
         print("Check incantation")
         required_resources = {
             1: {},
@@ -232,13 +220,19 @@ class ZappyAI:
             8: {'linemate': 2, 'deraumere': 2, 'sibur': 2, 'mendiane': 2, 'phiras': 2, 'thystame': 1},
         }
 
-        needed_resources = required_resources.get(self.current_level, {})
+        needed_resources = required_resources.get(self.current_level+1, {})
+        print(f"Needed resources for level {self.current_level+1}: {needed_resources}")
+        print(f"Current inventory: {self.inventory}")
         if all(self.inventory.get(resource, 0) >= amount for resource, amount in needed_resources.items()):
-            self.broadcast_message('Incantation')
-            response = self.start_incantation()
-            print(response)
-            if "Elevation underway" in response:
-                self.handle_elevation()
+            num_players = sum(1 for cell in vision for item in cell if item == 'player')
+            required_players = self.required_players.get(self.current_level+1, 1)
+            if num_players >= required_players:
+                self.broadcast_message('Incantation')
+                response = self.start_incantation()
+                if "Elevation underway" in response:
+                    self.handle_elevation()
+            else:
+                print("Not enough players for incantation")
         else:
             print("Not enough resources for incantation")
 
@@ -251,7 +245,7 @@ class ZappyAI:
                 print(f"New level: {self.current_level}")
                 break
             elif "dead" in response:
-                print("Received 'dead' message during elevation")
+                print("Received 'dead' during elevation")
                 self.close()
                 break
 
@@ -312,6 +306,10 @@ class ZappyAI:
             vision = self.parse_look_response(look_response)
             inventory_response = self.check_inventory()
             print(f"Inventory response: {inventory_response}")
+            if "dead" in inventory_response:
+                print("Received 'dead' message")
+                self.close()
+                break
             self.inventory = self.parse_inventory_response(inventory_response)
             self.decide_next_action(vision, self.inventory)
             time.sleep(0.1)
@@ -321,3 +319,4 @@ class ZappyAI:
             self.sock.close()
         except Exception as e:
             print(f"An error occurred while closing the socket: {e}")
+
