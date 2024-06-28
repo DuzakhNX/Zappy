@@ -35,9 +35,9 @@ typedef enum inv_s {
 typedef struct {
     const char *elem;
     double value;
-} density;
+} density_t;
 
-static const density densite[8] = {
+static const density_t densite[8] = {
     {"FOOD", 0.5},
     {"LINEMATE", 0.3},
     {"DERAUMERE", 0.15},

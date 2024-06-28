@@ -2,15 +2,25 @@
 ** EPITECH PROJECT, 2024
 ** Epitech YEP Zappy
 ** File description:
-** Fonction d'ajout de nouvelles commandes dans la liste des commandes du joueur
+** Fonction d'ajout de nouvelles commandes dans la liste des commandes du joueu
 */
 
 #include "../../include/zappy.h"
 
+void initialise_args(player_t *player, int i, char **args)
+{
+    int j = 0;
+    player->command[0]->args = malloc(sizeof(char *) * (count_args(args) + 1));
+    if (args) {
+        for (j = 0; args[j]; j++)
+            player->command[i]->args[j] = strdup(args[j]);
+    }
+    player->command[i]->args[j] = NULL;
+}
+
 void add_command_priority(player_t *player, command_t *new, char **args)
 {
     int i = 0;
-    int j = 0;
 
     for (i = 0; player->command[i]; i++);
     for (; i != 0; i--) {
@@ -27,12 +37,7 @@ void add_command_priority(player_t *player, command_t *new, char **args)
         player->command[0]->second_function = new->second_function;
         player->command[0]->exec_time = new->exec_time;
     }
-    player->command[0]->args = malloc(sizeof(char *) * (count_args(args) + 1));
-    if (args) {
-        for (j = 0; args[j]; j++)
-            player->command[i]->args[j] = strdup(args[j]);
-    }
-    player->command[i]->args[j] = NULL;
+    initialise_args(player, i, args);
 }
 
 void add_new_command(player_t *player, command_t *new, char **args)

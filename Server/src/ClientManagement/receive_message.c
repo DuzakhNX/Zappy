@@ -13,10 +13,8 @@ void receive_message(zappy_t *zappy, server_t *server, fd_set *readfds)
     ssize_t val = 0;
     client_t *tmp = malloc(sizeof(client_t));
 
-    SLIST_FOREACH(tmp, &server->head, next)
-    {
-        if (FD_ISSET(tmp->fd, readfds))
-        {
+    SLIST_FOREACH(tmp, &server->head, next) {
+        if (FD_ISSET(tmp->fd, readfds)) {
             for (int i = 0; i < 4096; i++)
                 buffer[i] = '\0';
             val = read(tmp->fd, &buffer, 4095);

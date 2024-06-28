@@ -38,7 +38,8 @@ void first_eject(zappy_t *zappy, player_t *player, char **args)
             change_direction(temp, player->mouv);
             verify_limit(zappy, temp);
             sprintf(strr, "eject: %d\n", opposite(player->mouv));
-            memmove(player->message + strlen(player->message), strr, strlen(strr) + 1);
+            memmove(player->message + strlen(player->message), strr,
+    strlen(strr) + 1);
         }
     }
 }
@@ -56,7 +57,8 @@ void eject(zappy_t *zappy, player_t *player, char **args)
                 change_direction(tmp, player->mouv);
                 verify_limit(zappy, tmp);
                 sprintf(strr, "eject: %d\n", opposite(player->mouv));
-                memmove(player->message + strlen(player->message), strr, strlen(strr) + 1);
+                memmove(player->message + strlen(player->message), strr,
+    strlen(strr) + 1);
         }
     }
     memmove(player->message + strlen(player->message), ok, strlen(ok) + 1);

@@ -16,6 +16,8 @@ SRC	=	./src/ClientManagement/accept_connexion.c	\
 		./src/CommandManagement/AI/inventory.c		\
 		./src/CommandManagement/AI/left.c			\
 		./src/CommandManagement/AI/look.c			\
+		./src/CommandManagement/AI/look_sep.c		\
+		./src/CommandManagement/AI/look_dir.c		\
 		./src/CommandManagement/AI/move.c			\
 		./src/CommandManagement/AI/right.c			\
 		./src/CommandManagement/AI/fork.c			\
@@ -26,6 +28,7 @@ SRC	=	./src/ClientManagement/accept_connexion.c	\
 		./src/CommandManagement/AI/set.c			\
 		./src/CommandManagement/AI/take.c			\
 		./src/CommandManagement/AI/incantation.c	\
+		./src/CommandManagement/AI/incantation_next.c\
 		./src/CommandManagement/GUI/bct.c			\
 		./src/CommandManagement/GUI/mct.c			\
 		./src/CommandManagement/GUI/msz.c			\
@@ -47,6 +50,9 @@ SRC	=	./src/ClientManagement/accept_connexion.c	\
 		./src/PlayerManagement/new_player.c			\
 		./src/PlayerManagement/player_death.c		\
 		./src/Tools/args_initialiser.c				\
+		./src/Tools/args_next.c						\
+		./src/Tools/args_nextt.c					\
+		./src/Tools/args_nexttt.c					\
 		./src/generate_ressource.c					\
 		./src/main.c								\
 		./src/start_zappy.c

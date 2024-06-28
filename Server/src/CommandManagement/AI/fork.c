@@ -24,6 +24,7 @@ void forke(zappy_t *zappy, player_t *player, char **args)
     egg->start = clock();
     SLIST_INSERT_HEAD(&zappy->head, egg, next);
     zappy->player_id++;
-    sprintf(str, "enw %d %d %d %d\n", egg->id, player->id, egg->position.x, egg->position.y);
+    sprintf(str, "enw %d %d %d %d\n", egg->id, player->id, egg->position.x,
+    egg->position.y);
     add_info_to_gui(zappy, str);
 }

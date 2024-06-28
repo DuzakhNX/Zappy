@@ -16,7 +16,8 @@ void inventory(zappy_t *zappy, player_t *player, char **args)
 {
     char str[128];
 
-    sprintf(str, "[linemate %d, deraumere %d, sibur %d, mendiane %d, phiras %d, thystame %d, food %d]\n",
+    sprintf(str, "[linemate %d, deraumere %d, sibur %d, mendiane %d, phiras %d"
+    ", thystame %d, food %d]\n",
     player->inventory.linemate,
     player->inventory.deraumere,
     player->inventory.sibur,

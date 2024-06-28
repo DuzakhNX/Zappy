@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2024
 ** Epitech YEP Zappy
 ** File description:
-** Initialisation de la structure zappy avec les arguments passé en ligne de commande
+** Initialisation de la structure zappy avec les arguments passé en ligne de
 */
 
 #include "../../include/zappy.h"

@@ -62,19 +62,20 @@ void drop_inv(inventory_t *inventory, inv_t inv, int nb)
         inventory->thystame += nb;
 }
 
-void update_inv(zappy_t *zappy, player_t *player, inventory_t all)
+void update_inv(zappy_t *zappy, player_t *pl, inventory_t all)
 {
     char str[128];
 
-    sprintf(str, "pin %d %d %d %d %d %d %d %d %d %d\n", player->id,
-    player->position.x, player->position.y,
-    player->inventory.food, player->inventory.linemate,
-    player->inventory.deraumere, player->inventory.sibur,
-    player->inventory.mendiane,
-    player->inventory.phiras,
-    player->inventory.thystame);
-    sprintf(str, "bct %d %d %d %d %d %d %d %d %d\n", player->position.x, player->position.y,
-    all.food, all.linemate, all.deraumere, all.sibur, all.mendiane, all.phiras, all.thystame);
+    sprintf(str, "pin %d %d %d %d %d %d %d %d %d %d\n", pl->id,
+    pl->position.x, pl->position.y,
+    pl->inventory.food, pl->inventory.linemate,
+    pl->inventory.deraumere, pl->inventory.sibur,
+    pl->inventory.mendiane,
+    pl->inventory.phiras,
+    pl->inventory.thystame);
+    sprintf(str, "bct %d %d %d %d %d %d %d %d %d\n", pl->position.x,
+    pl->position.y, all.food, all.linemate, all.deraumere, all.sibur,
+    all.mendiane, all.phiras, all.thystame);
     add_info_to_gui(zappy, str);
 }
 

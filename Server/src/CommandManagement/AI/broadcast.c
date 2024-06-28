@@ -18,13 +18,6 @@ void first_broadcast(zappy_t *zappy, player_t *player, char **args)
     add_info_to_gui(zappy, str);
 }
 
-int abs(int n)
-{
-    if (n < 0)
-        n *= -1;
-    return n;
-}
-
 int path_min(int x1, int x2, int full_length)
 {
     int res = x2 - x1;
@@ -59,7 +52,8 @@ direction_t direction(int x, int y, position_t reciever, position_t sender)
     return NOWHERE;
 }
 
-int sound_dire(zappy_t *zappy, mouvement_t mouv, position_t reciever, position_t sender)
+int sound_dire(zappy_t *zappy, mouvement_t mouv, position_t reciever,
+    position_t sender)
 {
     direction_t res;
     int x = path_min(sender.x, reciever.x, zappy->map.width);
@@ -89,7 +83,8 @@ void broadcast(zappy_t *zappy, player_t *player, char **args)
         return;
     SLIST_FOREACH(tmp, &zappy->head, next) {
         if (tmp->id != player->id && tmp->statut == VIVANT) {
-            sprintf(str, "message %d, %s\n", sound_dire(zappy, tmp->mouv, tmp->position, player->position), args[1]);
+            sprintf(str, "message %d, %s\n", sound_dire(zappy, tmp->mouv,
+    tmp->position, player->position), args[1]);
             memmove(tmp->message + strlen(tmp->message), str, strlen(str) + 1);
         }
     }

@@ -23,7 +23,6 @@ void mct(zappy_t *zappy, player_t *player, char **args)
             zappy->map.tiles[i][j].phiras,
             zappy->map.tiles[i][j].thystame);
             memmove(strr + strlen(strr), str, strlen(str) + 1);
-            //add_info_to_gui(zappy, str);
             memset(str, 0, strlen(str));
         }
     }

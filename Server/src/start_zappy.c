@@ -20,14 +20,14 @@ void start_zappy(zappy_t *zappy, server_t *server)
     client_t *tmp = malloc(sizeof(client_t));
 
     while (quit != true) {
-        clean_fd_set(&readfds, server);
-        clean_fd_set(&writefds, server);
+        FD_ZERO(&readfds);
+        FD_SET(server->sockfd, &readfds);
         SLIST_FOREACH(tmp, &server->head, next) {
             if (tmp->fd > 0) {
                 FD_SET(tmp->fd, &readfds);
             }
         }
-        select(FD_SETSIZE, &readfds, &writefds, NULL, NULL);
+        select(FD_SETSIZE, &readfds, NULL, NULL, NULL);
         if (quit == true)
             break;
         accept_connexion(&readfds, server);
