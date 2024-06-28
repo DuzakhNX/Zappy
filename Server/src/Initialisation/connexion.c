@@ -31,7 +31,7 @@ void initialise_connexion(int ac, char **av, server_t *server)
         exit(84);
     }
     printf("Port: %d\n", server->port);
-    initalise_them(sockfd, server);
+    initialise_them(sockfd, server);
     if (setsockopt(sockfd, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt)) == -1)
         exit(84);
     if (bind(sockfd, (struct sockaddr *)&server->addr_serv, server->size) < 0)

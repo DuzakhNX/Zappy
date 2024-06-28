@@ -150,3 +150,4 @@ void correct_posi(int *, int *, int);
 void incantation_success(zappy_t *, player_t *);
 void incantation_fail(zappy_t *, player_t *);
 int player_on_tile(zappy_t *, position_t);
+bool can_incantate(zappy_t *, player_t *);
