@@ -12,6 +12,7 @@ class ZappyAI:
         self.world_size = (None, None)
         self.current_level = 1
         self.required_players = {2: 1, 3: 2, 4: 4, 5: 4, 6: 6, 7: 6}
+        self.test_mode = test_mode
 
     def connect(self):
         try:
@@ -143,7 +144,7 @@ class ZappyAI:
                 else:
                     print(f"Resource {resource} found in cell {i}, move to cell")
                     self.move_to_cell(i)
-                    time.sleep(0.7)
+                    #time.sleep(0.7)
                     self.take_object(resource)
                     return
     
@@ -295,6 +296,14 @@ class ZappyAI:
             self.send_command(move)
             time.sleep(0.5)
 
+    def check_for_ejection(self, vision):
+        for i, cell in enumerate(vision):
+        if i == 0:
+            players = [item for item in cell if item == 'player']
+            if len(players) > 1:
+                print("More than one player on the current cell")
+                self.eject_players()
+                
     def main_loop(self):
         while True:
             look_response = self.look_around()
@@ -311,6 +320,7 @@ class ZappyAI:
                 self.close()
                 break
             self.inventory = self.parse_inventory_response(inventory_response)
+            self.check_for_ejection(vision)
             self.decide_next_action(vision, self.inventory)
             time.sleep(0.1)
     
