@@ -22,9 +22,9 @@ public:
 private:
     mapdata_t* mapData;
     BroadcastAnimation broadcastAnimation;
-    const int tileSize = 20; // Size of the tile
-    const int spacing = 500; // Spacing between tiles
+    const int tileSize = 20;
+    const int spacing = 500;
 
 };
 
-#endif // GUI_HPP
+#endif 

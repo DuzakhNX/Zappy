@@ -18,7 +18,7 @@ void BroadcastAnimation::startAnimation(const std::string& message, const sf::Ve
         animChar.text.setFont(font);
         animChar.text.setString(c);
         animChar.text.setPosition(startPosition);
-        animChar.velocity = sf::Vector2f(0, -50); // Adjust the speed as needed
+        animChar.velocity = sf::Vector2f(0, -50);
         characters.push_back(animChar);
     }
 }
@@ -41,7 +41,7 @@ void BroadcastAnimation::update() {
 
 void BroadcastAnimation::draw(sf::RenderWindow *window) {
     for (const auto& animChar : characters) {
-        if (animChar.clock.getElapsedTime().asSeconds() < 2) { // Display each character for 2 seconds
+        if (animChar.clock.getElapsedTime().asSeconds() < 2) {
             window->draw(animChar.text);
         }
     }

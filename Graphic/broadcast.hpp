@@ -27,4 +27,4 @@ private:
     sf::Clock animationClock;
 };
 
-#endif // BROADCASTANIMATION_HPP
+#endif
