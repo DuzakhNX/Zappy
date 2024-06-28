@@ -23,7 +23,6 @@ void Tile::setResources(const Resources& res, const std::unordered_map<std::stri
     if (res.phiras > 0) addResourceSprites("phiras", res.phiras);
     if (res.thystame > 0) addResourceSprites("thystame", res.thystame);
 
-    // Calculate positions for resource sprites
     const int maxResourcesPerRow = 7;
     const float spacing = 30.0f;
     const float resourceSize = 10.0f;

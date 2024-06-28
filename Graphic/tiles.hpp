@@ -39,4 +39,4 @@ private:
     Resources resources;
 };
 
-#endif // TILE_HPP
+#endif
