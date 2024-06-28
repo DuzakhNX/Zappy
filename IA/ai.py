@@ -295,6 +295,12 @@ class ZappyAI:
             self.send_command(move)
             time.sleep(0.5)
 
+    def check_for_ejection(self, vision):
+        current_cell_players = sum(1 for item in vision[0] if item == 'player')
+        if current_cell_players > 1:
+            print("More than one player on the current cell")
+            self.eject_players()
+
     def main_loop(self):
         while True:
             look_response = self.look_around()
@@ -311,6 +317,7 @@ class ZappyAI:
                 self.close()
                 break
             self.inventory = self.parse_inventory_response(inventory_response)
+            self.check_for_ejection(vision)
             self.decide_next_action(vision, self.inventory)
             time.sleep(0.1)
     
